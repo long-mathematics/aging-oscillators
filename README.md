@@ -76,6 +76,24 @@ It guarantees that every sufficiently late launch from the origin with nonzero v
 
 [The system theorem and an example with infinitely many coordinate crossings](matrix-springs.pdf) address the two questions raised by [Krisner and Troy](https://doi.org/10.3934/dcds.2025102) about other stiffness laws and systems of oscillators.
 
+### Same frequencies, three different outcomes
+
+Imagine three pairs of coupled springs. At every instant all three pairs have exactly the same two natural frequencies. Their stiffness matrices decrease strictly, and after a sufficiently late launch none returns to the origin. Only the way the principal directions turn is different.
+
+| Principal directions | Long-term motion |
+| --- | --- |
+| Fixed | A launch can approach a nonzero velocity. |
+| Turning slowly | A launch can approach a positive speed while its direction keeps making full turns. |
+| Turning faster | Every velocity tends to zero. |
+
+In the middle example, **every fixed projection changes sign infinitely often**. An observer following one coordinate sees endless crossings even as the system moves steadily farther away.
+
+[Speed and direction](speed-and-direction.pdf) gives a test for how many independent motions retain speed. For a planar system with positive definite stiffness and no late returns, there is a simple test when the integral above diverges. Divide the remaining time into intervals that each contribute one unit to that integral. Integrate the time-weighted stiffness matrix over each overlapping pair of intervals. If the smaller eigenvalues of those matrices have finite sum, one independent motion retains speed. If the sum diverges, every speed tends to zero.
+
+### Following strongly coupled motion
+
+When the frequencies decay on a common scale, [the matrix connection formula](matrix-connection.pdf) separates the long oscillatory motion from the final transition. The first calculation tracks how modes mix. The second gives the slope and intercept of the line the motion approaches in scaled coordinates. It remains valid when two positive frequencies coincide. In the paper’s example with steadily rotating axes, one transition calculation works for every sufficiently large dilation.
+
 ## Beyond the basic spring
 
 For a class of aging laws with a logarithmic correction, the discrepancy of the sampled phases decays at least as fast as a fixed negative power of the sample size. For power-law tails the frequency of reversals depends on the mean reciprocal of the normalized last-zero time. At one critical decay rate the final zeros instead follow an Airy profile.
@@ -90,6 +108,8 @@ The papers also examine weakly coupled springs, a cubic restoring force, exponen
 | [Resonance sampling for aging oscillators](resonance-sampling.pdf) | When do last-zero times reverse? How often and by how much? | [Source](resonance-sampling.tex) · [Audit](AUDIT-SAMPLING.md) |
 | [Resonance statistics beyond stretched exponentials](universality.pdf) | What controls phase sampling, locking, critical decay and weak interactions? | [Source](universality.tex) · [Audit](AUDIT-UNIVERSALITY.md) |
 | [When does a system of aging springs stop returning?](matrix-springs.pdf) | Which scalar conclusions carry over to coupled motion? How do the final returns disappear? | [Source](matrix-springs.tex) · [Audit](AUDIT-MATRIX.md) |
+| [Speed and direction in systems of aging springs](speed-and-direction.pdf) | When can speed settle while direction keeps turning? How many motions retain speed? | [Source](speed-and-direction.tex) · [Audit](AUDIT-GEOMETRY.md) |
+| [A connection formula for strongly coupled aging springs](matrix-connection.pdf) | How does mode mixing affect the final motion and the last return threshold? | [Source](matrix-connection.tex) · [Audit](AUDIT-GEOMETRY.md) |
 
 These are AI-assisted research drafts. The audit notes give proof checks, literature comparisons and limitations. They have not undergone external peer review.
 
@@ -105,6 +125,7 @@ python audit_checks.py
 python check_sampling.py
 python check_universality.py
 python check_matrix.py
+python check_geometry.py
 python figures.py
 python reversal_figure.py
 ~~~
@@ -112,7 +133,7 @@ python reversal_figure.py
 Compile each LaTeX source twice with pdfLaTeX, or run the following from the repository root.
 
 ~~~sh
-latexmk -pdf aging-laws.tex resonance-sampling.tex universality.tex matrix-springs.tex
+latexmk -pdf aging-laws.tex resonance-sampling.tex universality.tex matrix-springs.tex speed-and-direction.tex matrix-connection.tex
 ~~~
 
 </details>

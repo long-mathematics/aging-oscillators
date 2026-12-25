@@ -1,0 +1,278 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\title{Speed and direction in systems of aging springs}
+\author{Long Mathematics $\cdot$ Research note}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Three planar springs can have the same instantaneous stiffness eigenvalues, strictly decreasing positive definite stiffness and no returns to the origin. One admits a nonzero terminal velocity, another admits perpetual turning at asymptotically positive speed, and in the third every velocity tends to zero. We prove a general limiting speed theorem and characterize the exact rank of its limiting Gram form by a finite energy test on moving vectors. In the plane this reduces, for positive stiffness and divergent first moment, to a series of smallest eigenvalues on overlapping intervals. These results address the systems question of Krisner and Troy beyond the finite first moment regime.
+\end{abstract}
+
+\section{No returns and limiting speed}
+Consider $x''+K(t)x=0$ on $[s,\infty)$, $s>0$, with continuous real symmetric $K\ge0$ of size $n$. A launch at $a$ has $x(a)=0$ and $x'(a)\ne0$. A return is a subsequent full vector zero. Suppose there are no returns from $s$. No moment bound, monotonicity or common eigenbasis is assumed. Write $\lambda_1\le\cdots\le\lambda_n$ for the eigenvalues of $K$.
+
+\begin{theorem}
+For every solution,
+\[
+ x'(t)-x(t)/t\longrightarrow0,\qquad
+ |x'(t)|\longrightarrow\ell(x)<\infty,\qquad
+ \int_s^\infty x(t)^T K(t)x(t)\,\frac{dt}{t}<\infty .
+\]
+The form $G(x,y)=\lim_{t\to\infty} x'(t)^T y'(t)$ on the solution space is positive semidefinite of rank $d\le n$. One has
+\[
+ \int_s^\infty t\sum_{i=1}^d\lambda_i(t)\dd t<\infty,\qquad
+ d=n\quad\Longleftrightarrow\quad
+ \int_s^\infty t\,\tr K(t)\dd t<\infty .
+\]
+In particular divergence of the first moment of the smallest eigenvalue forces every velocity to tend to zero. For $K>0$ every launch at or after $s$ has strictly increasing distance from the origin.
+\end{theorem}
+
+\begin{proof}
+Let $Y_a(a)=0$, $Y_a'(a)=I$ denote the launch matrix. For $a=s$, $Y_a$ is invertible for $t>a$. The Wronskian makes $P=Y_a'Y_a^{-1}$ symmetric, and $P'=-K-P^2$. Thus for test paths $z$ supported in $(s,\infty)$,
+\[
+ \int (|z'|^2-z^TKz)\dd t=\int |z'-Pz|^2\dd t.
+\]
+The same identity on $[a,b]$ for paths vanishing at both ends, $a>s$, excludes a nonzero solution with two zeros there by uniqueness for $z'=Pz$. Thus $Y_a$ is invertible after every $a\ge s$, and we now use $P$ for its logarithmic derivative.
+\newpage
+For each constant unit vector $v$, $p=v^TPv$ satisfies $p'\le-p^2$. A negative value would force blowup in finite forward time. Integrating from near $a$ gives $0\le P\le I/(t-a)$. If $K>0$, the derivative of $p$ is strictly negative, so $P>0$ and $x^T x'=x^TPx>0$ for each launch.
+
+Set $r=t-a$, $w=\log r$, $F=x/r$ for a launch at $a$, and $A=I-rP$. With a dot denoting $d/dw$,
+\[
+ 0\le A\le I,\qquad \dot F=-AF,\qquad
+ \dot A=A^2-A+r^2 K .
+\]
+Consequently $F$ is bounded on a tail, and $g=F^TAF=-\tfrac12(|F|^2)_{w}$ is nonnegative and integrable there. Also
+\[
+ \dot g=-g-|AF|^2+r^2 F^TKF\ge-2g .
+\]
+Hence $g\to0$, since $g(w+h)\ge e^{-2h}g(w)$ for $0\le h\le1$. It follows that $\dot F\to0$ and $\int|\dot F|^2\dd w<\infty$ by $|AF|^2\le g$.
+
+For $u=\log t$, $f=x/t$, these facts give $f$ bounded, $f_u=x'-x/t\to0$ and $\int^\infty |f_u|^2\dd u<\infty$, since $f_u=\dot F+(a/t)F$ and $du\le dw$. They hold for arbitrary solutions by linearity and the sum of the two launch spaces at $s$ and $s+1$. Those spaces have dimension $n$ each and trivial intersection. With $H=t^2 K$ we have
+\[
+ f_{uu}+f_u+Hf=0,\qquad
+ (f^Tf_u+|f|^2/2)_u=|f_u|^2-f^THf .
+\]
+The expression differentiated is bounded and the positive term on the right is integrable. Thus $\int^\infty f^THf\dd u<\infty$ and the expression has a limit. Since $f_u\to0$, both $|f|$ and $|x'|$ have the same limit. Polarization gives $G$, a limit of Gram matrices of rank at most $n$.
+
+Choose $d$ solutions orthonormal for $G$ and collect their $f$ columns in $M$. Then $M^TM\to I_d$, so $MM^T$ dominates half the orthogonal projection onto its range eventually. By the minimum trace principle,
+\[
+ \tfrac12 t^2\sum_{i=1}^d\lambda_i(t)\le \tr(M^T H M).
+\]
+Integration proves the bound. Conversely, with finite first moment, take $a$ so late that $m=\int_a^\infty (t-a)\|K(t)\|\dd t<1/2$. The launch integral equation gives $\sup_{a<t\le T}\|Y_a(t)\|/(t-a)\le 1/(1-m)$ for every $T$. Thus $Y_a'$ converges to a matrix within $m/(1-m)<1$ of $I$. This proves full rank.
+\end{proof}
+
+\paragraph{Testing the hypothesis.}
+No return from $s$ is equivalent to nonnegativity of $\int(|z'|^2-z^TKz)$ for compactly supported piecewise smooth paths with $z(s)=0$. Necessity follows by the square identity and approximation in $H^1$ on a finite interval. Conversely extend a returning solution by zero. Its form vanishes, so by polarization it pairs to zero with every test path. Integration by parts forces zero derivative at the return, a contradiction.
+\clearpage
+\section{The same two eigenvalues give three outcomes}
+
+\begin{theorem}
+On a common tail there are three real analytic planar stiffness laws with exactly the same eigenvalues at every time, $K>0$, $-K'>0$ and $\|K(t)\|=o(t^{-2})$. All are free of returns. For each launch time on the tail the following hold.
+\begin{enumerate}
+\item For the first law some launch has a nonzero limiting velocity.
+\item For the second some launch has positive limiting speed and every unit vector is a limit point of its velocity direction. Every nonzero scalar projection of this launch changes sign infinitely often.
+\item For the third every solution has velocity tending to zero.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $u=\log t$, $q=1/u$, $L=\log u$, and let $R(\theta)$ be planar rotation by $\theta$. Work for sufficiently large $u$. Begin with the second law. Specify the exact solution
+\[
+ f_*(u)=e^{2/L}R(\theta)e_1,\qquad
+ \theta=\log L,\qquad x_*(t)=t f_*(\log t).
+\]
+Put $a=2q/L^2$, $b=q/L$, so the logarithmic amplitude derivative is $-a$ and $\theta_u=b$. Set
+\[
+ C=\begin{pmatrix}
+ a+a_u-a^2+b^2 & -b-b_u+2ab\\
+ -b-b_u+2ab & q
+ \end{pmatrix},\qquad
+ K_2=t^{-2}R(\theta) C R(\theta)^T .
+\]
+The first column of $C$ is exactly $-e^{-2/L}R(\theta)^T(f_{*,uu}+f_{*,u})$, proving the equation. With $D=\mathrm{diag}(1/L,1)$ we have
+\[
+ q^{-1}D^{-1}CD^{-1}\to
+ \begin{pmatrix}2&-1\\-1&1\end{pmatrix}=C_0>0,\qquad
+ q^{-1}D^{-1}C_uD^{-1}\to0 .
+\]
+Indeed each derivative of $q^i L^{-j}$ equals $-(i+j/L)q^{i+1}L^{-j}$. Write $\alpha<\beta$ for the eigenvalues of $C$. The trace and determinant give $\beta\sim q$, $\alpha\sim q/L^2$.
+
+For $J=R'(0)$ the derivative $-t^3 K_2'$ in the rotating basis is
+$2C-C_u-b[J,C]$, where $[J,C]=JC-CJ$. The entries of $[J,C]$ are $O(q)$, hence after the same scaling the commutator term is $O(bL^2)=o(1)$. The limit is $2C_0>0$, proving strict decrease. Differentiating the simple eigenvalues against unit eigenvectors therefore gives $2\alpha-\alpha_u>0$ and $2\beta-\beta_u>0$. In fact $|\alpha_u|,|\beta_u|=O(q^2)$ from $\|C_u\|=O(q^2)$.
+
+Use the two other laws
+\[
+ K_1=t^{-2}\mathrm{diag}(\alpha,\beta),\qquad
+ K_3=t^{-2}R(\psi)\mathrm{diag}(\alpha,\beta)R(\psi)^T,
+ \qquad \psi_u=L^{-2}.
+\]
+For the third, $-t^3 K_3'$ in its moving frame has diagonal entries asymptotic to $2\alpha,2\beta$ and off-diagonal magnitude $O(q/L^2)=o(\sqrt{\alpha\beta})$. Thus all three have the required strict signs and spectra. Since $\beta\to0$, take the tail so that $K_i\le I/(8t^2)$. For a path vanishing at both endpoints integration by parts gives $\int |z|^2/t^2\le 2\int |z||z'|/t\le 2\|z/t\|_2\|z'\|_2$. The resulting strict form bound excludes returns.
+
+\medskip
+For $K_1$, $\int^\infty\alpha\dd u<\infty$. A first-axis launch has nonzero limiting velocity by the late launch estimate in Theorem 1, after increasing the common starting time if necessary.
+
+For $K_2$ the explicit solution has speed tending to one and $x_*'=R(\theta)e_1+o(1)$. Since $\int^\infty\beta\dd u=\infty$, Theorem 1 gives rank exactly one. Thus every solution satisfies
+\[
+ x'=c R(\theta)e_1+o(1),\qquad x/t=c R(\theta)e_1+o(1),
+ \qquad c=G(x,x_*).
+\]
+Indeed $G(x-cx_*,x-cx_*)=0$. To see that some launch has $c\ne0$ at \emph{each} prescribed time $a_0$ on the tail, minimize the quadratic energy
+\[
+ \int_{a_0}^\infty (|y'|^2-y^T K_2 y)\dd t
+ \quad\text{subject to}\quad y(a_0)=x_*(a_0),\quad y'\in L^2 .
+\]
+Write $y=x_*(a_0)+z$. On zero-trace paths the derivative norm is complete by identification with $L^2$ via integration. The preceding Hardy estimate holds there by truncation on finite intervals (the upper boundary term is nonpositive). The quadratic part dominates half the squared norm and the linear part is bounded by Cauchy--Schwarz since $K_2$ is integrable. The unique minimizer exists by the Hilbert space representation theorem and solves the equation by compact variations. Now $y=O(\sqrt t)$, so $y'=o(1)$ by Theorem 1. Thus $x_*-y$ is the desired launch. Since $\theta$ increases without bound, all directions recur in the limit and every fixed nonzero projection takes both signs arbitrarily late.
+
+Finally let $v=R(\psi)e_2$. For any solution of the third system, Theorem 1 gives
+\[
+ \int^\infty q|v^Tf|^2\dd u<\infty,\qquad
+ \int^\infty |f_u|^2\dd u<\infty .
+\]
+The periodic matrix $R(\zeta)e_2e_2^T R(\zeta)^T-I/2$ has mean zero and a bounded periodic primitive $P(\zeta)$. Thus
+\[
+ q(vv^T-I/2)=q L^2\,\frac{d}{du}P(\psi(u)).
+\]
+The weight $q L^2$ is bounded, eventually decreasing and square integrable. Integrating between fixed $U$ and variable $V$ against $f$ on both sides gives
+\[
+ \int_U^V q|v^Tf|^2\dd u=\tfrac12\int_U^V q|f|^2\dd u+O(1).
+\]
+Indeed the two terms involving $f_u$ are bounded by Cauchy--Schwarz, the differentiated weight is integrable, and $f$ is bounded. Since $\int^\infty q=\infty$ and $|f|$ has a limit, that limit must be zero.
+\end{proof}
+
+\clearpage
+\section{An exact criterion from the stiffness alone}
+Use $u=\log t$, $H=t^2K(t)$ as above. A path $w$ on a tail is admissible if it is locally absolutely continuous and
+\begin{equation}\label{action}
+ w_u=H^{1/2}h,\qquad
+ E(w)=\int^\infty (|H^{1/2}w|^2+|h|^2)\dd u<\infty
+\end{equation}
+for some measurable control $h$. Take the least norm control when needed. In a principal direction with eigenvalue $b>0$ the two costs weight the squared position by $b$ and the squared component of the ambient derivative by $1/b$. A zero eigenvalue forbids that component of the derivative. Differentiating in rotating coordinates without their rotation term would change the test.
+
+\begin{theorem}[Geometric rank and asymptotic equivalence]\label{rank}
+Under the assumptions of Theorem 1 the following four spaces of vector paths have exactly the same classes modulo paths tending to zero:
+\begin{enumerate}
+\item velocities $v(u)=x'(e^u)$,
+\item admissible paths,
+\item solutions of $y_u=-H y$,
+\item solutions of $y_u=-\bar H y$, where $\bar H$ replaces $H$ by its average on each successive unit interval in $u$.
+\end{enumerate}
+The common quotient has inner product $\lim w_1^T w_2$ and dimension $d$. In particular $d$ is the largest number of admissible columns forming a matrix $W$ with $W^TW\to I$. Every velocity converges as a vector if and only if a maximal such frame converges. The correspondence is at infinity and need not use the same initial values.
+\end{theorem}
+
+\begin{proof}
+Products of admissible paths have integrable derivative by Cauchy--Schwarz. In particular their norms have limits, and the quotient is an inner product space of dimension at most $n$ by finite Gram matrices. First observe that
+\[
+ \sup_{j\ \mathrm{large}}\int_j^{j+1}\|H\|\dd u\le C_n.
+\]
+Indeed test the nonnegative form with each coordinate times a cutoff equal to one on $[e^j,e^{j+1}]$, rising linearly from zero at $e^j/2$ and falling linearly to zero at $2e^{j+1}$. Sum and use $H\dd u=tK\dd t$.
+
+For a velocity put $f=x/t$, $p=f_u=v-f$. By Theorem 1 and its proof, $p$ and $H^{1/2}f$ belong to $L^2$. On a unit interval $I$, the equation $p_u=-p-Hf$ gives
+\[
+ \sup_I|p|\le 2\|p\|_{L^2(I)}+C_n^{1/2}\|H^{1/2}f\|_{L^2(I)}
+\]
+by starting at a point of at most root mean square size. Thus $H^{1/2}p\in L^2$, including for unbounded spikes of $H$. Since $v_u=-Hf$, velocities are admissible.
+\newpage
+Their energies on $[\log a,\infty)$ are uniformly bounded for all sufficiently late launches of unit speed at $a$ (take $\log a$ integral). Indeed $|F|\le1$ and $\int_{-\infty}^\infty g\dd w\le1/2$ in the launch calculation of Theorem 1. Thus $\|p\|_2$ is uniformly bounded by the formula there for $f_u$, and $|v|=|(I-A)F|\le1$. The integrated identity for $f^Tp+|f|^2/2$ bounds $\int f^THf$ uniformly as well. The unit interval estimate now applies.
+
+Suppose an admissible class is orthogonal to every velocity. For a unit launch $v$ at $a$, integrating $(w^Tv)_u$ yields
+\[
+ |w(\log a)^T v(\log a)|\le
+ E_{[\log a,\infty)}(w)^{1/2}E_{[\log a,\infty)}(v)^{1/2}.
+\]
+Choose the launch along $w(\log a)$ when nonzero and let $\log a$ tend to infinity through integers. The class vanishes. Since the velocity image is finite dimensional, it fills the quotient. The same argument works for the first order flow: $y_u=-Hy$ gives energy at most $|y(u_0)|^2$ on $[u_0,\infty)$ by differentiating $|y|^2$. Every late initial value extends backwards to the fixed starting time. This argument for first order flows needs only local integrability and positivity in the semidefinite sense.
+
+For clarity, the purely discrete test uses
+\[
+ B_j=\int_j^{j+1}H\dd u=\int_{e^j}^{e^{j+1}}tK(t)\dd t .
+\]
+A sequence $w_j$ comes from an admissible path at the integers exactly when
+\begin{equation}\label{disc}
+ \sum_j\left(w_j^TB_j w_j+\Delta_j^T B_j^\dagger\Delta_j\right)<\infty,
+ \quad \Delta_j=w_{j+1}-w_j\in\mathrm{ran}\,B_j ,
+\end{equation}
+where the dagger denotes the Moore--Penrose inverse. In fact the map $h\mapsto\int_j^{j+1}H^{1/2}h$ times its adjoint is $B_j$. The minimum cost control is $H^{1/2}B_j^\dagger\Delta_j$, by orthogonality to the kernel. For either direction use
+$\sup_{[j,j+1]}|w-w_j|^2\le C_n\int_j^{j+1}|h|^2$
+to exchange the two position costs up to a finite error in the $L^2$ norms. The oscillation on each unit interval tends to zero. Thus the discrete classes and all limits are unchanged under replacement by $\bar H$. Apply the first order argument again. This proves all assertions.
+\end{proof}
+
+\paragraph{A matrix product version.}
+For any fixed integer $m$ sufficiently large, let $T_j=e^{-B_{j-1}}\cdots e^{-B_m}$ for $j>m$. Then
+\[
+ d=\mathrm{rank}\left(\lim_{j\to\infty}T_j^T T_j\right).
+\]
+The limit exists by contraction. Every velocity converges precisely when $T_j$ converges, by the common classes and the vanishing oscillation between integers. The order of factors is essential.
+\clearpage
+\section{A spectral series with overlapping intervals}
+There is a simpler test if the integrated stiffness controls the directions transverse to a possible surviving subspace. For the first order flow we may change clock by any increasing locally absolutely continuous bijection of tails with locally absolutely continuous inverse, transforming $H\dd u$ as a matrix measure. Let $B_j$ now be its masses on successive unit intervals of the new clock, with $\sup_j\tr B_j<\infty$. Write $s_k(B)$ for the sum of the $k$ smallest eigenvalues.
+\begin{theorem}[Overlapping intervals]\label{windows}
+For $1\le k<n$, suppose $\lambda_{k+1}(B_j)\ge c>0$ eventually. Then $d\le k$ and
+\[
+ d=k\quad\Longleftrightarrow\quad
+ \sum_j s_k(B_j+B_{j+1})<\infty .
+\]
+In particular, in the plane with $K>0$ and infinite first moment, divide time into successive intervals of unit mass for $t\tr K(t)\dd t$. Then $d=1$ exactly when the sum of the smaller eigenvalues of the consecutive double intervals is finite. Otherwise $d=0$.
+\end{theorem}
+\begin{proof}
+Work with $y_u=-Hy$ in the new clock, renaming its variable $u$. For a solution, the squared oscillation on any double interval is bounded by its trace mass times $\int y^THy$ there. Thus
+$\sum_j y(j)^T(B_j+B_{j+1})y(j)<\infty$ by bounded overlap. For $l$ independent limiting classes, choose them orthonormally and use the minimum trace argument of Theorem 1 to get $\sum_j s_l(B_j+B_{j+1})<\infty$. This proves necessity and the upper bound.
+
+Conversely put $e_j=s_k(B_j+B_{j+1})$. Let $P_j$ project on the lowest $k$ directions of $B_j$, uniquely defined eventually since $s_k(B_j)\le e_j\to0$. For an orthonormal bottom frame $U$ of the double interval, $\|(I-P_i)U\|_F^2\le e_j/c$ for $i=j,j+1$, where the subscript denotes Frobenius norm. Hence $\|P_j-P_{j+1}\|_F^2\le 8e_j/c$ by the projection distance identity. Choose orthonormal frames $W_j$ of $P_j$ successively by projecting $W_j$ onto $P_{j+1}$ and taking its polar factor. Since $W_j^TP_{j+1}W_j=I+O(e_j)$,
+\[
+ \|W_{j+1}-W_j\|=O(\sqrt{e_j}),\qquad
+ \|W_j^T(W_{j+1}-W_j)\|=O(e_j).
+\]
+For any solution started at $m$ with $|y(m)|\le1$, put $a_j=\int_j^{j+1} y^THy$. Then $\sum_{j\ge m}a_j\le1/2$ and $|(I-P_j)y(j)|\le C\sqrt{a_j}$ by the same oscillation estimate on one interval and the gap. The equation gives
+$|W_j^T(y(j+1)-y(j))|\le\sqrt{e_j a_j}$.
+Consequently the change of $W_j^Ty(j)$ in one step is bounded by $C(e_j+\sqrt{e_j a_j})$, using also $|y(j+1)-y(j)|\le C\sqrt{a_j}$. The total change tends uniformly to zero as $m\to\infty$. Starting with $y(m)=W_m b$ shows that the limiting norm is at least $|b|/2$ for late $m$, by homogeneity. This gives $k$ independent classes. In the planar clock $\tr B_j=1$, so $\lambda_2(B_j)\ge1/2$.
+\end{proof}
+
+\paragraph{Where overlap matters.}
+For the first order test take trace-one rank-one projectors constant on successive units and alternating between the two coordinate axes. Each single interval has zero smallest eigenvalue, but each double interval has smallest eigenvalue one. The product contracts both directions. The proof also gives $y(j)=W_j b_\infty+o(1)$ in the convergent-series case and every $b_\infty$ occurs. Thus convergence of the transported frames themselves tests convergence of all velocities in this case.
+\clearpage
+\section{Finite minimizations and a question about excitation}
+The argument for the first order flow in Theorem~\ref{rank} is independent of the spring. Let $H\ge0$ be any locally integrable symmetric coefficient of $y_u=-Hy$. If $\int\tr H$ is finite the limiting rank is full, for instance by the determinant formula. Otherwise partition into successive finite intervals of unit trace mass. Flat portions may be assigned to either neighboring interval. The discrete proof uses only the mass bound and vanishing oscillation within each interval, so it applies without any hypothesis on the inverse clock. In particular it applies to a rank-one signal $H=\phi\phi^T$ with locally square integrable $\phi$.
+
+\begin{corollary}\label{finite}
+With unit trace masses $B_j$, let $z^T Q_{m,N}z$ be the minimum of \eqref{disc} over steps $m\le j<N$, starting with $w_m=z$ and with free $w_N$. The limit $Q_m=\lim_{N\to\infty} Q_{m,N}$ exists. If $d$ is the dimension of the first order quotient, the smallest $d$ eigenvalues of $Q_m$ tend to zero as $m\to\infty$ and all remaining eigenvalues are at least $1/2$ for every $m$. For the spring, the same conclusion holds with its velocity rank whenever these unit masses are taken for $H=t^2 K$ in logarithmic time.
+\end{corollary}
+\begin{proof}
+The minima are quadratic by finite-dimensional least squares on the allowed increments. They increase with $N$ and are bounded by $2|z|^2$ by taking $w_{j+1}=(I-B_j)w_j$: the cost is $2w_j^TB_j w_j$ and the squared norm drops by at least $w_j^TB_j w_j$. The infinite minimum equals the limit by taking a diagonal subsequence of finite minimizers. Indeed $\|B_j\|\le1$ and
+\[
+ \big||w_{j+1}|^2-|w_j|^2\big|
+ \le w_j^T B_j w_j+2\Delta_j^T B_j^\dagger\Delta_j
+\]
+by the range constraint and Cauchy--Schwarz. This gives compactness at each index. The minimizer is unique by strict convexity in allowed increments, and depends linearly on $z$ by the variational equations (orthogonality to all finite-cost variations of zero initial value).
+
+The map from $z$ to the minimizing class has rank at most $d$. On its kernel the sequence tends to zero, so the displayed bound gives cost at least $|z|^2/2$. Conversely, take $d$ sequences orthonormal at infinity. Their tail costs tend uniformly to zero on the coefficient unit sphere and their values at $m$ become orthonormal. Min--max proves the assertion.
+\end{proof}
+
+Consequently convergence to zero for every solution is equivalent to the following condition on interval integrals alone: for every sufficiently late $m$ some finite $N>m$ has $Q_{m,N}\ge I/4$. The witnesses can depend on the starting interval. In the plane the proof of Theorem~\ref{windows} on the same mass partition gives the simpler divergent-series criterion, since its oscillation bound only uses interval masses. These tests address the fixed-signal stability issue in Remark R7 of Barabanov and Ortega. Stability itself follows from contraction. They do not assert uniform rates or robustness to arbitrary perturbations of a regressor. The criterion is asymptotic even though each minimization is finite.
+
+\clearpage
+\section{Checks and consequences}
+\paragraph{Stability under changes of the coefficient.}
+On any common partition into consecutive finite intervals with endpoints tending to infinity and uniformly bounded trace masses, suppose two sets of interval matrices obey
+\[
+ c B_j\le \widetilde B_j\le C B_j,\qquad 0<c\le C<\infty .
+\]
+The ranges agree, and on the common range the inverse inequalities hold with reciprocal constants. Thus the two tests \eqref{disc} admit exactly the same sequences. Oscillations within each interval vanish for either first order system, so they have the same classes as paths. This permits arbitrary rearrangement within a block preserving its mass. It applies to velocities when both springs meet the no-return hypothesis. In fact then the unit log-time mass bound is automatic, and one may use any common partition having the stated mass bound via the first order correspondence.
+
+\paragraph{A separate check using the series.}
+For all three laws take clock $L=\log u$, so $dL=q\dd u$ and the stiffness density is $H/q$. Its trace tends to one, giving the planar gap. For $K_1$ the integral of the first diagonal entries over all late intervals is finite. For $K_2$, test each double interval $[j,j+2]$ on $R(\log j)e_1$. The angular departure is $O(1/j)$ there and the three entries of $C/q$ are respectively $O(j^{-2}), O(j^{-1}), 1$. The double-interval cost is $O(j^{-2})$. For $K_3$ the angle derivative in this clock is $e^L/L^2$. Integrating the oscillatory projector by parts on each double interval with reciprocal derivative $L^2e^{-L}$ gives its integral as $I+O(j^2e^{-j})$. The density differs from that projector by $o(1)$ uniformly on the tail. Thus the three ranks are independently recovered as $1,1,0$.
+
+\paragraph{Relation to earlier work.}
+A common shift of time places the examples on $[0,\infty)$. The speed theorem addresses the undamped symmetric systems question on p.~340 of \href{https://doi.org/10.3934/dcds.2025102}{Krisner and Troy}. The square identity and Riccati comparison are classical disconjugacy techniques. See \href{https://doi.org/10.1137/0517078}{Disconjugacy and comparison theorems for second-order linear systems} and the \href{https://github.com/long-mathematics/aging-oscillators/blob/main/matrix-springs.pdf}{finite moment companion}.
+
+The first order equation is a degenerate gradient flow. Compare \href{https://doi.org/10.1016/j.sysconle.2017.09.005}{Barabanov and Ortega (2017)}, especially their planar analysis, and \href{https://arxiv.org/abs/2006.02935}{Chitour, Mason and Prandi, Theorem 1.5} on generalized persistent excitation. The latter gives a sharp guarantee for a class with imposed interval bounds. The divergent-series implication for full decay in the planar test also follows by such excitation bounds on one parity of disjoint pairs. Here the finite-series converse uses the transverse gap and overlap for a given coefficient. The main structural assertion is the identity of asymptotic classes for the second order equation and the two first order flows. This AI-assisted draft has received internal checks only. No exhaustive priority claim is intended.
+
+\end{document}
