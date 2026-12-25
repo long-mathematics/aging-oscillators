@@ -3,7 +3,7 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
 \usepackage[margin=1in]{geometry}
 \usepackage[colorlinks=true,allcolors=teal]{hyperref}
-\usepackage{xcolor}
+\usepackage{xcolor,graphicx}
 \newtheorem{thm}{Theorem}[section]
 \newtheorem{lem}[thm]{Lemma}
 \newtheorem{cor}[thm]{Corollary}
@@ -106,6 +106,45 @@ At earlier times $0\le t\le T$, writing $\Theta=Z-z(t)$, one has
 \]
 The Bessel approximation supplies the small error bound when $z$ becomes order one.
 The terminal slope error above is absolute in scaled units. No relative claim is made at a cancellation. The free intercept at $t=0$ is $\sqrt L A-TV/\sqrt L$ and can be less well conditioned than the centered intercept.
+
+\subsection{Why combine renormalization with WKB?}
+\label{methods}
+The inverse angular frequency $1/\omega$ and the local aging time $\ell=-\omega/\omega'$ have ratio $\mu=|\omega'|/\omega^2$, the WKB parameter. Its late crossing of 1 locates the loss of adiabaticity. The last zero can occur elsewhere. For $p<1$ the initial derivative of the stretched exponential is singular, so the late crossing matters. No finite frequency zero supplies a simple Airy turning point.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{figures/methods.pdf}
+\end{center}
+\noindent\textbf{Figure 1.} At $T$ the phase estimate meets the two solutions normalized at infinity.
+
+\paragraph{What the rescaling selects.}
+Chen, Goldenfeld and Oono \cite{CGO} describe perturbative renormalization by allowing integration constants to evolve, recovering amplitude equations in multiple-scale problems. Here we rescale the frequency profile itself. At a point $b$ where $\omega>0$ and $\omega'<0$ put
+\[
+ (\mathcal R_b\omega)(s)=\frac{\omega(b+\ell(b)s)}{\omega(b)}.
+\]
+This function has value 1 and slope $-1$ at zero. At $b=T$ its square is exactly the rescaled coefficient in \eqref{res}. For a profile $h$, write $\ell_h=-h/h'$. Direct differentiation gives
+\[
+ \ell_{\mathcal R_b\omega}(s)=
+ \frac{\ell(b+\ell(b)s)}{\ell(b)},\qquad
+ \ell_{\mathcal R_b\omega}'(0)=\ell'(b).
+\]
+Consequently the normalized positive decreasing $C^2$ profiles fixed under every such change of origin are exactly
+\[
+ h_\delta(s)=(1+\delta s)^{-1/\delta},\qquad h_0(s)=e^{-s},
+\]
+on their natural open domains $1+\delta s>0$, or on restrictions where the identities are defined. Indeed invariance forces $\ell_h'(b)=\ell_h'(0)$, so $\ell_h(b)=1+\delta b$. Integrating the log derivative gives the displayed family. Conversely $1+\delta(b+(1+\delta b)s)=(1+\delta b)(1+\delta s)$ verifies invariance. The zero continuation used for negative $\delta$ lies outside this positive-profile statement.
+
+Freezing $\ell$ to its tangent at $T$ thus selects an exactly solvable profile with the same local derivative $\delta=d(r)$. In the stretched case $\delta=(1/p-1)/r$ is generally of order $1/r$, while the variation $H_r$ is only $O_p(r^{-2})$. This distinction explains the extra order of accuracy. The proof needs control beyond a Taylor expansion at a single point.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{figures/transition.pdf}
+\end{center}
+\noindent\textbf{Figure 2.} The exponential profile, with the bounded solution normalized to 1 at infinity. The dashed curve is $\sqrt{2/(\pi z)}\cos(z-\pi/4)$ with $z=e^{-s}$. The dotted curve shows the first two small-$z$ series terms for $s\ge0$.
+
+\paragraph{What the plot measures.}
+The last zero of the leading WKB expression in Figure~2 is at $-\log(3\pi/4)$, only $\log(j_{0,1}/(3\pi/4))\simeq0.0204$ scaled units later than the true zero. Yet it grows like $e^{s/2}/\sqrt\pi$ as $s\to\infty$. A close zero estimate alone does not certify the correct drift. For $0<z\le1$ the alternating Bessel series bounds the error of $1-z^2/4$ by $z^4/64$. For general laws the Volterra estimate plays the role of this tail expansion.
+
+\paragraph{Which method answers which question?}
+A regular expansion detects the first secular phase correction, and multiple scales separate fast motion from slow aging. Ordinary WKB integrates the phase cheaply through many cycles. The uniform comparison here retains Bessel functions at $z=O(1)$ and uses the integrable $z^{-2}$ weight in \eqref{liou} to propagate errors. Sturm separation and the lifted Pr\"ufer angle settle the integer count. The Wronskian gives the exact threshold characterization even when an asymptotic approximation cannot decide the sign of a tiny terminal velocity. In scattering language the late crossing arises near a pole of the scattering length, as discussed in Section~8.
 
 \section{Proof of the connection theorem}
 \subsection{The tail, including infinity}
@@ -363,5 +402,6 @@ If $m\ne1$, then $|q(\xi)|\sim |m^2-1|/(4\xi^2\log^2(1/\xi))$. Thus $\xi q$ is i
 \bibitem{OAI} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026}{Schanuel's conjecture}, December 2026 preprint.
 \bibitem{Long} C. D. Long and A.-A. Le Blanc, \href{https://hexagonmath.org/2612.01535v1}{A relative Schanuel theorem over fields of periods}, Hexagon 2612.01535v1 (2026), Proposition 8.1.
 \bibitem{KTeschl} A. Kostenko and G. Teschl, Spectral asymptotics for perturbed spherical Schr\"odinger operators and applications to quantum scattering, \href{https://arxiv.org/abs/1205.5049}{arXiv:1205.5049v2}.
+\bibitem{CGO} L.-Y. Chen, N. Goldenfeld and Y. Oono, The renormalization group and singular perturbations: multiple-scales, boundary layers and reductive perturbation theory, \href{https://arxiv.org/abs/hep-th/9506161}{arXiv:hep-th/9506161}.
 \end{thebibliography}
 \end{document}
