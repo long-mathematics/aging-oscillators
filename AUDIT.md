@@ -20,7 +20,7 @@ The standard-library certificate, full optional suite and separate angle checks 
 
 | Source | Substantial overlap or distinction |
 | --- | --- |
-| [Krisner and Troy](https://doi.org/10.3934/dcds.2025102), Theorems 1.3–1.5 and p. 341 | Qualitative oscillation results, integral criterion and bounded solutions precede this work. The reversal concerns a specific last-zero interpretation of their prediction. |
+| [Krisner and Troy](https://doi.org/10.3934/dcds.2025102), Theorems 1.3–1.5 and p. 340 | Qualitative oscillation results, integral criterion and bounded solutions precede this work. The reversal concerns a specific last-zero interpretation of their prediction. |
 | [Liverts and Barnea](https://arxiv.org/pdf/1104.3680), VI–VII, (55)–(56) and reference 28 | The regular-origin zero-angular-momentum action rule already gives the Dirichlet quarter-phase. Their source is Karnakov, Mur and Popov, JETP 89 (1999), 271–278, consulted indirectly. |
 | [Eltschka et al.](https://doi.org/10.1088/0953-4075/33/19/315) and [Friedrich and Raab](https://doi.org/10.1103/PhysRevA.77.012703) | Matching an attractive tail to the total semiclassical action, power-law order and scattering-length dependence have priority. Abstract and formula comparisons do not exclude stronger overlap in this literature. |
 | [Kaiser](https://doi.org/10.3390/axioms15020085), (17)–(18) | Exact exponential Bessel solutions and poles at J₀ zeros. The simple pole alone is classical. |

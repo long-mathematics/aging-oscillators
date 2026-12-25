@@ -62,6 +62,20 @@ For an exponentially weakening spring the exact bounded motion in scaled time is
 - **Integral equations** control the late motion and the small velocity that determines a delayed crossing.
 - **Smooth quantization** locates exact resonances. Derivative bounds show when sampling one spring at those resonances distributes the other phases uniformly, even when a leading approximation predicts perfect alignment.
 
+## What changes when springs are coupled?
+
+A coupled system can move steadily away from the origin while one of its coordinates keeps changing sign. So it matters whether we ask when **one mass** crosses equilibrium or when **all masses** return together.
+
+For a continuous symmetric positive definite stiffness matrix $K(t)$, the following condition is exact.
+
+$$
+\int_0^\infty t\,\operatorname{tr}K(t)\,dt<\infty.
+$$
+
+It guarantees that every sufficiently late launch from the origin with nonzero velocity moves strictly farther away and approaches a nonzero velocity. Conversely, that escape property forces the integral to be finite. The same condition lets us prescribe any final resting position. The springs can be strongly coupled, and their normal modes can rotate over time.
+
+[The system theorem and an example with infinitely many coordinate crossings](matrix-springs.pdf) address the two questions raised by [Krisner and Troy](https://doi.org/10.3934/dcds.2025102) about other stiffness laws and systems of oscillators.
+
 ## Beyond the basic spring
 
 For a class of aging laws with a logarithmic correction, the discrepancy of the sampled phases decays at least as fast as a fixed negative power of the sample size. For power-law tails the frequency of reversals depends on the mean reciprocal of the normalized last-zero time. At one critical decay rate the final zeros instead follow an Airy profile.
@@ -75,6 +89,7 @@ The papers also examine weakly coupled springs, a cubic restoring force, exponen
 | [Aging oscillators beyond exponential decay](aging-laws.pdf) | Where is the sharp threshold? How do initial conditions determine the final motion? | [Source](aging-laws.tex) · [Audit](AUDIT.md) |
 | [Resonance sampling for aging oscillators](resonance-sampling.pdf) | When do last-zero times reverse? How often and by how much? | [Source](resonance-sampling.tex) · [Audit](AUDIT-SAMPLING.md) |
 | [Resonance statistics beyond stretched exponentials](universality.pdf) | What controls phase sampling, locking, critical decay and weak interactions? | [Source](universality.tex) · [Audit](AUDIT-UNIVERSALITY.md) |
+| [When does a system of aging springs stop returning?](matrix-springs.pdf) | Which scalar conclusions carry over to coupled motion? How do the final returns disappear? | [Source](matrix-springs.tex) · [Audit](AUDIT-MATRIX.md) |
 
 These are AI-assisted research drafts. The audit notes give proof checks, literature comparisons and limitations. They have not undergone external peer review.
 
@@ -89,6 +104,7 @@ python check_aging.py --test
 python audit_checks.py
 python check_sampling.py
 python check_universality.py
+python check_matrix.py
 python figures.py
 python reversal_figure.py
 ~~~
@@ -96,7 +112,7 @@ python reversal_figure.py
 Compile each LaTeX source twice with pdfLaTeX, or run the following from the repository root.
 
 ~~~sh
-latexmk -pdf aging-laws.tex resonance-sampling.tex universality.tex
+latexmk -pdf aging-laws.tex resonance-sampling.tex universality.tex matrix-springs.tex
 ~~~
 
 </details>

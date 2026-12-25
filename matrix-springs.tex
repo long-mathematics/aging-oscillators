@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\tr}{\operatorname{tr}}
+\title{When does a system of aging springs stop returning?\\[2pt]
+\large Sharp escape, mixed boundary times and the questions of Krisner and Troy}
+\author{Long Mathematics \quad$\cdot$\quad Research draft}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For continuous symmetric positive stiffness matrices we characterize existence of a full family of solutions with prescribed terminal displacement and of a time after which all launches from the origin escape with nonzero limiting velocity. Both are equivalent to one finite moment. We identify the sharp time, count returns with multiplicity and compute how the last returns diverge at a multiple threshold. We give a matrix comparison for consecutive mixed boundary intervals. Even analytic, strictly decreasing stiffness in the matrix order allows infinitely many zeros of a single coordinate. We relate these distinctions to the two questions and the prediction on p.~340 of Krisner and Troy.
+\end{abstract}
+
+\section{Which conclusions carry over?}
+Krisner and Troy \cite[p.~340]{KT} ask about more general stiffness laws (Q1) and systems (Q2) following their Theorems 1.3--1.5. We use continuous stiffness and unit mass, or equivalently constant positive definite mass after a fixed change of coordinates. The norm in the latter case is the mass norm. Theorems~\ref{threshold} and \ref{return} below allow arbitrarily strong coupling and changing eigenspaces. Only the comparison of successive oscillations requires monotone decay. The final section treats their separate prediction about two stretched exponents.
+
+Let $K:[0,\infty)\to\R^{n\times n}$ be continuous, symmetric and positive definite. Write
+\[
+ x''+K(t)x=0,\qquad Y_s(s)=0,\quad Y_s'(s)=I
+\]
+where $Y_s$ is the matrix solution. A return from $s$ at $t>s$ means that some nonzero launch $x=Y_s v$ hits the origin at $t$. Its multiplicity is $\dim\ker Y_s(t)$. Different return times can correspond to different launches. A full terminal family is a matrix solution $B(t)\to I$.
+
+\begin{thm}[Sharp escape criterion]\label{threshold}
+The following are equivalent.
+\begin{enumerate}
+\item $\int_0^\infty t\,\tr K(t)\dd t<\infty$.
+\item There is a full terminal family.
+\item At some $s\ge0$ every nonzero launch from the origin has a finite nonzero limiting velocity.
+\item For all sufficiently late $s$ every nonzero launch has strictly increasing distance from the origin on $(s,\infty)$ and finite nonzero limiting velocity.
+\end{enumerate}
+Under these conditions $B$ is unique, the bounded solutions are precisely $Bv$, and
+\[
+ Y_s'(t)\longrightarrow B(s)^t,\qquad Y_s(t)/t\longrightarrow B(s)^t .
+\]
+Here the superscript $t$ on a matrix denotes transpose. Define
+\[
+ \mu_1(s)=\sup_{x(s)=0}
+ \frac{\int_s^\infty x^t K x\dd t}{\int_s^\infty |x'|^2\dd t}
+\]
+over locally absolutely continuous paths with finite nonzero denominator. The launch property in item 4 at a specified $s$ holds exactly when $\mu_1(s)<1$. If $\mu_1(0)\ge1$, the unique point $\tau$ with $\mu_1(\tau)=1$ is the largest zero of $\det B$. The property holds precisely for $s>\tau$. Otherwise it holds from $s=0$ inclusive.
+\end{thm}
+
+\begin{proof}
+Assume the moment condition. The Volterra equation
+\[
+ B(t)=I-\int_t^\infty (u-t)K(u)B(u)\dd u
+\]
+has a bounded solution by iteration with majorant $(\int_t^\infty u\|K(u)\|\dd u)^j/j!$ at order $j$. It satisfies $B'=o(1/t)$. Every solution grows at most linearly by the forward integral equation divided by $1+t$ and Gronwall. Thus $x'$ has a finite limit $v_\infty$ since $Kx$ is integrable. The matrix Wronskian gives
+\[
+ B^t x'-B'^t x=v_\infty,\qquad B^t B'-B'^t B=0 .
+\]
+At a late time $B$ is invertible, so this velocity map is onto. Its kernel has dimension $n$ and contains the columns of $B$. This proves the boundedness and uniqueness statements and the formula for launches. Invertibility at late times implies item 3.
+
+Conversely if $B\to I$ then $f=\tr B$ has $-f''=\tr(KB)\ge\tr K/2$ eventually since the symmetric part of $B$ is then at least $I/2$. A concave function with finite limit on a tail has decreasing derivative tending to zero. Integrating twice gives the finite first moment. If instead item 3 holds, let $V=Y_s'(\infty)$, which is invertible by testing every initial velocity. Then $Y_s V^{-1}/t\to I$ and $-\tr(Y_s V^{-1})''\ge t\,\tr K/2$ eventually. Integrate once and use convergence of the derivative. Thus either condition implies item 1. Item 4 implies item 3.
+
+For the variational assertions put $A_s f(t)=K(t)^{1/2}\int_s^t f(u)\dd u$ on $t\ge s$, extended by zero on the left. On the common space $L^2([0,\infty),\R^n)$,
+\[
+ \mu_1(s)=\|A_s\|^2\le\|A_s\|_{\rm HS}^2
+ =\int_s^\infty(t-s)\tr K(t)\dd t.
+\]
+The kernel is continuous in $s$ in Hilbert--Schmidt norm by dominated convergence. Denote the positive eigenvalues of $A_s^*A_s$ in decreasing order by $\mu_j(s)$, with repetitions. They are continuous, tend to zero at infinity, and decrease strictly with $s$. Indeed the path spaces are nested by zero extension. If a $j$th value were unchanged, in the first $j$ eigenspace directions on the smaller space choose a nonzero combination orthogonal in derivative norm to the first $j-1$ directions on the larger space. Equality forces an eigenfunction on the larger space. The weak equation $-x''=\mu_j^{-1}Kx$ then contradicts vanishing on an interval. There are infinitely many positive eigenvalues since the map is injective on functions supported to the right of $s$.
+
+At eigenvalue one the path equation is exactly the spring equation. A square-integrable derivative forces the limiting velocity to vanish. Conversely a bounded column combination vanishing at $s$ has square-integrable derivative and satisfies the weak equation by integration by parts, since a test path grows at most as $\sqrt{t-s}$. Thus
+\begin{equation}\label{kernel}
+ \#\{j:\mu_j(s)=1\}=\dim\ker B(s).
+\end{equation}
+If $\mu_1(s)<1$, extend the launch as a constant after any fixed $t>s$ and apply the inequality to this path. Integrating the differential equation yields
+\[
+ x(t)^t x'(t)=\int_s^t (|x'|^2-x^t Kx)\dd u
+ \ \ge (1-\mu_1(s))\int_s^t |x'|^2\dd u>0.
+\]
+The velocity is nonzero by \eqref{kernel}. At equality $\mu_1(s)=1$ there is a nontrivial bounded launch. For $\mu_1(s)>1$ there is a return by Proposition~\ref{count}, whose proof uses only the spectral facts already proved.
+\end{proof}
+
+\begin{prop}[Counting returns]\label{count}
+Under the moment condition,
+\[
+ \sum_{t>s}\dim\ker Y_s(t)
+ =\#\{j:\mu_j(s)>1\}
+ =\sum_{u>s}\dim\ker B(u)
+ \ \le\int_s^\infty(t-s)\tr K(t)\dd t.
+\]
+\end{prop}
+\begin{proof}
+For the first equality use the same variational quotient on $[s,t]$ with both endpoint values zero. Its $j$th eigenvalue increases strictly with $t$ by zero extension and the same min--max orthogonality argument. It is continuous by rescaling to a unit interval and starts at zero in the limit $t\downarrow s$. As $t\to\infty$ it increases to $\mu_j(s)$ by density and min--max. Indeed a path may first be truncated to a constant after a large time, then tapered to zero over an arbitrarily long interval at arbitrarily small extra derivative cost. Apply this to a basis of each fixed finite-dimensional testing space. Crossing one is equivalent to a Dirichlet solution, with the stated multiplicity. The second equality follows from \eqref{kernel} and strict decrease. The final bound is the trace bound for $A_s^*A_s$.
+\end{proof}
+
+\paragraph{Scalar consequence for Q1.}
+For continuous $k>0$, the first moment is necessary and sufficient for a solution with prescribed nonzero finite limit, and equivalently for uniform late escape with nonzero limiting slope. After a late zero the sign of $x'$ is fixed and $x''$ has the opposite sign. Strict decrease of $k$ gives the oscillatory comparisons below without any dilation ansatz. Under the moment condition all nonzero solutions have only finitely many zeros, by bounded or linear asymptotics and uniqueness on compact intervals. For instance $k=(1+t)^{-p}$ has the full terminal property exactly for $p>2$. Finite zero count alone is weaker, as the nonoscillatory Euler equation with $k=c/(1+t)^2$, $0<c\le1/4$, shows.
+
+\section{How returns disappear}
+\begin{thm}[Multiple last return]\label{return}
+Suppose the moment condition holds and the threshold $\tau$ is positive. Let $E=\ker B(\tau)$ have dimension $r$, and let $\sigma_1,\ldots,\sigma_r$ be the singular values of $D=B'(\tau)|_E$. They are positive. For $s=\tau-h$, $h\downarrow0$, there are exactly $r$ return times counted with multiplicity. As multisets,
+\[
+ \{h(t_j-\tau):1\le j\le r\}\ \longrightarrow\
+ \{\sigma_j^{-2}:1\le j\le r\}.
+\]
+This uses only a first moment, without an asymptotic intercept.
+\end{thm}
+\begin{proof}
+By uniqueness $D$ is injective and by the Wronskian it maps onto $U=\ker B(\tau)^t$. Put $J=D^{-1}\Pi_U$ with $\Pi_U$ the orthogonal projection. In the decompositions $E\oplus E^\perp$ and $U\oplus U^\perp$, $B(\tau)$ has an invertible lower right block and all other blocks zero. The upper left block of $B(\tau-h)$ is $-hD+O(h^2)$ and the off-diagonal blocks are $O(h)$. The Schur complement yields
+\[
+ B(s)^{-1}=-J/h+O(1).
+\]
+Proposition~\ref{count} and continuity of the eigenvalues give exactly $r$ returns for small $h$ (the next eigenvalue at $\tau$ is strictly below one).
+
+Fix $t_0>\tau$. For $t\ge t_0$ reduction of order using the Wronskian gives
+\[
+ Y_s(t)=B(t)[C(s)+Q(t)B(s)^t],\quad
+ C(s)=B(t_0)^{-1}Y_s(t_0),\qquad
+ Q(t)=\int_{t_0}^t B^{-1}B^{-t}\dd u .
+\]
+Here $B^{-t}=(B^{-1})^t$. We have $Q'>0$ in the definite order and $Q(t)/t\to I$. Since $Y_s^tY_s'$ is symmetric, so is $S(s)=-C(s)B(s)^{-t}$. For $v\in U$, the solution $Y_\tau v$ equals $B Jv$ by its data at $\tau$. Thus $C(\tau)|_U=J|_U$. Continuous differentiability of the launch matrix in $s$ (or the fundamental matrix at $s$) gives
+\[
+ S(s)=JJ^t/h+O(1).
+\]
+The return equation is singularity of $Q(t)-S(s)$. On every compact positive interval of $u$, the symmetric matrix $h[Q(\tau+u/h)-S(s)]$ converges uniformly to $uI-JJ^t$. Its ordered eigenvalues are strictly increasing in $u$. Bracket each distinct positive eigenvalue of $JJ^t$ by disjoint small intervals. The change of negative index across each such interval gives its full multiplicity of crossings for small $h$. These account for all $r$ returns. The positive eigenvalues of $JJ^t$ are exactly the stated inverse squares.
+\end{proof}
+
+\section{What to count during oscillation}
+Suppose now $K(t_1)-K(t_2)>0$ in the positive definite order whenever $t_1<t_2$. A zero means $x=0$ and a rest means $x'=0$, each as a vector. For any nonzero trajectory the functions
+\[
+ |x|^2+x'^t K^{-1}x',\qquad |x'|^2+x^t Kx
+\]
+are nondecreasing and nonincreasing respectively. Indeed their Stieltjes differentials are $x'^t(\dd K^{-1})x'$ and $x^t(\dd K)x$. The matrices have locally bounded variation by polarization. Under the stronger assumption $K\in C^1$ and $-K'>0$, strictness follows since vector zeros and rests are isolated. In the scalar case strict monotonicity alone suffices by the same isolation and positive mass on each open interval. Thus displacement amplitudes at rests increase and speeds at zeros decrease, strictly under these conditions. A radial extremum need not be a vector rest.
+
+\begin{prop}[Mixed boundary intervals]
+On adjacent intervals $[a,b]$, $[b,c]$ prescribe alternating zero and rest boundary conditions, with the same condition at $b$. Suppose the $j$th variational eigenvalue of each mixed problem is one, using the quotient in Theorem~\ref{threshold} restricted to the interval and imposing only the zero endpoint in the path space. Then $c-b>b-a$. This includes the sequence of first mixed events, whenever they occur. In dimension one it gives all the strict consecutive zero-to-extremum and extremum-to-zero inequalities of Krisner and Troy.
+\end{prop}
+\begin{proof}
+At matched lengths $l=b-a$, reflect the left interval about $b$. The two problems have identical path spaces in distance $u$ from $b$, and $K(b-u)>K(b+u)$ for $0<u<l$. The left $j$th eigenvalue is strictly larger by testing on the first $j$ right eigendirections and using compactness of their unit sphere. Each eigenvalue on the right increases strictly with length. At a moving zero end extend paths by zero and use the uniqueness argument of Theorem~\ref{threshold}. At a moving free end extend by a constant. The quotient cannot decrease. In the equality case the orthogonality argument forces an extended eigenfunction constant on the added interval, necessarily zero there since $K$ is invertible. This too contradicts uniqueness. The right interval must therefore be longer. The free end has derivative zero by natural boundary conditions. On short intervals the largest quotient tends to zero. Thus the first event has index one, and in one dimension uniqueness makes successive mixed intervals of a single solution first events.
+\end{proof}
+No identification of different indices, or of consecutive vector events on a single general trajectory with the first mixed events, is implicit.
+
+\section{A coordinate obstruction}
+For a fixed unit vector $e$ consider the following test on a tail. For every solution, every simple zero there of $e^t x$ must be followed forever by a derivative of the same strict sign as at the zero. Under the moment hypothesis this test holds on some tail if and only if $e$ is an eigenvector of $K(t)$ throughout some tail. Sufficiency follows from scalar decoupling and Theorem~\ref{threshold}. For necessity fix a time $s$ on the proposed tail. If $e^t K(s)y>0$ for some $y\perp e$, launch with $x(s)=y$ and $x'(s)=\delta e$. At $\delta=0$ the projected derivative becomes negative immediately. By continuous dependence it is negative at a fixed nearby later time for all sufficiently small positive $\delta$, which contradicts the test. Changing the sign of $y$ proves the claim. A common tail for every projected direction therefore requires $K$ proportional to $I$ there. Even if the onset may depend on direction, it suffices to test a finite basis and its pairwise sums and take the latest onset.
+
+In fact, set
+\[
+ K(t)=e^{-t}\left[I+\eta
+ \begin{pmatrix}\cos t&\sin t\\ \sin t&-\cos t\end{pmatrix}\right],
+ \qquad 0<\eta<1/\sqrt2 .
+\]
+These matrices need not commute. They are positive definite and $-K'>0$ since the oscillatory matrix and its derivative square to $I$ and anticommute. The bounded solution $x=B e_1$ has
+\[
+ x_2(t)=-\eta e^{-t}\int_0^\infty u e^{-u}\sin(t+u)\dd u+O(e^{-2t})
+       =-\tfrac{\eta}{2}e^{-t}\cos t+O(e^{-2t}).
+\]
+The error follows by one Volterra substitution since $B-I=O(e^{-t})$. The error has the same bound after one derivative by the differentiated integral. Thus this coordinate has infinitely many late simple zeros, while $x$ tends to a nonzero vector. In particular no coordinatewise version of all three scalar conclusions holds in general.
+
+\section{The separate prediction about exponents}
+For $k=e^{-\epsilon t^p}$ fix $0<p_-<1<p_+$, take common data $(1,0)$ as in \cite[p.~340]{KT} and let $\epsilon\downarrow0$. The same statements hold for separate fixed nonzero data. Put $m=1/p$, $\lambda=(2/\epsilon)^m$. By \cite[Sections 3--5]{base}, the positive zero count is asymptotic to $\Gamma(1+m)\lambda/\pi$ and the sharp threshold is asymptotic to $\lambda(\log\lambda)^m$. Both ratios (minus exponent over plus exponent) diverge. For bounded solutions the last zero is that threshold.
+
+For the last zeros of the fixed-data solutions put $R=t_{*,+}/t_{*,-}$. By \cite[Theorems 1 and 2, Section 7]{comp},
+\[
+ \liminf R=0,\qquad \limsup R=\infty .
+\]
+Even requiring \emph{both solutions unbounded} does not rescue a pointwise order. For each fixed $b>0$ the event $R>b$ has positive relative measure tending to zero on $[E,2E]$ for all sufficiently small $E$. Its complement has asymptotically full relative measure. Removing the discrete resonances of either spring changes neither measure. Taking successively $b=j$ and $b=1/j$ gives both sequences with both solutions unbounded. Hence the predicted ordering holds for counts, for sharp thresholds and in probability under this sampling of the physical parameter. It fails as an eventual statement about the final crossing of each unbounded trajectory.
+
+\paragraph{A stronger sampling statement.}
+For almost every fixed $u\in[1,2]$ one has $R(2^{-j}u)\to0$. Indeed for each positive rational threshold the probabilities from \cite[Section 7]{comp} are summable in $j$ because $m_--m_+>0$. Apply the first Borel--Cantelli lemma and intersect the countably many full-measure sets. The same argument works for any predetermined sequence of scales for which those probabilities are summable. No independence is required.
+
+\paragraph{Precedents and scope.}
+Zero-energy matrix solutions and bounded data are classical \cite[Section 5]{AKW}. The variational count uses standard matrix oscillation and Birman--Schwinger ideas \cite{SU,Weder}. The present note gives direct proofs for the aging-spring questions, including the moving launch time and the coordinate obstruction. It assumes symmetric positive stiffness and no damping or forcing. We make no claim of priority for matrix oscillation theory, the scalar comparison principle or the existence of a normalized matrix at infinity. This is an AI-assisted draft without external review.
+
+\begin{small}
+\begin{thebibliography}{9}
+\bibitem{KT} E. V. Krisner and W. C. Troy, \href{https://doi.org/10.3934/dcds.2025102}{New insights into the behavior of the classic aging spring problem}, Discrete Contin. Dyn. Syst. 46 (2026), 331--347.
+\bibitem{base} Long Mathematics, \href{https://github.com/long-mathematics/aging-oscillators/blob/main/aging-laws.pdf}{Aging oscillators beyond exponential decay}.
+\bibitem{comp} Long Mathematics, \href{https://github.com/long-mathematics/aging-oscillators/blob/main/resonance-sampling.pdf}{Resonance sampling for aging oscillators}.
+\bibitem{AKW} T. Aktosun, M. Klaus and R. Weder, \href{https://arxiv.org/abs/1105.1794}{Small-energy analysis for the selfadjoint matrix Schr\"odinger operator on the half line}.
+\bibitem{SU} H. Schulz-Baldes and L. Urban, \href{https://arxiv.org/abs/1907.11494}{Space versus energy oscillations of Pr\"ufer phases for matrix Sturm--Liouville and Jacobi operators}.
+\bibitem{Weder} R. Weder, \href{https://arxiv.org/abs/1705.03157}{The number of eigenvalues of the matrix Schr\"odinger operator on the half line with general boundary conditions}.
+\end{thebibliography}
+\end{small}
+\end{document}
