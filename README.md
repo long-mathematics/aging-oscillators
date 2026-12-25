@@ -4,6 +4,22 @@ When does a weakening spring stop oscillating? The last zero of the **bounded so
 
 **[Read the manuscript](aging-laws.pdf)** · [LaTeX source](aging-laws.tex) · [Audit and literature comparison](AUDIT.md)
 
+**[Companion on resonance sampling](resonance-sampling.pdf)** · [LaTeX source](resonance-sampling.tex) · [Proof audit and priority check](AUDIT-SAMPLING.md)
+
+## How often does the last-zero ordering reverse?
+
+Fix nonzero initial data for each stretched-exponential spring. Sample the exact parameters at which the spring with exponent $p_0$ has a bounded solution for its chosen data. For any finite family of distinct exponents $0<p_i<p_0$, the other springs' phase offsets modulo $\pi$ are jointly uniform along this sequence. Their centered and scaled last zeros have a product limiting law.
+
+This removes the exceptional set in the main manuscript's reversal result. For every pair $0<p_1<p_0$, write $R$ for the last-zero time of the first spring divided by that of the second. The ratio has lower limit zero and upper limit infinity. To measure the rare reversals, sample $\varepsilon$ uniformly on $[E,2E]$. For example, when $p_0=1$ and $p_1=1/2$,
+
+$$
+\Pr(R>1)\sim\frac{3E}{32\log^2(2/E)}\qquad(E\to0^+).
+$$
+
+For every pair the conditional tail $\Pr(R>a\mid R>1)$ is asymptotic to $1/a$ with uniform relative error for $a\ge1$. The exact resonance sequence and the continuous sampling interval answer different questions.
+
+**Why the derivative estimates matter.** For exponents 2 and 1 with horizontal initial data, the leading approximation predicts the same phase at every resonance. A logarithmic correction breaks that pattern. Sections 3–4 of the companion construct a smooth equation for the exact resonance locations and control the derivatives needed to prove cancellation. Section 2 gives an all-orders expansion of the centered connection matrix for fixed stretched exponentials.
+
 ## Where leading WKB loses accuracy
 
 Consider the aging spring
@@ -72,10 +88,11 @@ Use Python 3.10 or later without optimization. The first command uses only the s
 python check_aging.py
 python check_aging.py --test
 python audit_checks.py
+python check_sampling.py
 ```
 
-The vector figures are included. To regenerate the PDF and SVG versions, run `python figures.py` with Matplotlib, NumPy and SciPy installed. Compile the manuscript with a standard TeX distribution using `latexmk -pdf aging-laws.tex`, or run pdfLaTeX twice. The PDF is included for convenience.
+The vector figures are included. To regenerate the PDF and SVG versions, run `python figures.py` with Matplotlib, NumPy and SciPy installed. Compile both papers with a standard TeX distribution using `latexmk -pdf aging-laws.tex resonance-sampling.tex`, or run pdfLaTeX twice on each source. Both PDFs are included.
 
 ## Research status
 
-Research manuscript with AI-generated mathematical arguments, text and checks. The audit is an internal rederivation and set of reproducible tests. External review and independent replication are welcome. The manuscript distinguishes unconditional results from consequences of recent preprints. No priority claim is made for the exact solvable models, the leading quarter-phase or the general use of Bessel matching.
+Research drafts with AI-generated mathematical arguments, text and checks. The audit is an internal rederivation and set of reproducible tests. External review and independent replication are welcome. The manuscript distinguishes unconditional results from consequences of recent preprints. No priority claim is made for the exact solvable models, the leading quarter-phase or the general use of Bessel matching.
