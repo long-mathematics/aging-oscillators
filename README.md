@@ -99,7 +99,7 @@ When the frequencies decay on a common scale, [the matrix connection formula](ma
 For a spring with no returns after a fixed starting time, there is a surprisingly short calculation. When the trace integral above diverges, split it into units as in the planar test. On each interval form the matrix
 
 $$
-B_j=\int_{I_j} t K(t)\,dt.
+B_j=\int_{I_j} t K(t) \mathrm{d}t.
 $$
 
 Start with the identity matrix and multiply on the left by $I-B_j/2$ at each step. **Every velocity tends to zero exactly when this product tends to zero.** The rank of the limiting Gram matrix counts how many independent motions retain speed. The product can keep turning even when its Gram matrix settles.
