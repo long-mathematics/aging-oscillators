@@ -149,18 +149,18 @@ The papers also examine weakly coupled springs, a cubic restoring force, exponen
 
 ## Papers and proofs
 
-| Paper | What it explains | Files |
-| --- | --- | --- |
-| [I. Aging oscillators beyond exponential decay](papers/I.pdf) | How the last crossing and final velocity emerge from a Bessel approximation. | [TeX](papers/I.tex) · [With figures](papers/I.zip) |
-| [II. Resonance statistics for aging oscillators](papers/II.pdf) | How often the order of the last crossings reverses, and how phase locking prevents it. | [TeX](papers/II.tex) |
-| [III. Escape and limiting speed in systems of aging springs](papers/III.pdf) | How identical stiffness eigenvalues can give three different long-term motions. | [TeX](papers/III.tex) |
-| [IV. A connection formula for strongly coupled aging springs](papers/IV.pdf) | How to track mode mixing through frequency crossings. | [TeX](papers/IV.tex) |
-| [V. When does every solution of a degenerate gradient flow decay?](papers/V.pdf) | Which observation sequences force decay, and which perturbations preserve it. | [TeX](papers/V.tex) |
-| [VI. How much decay do interval Gramians determine?](papers/VI.pdf) | What averaged measurements reveal about dissipation, noise and logarithmic decay. | [TeX](papers/VI.tex) |
+| Paper | What it explains | Files | Hexagon ID |
+| --- | --- | --- | --- |
+| [I. Aging oscillators beyond exponential decay](papers/I.pdf) | How the last crossing and final velocity emerge from a Bessel approximation. | [TeX](papers/I.tex) · [ZIP](papers/I.zip) | 2612.07724 |
+| [II. Resonance statistics for aging oscillators](papers/II.pdf) | How often the order of the last crossings reverses, and how phase locking prevents it. | [TeX](papers/II.tex) · [ZIP](papers/II.zip) | 2612.07725 |
+| [III. Escape and limiting speed in systems of aging springs](papers/III.pdf) | How identical stiffness eigenvalues can give three different long-term motions. | [TeX](papers/III.tex) · [ZIP](papers/III.zip) | 2612.07726 |
+| [IV. A connection formula for strongly coupled aging springs](papers/IV.pdf) | How to track mode mixing through frequency crossings. | [TeX](papers/IV.tex) · [ZIP](papers/IV.zip) | 2612.07727 |
+| [V. When does every solution of a degenerate gradient flow decay?](papers/V.pdf) | Which observation sequences force decay, and which perturbations preserve it. | [TeX](papers/V.tex) · [ZIP](papers/V.zip) | 2612.07728 |
+| [VI. How much decay do interval Gramians determine?](papers/VI.pdf) | What averaged measurements reveal about dissipation, noise and logarithmic decay. | [TeX](papers/VI.tex) · [ZIP](papers/VI.zip) | 2612.07729 |
 
 [Proof checks, prior work and limitations](papers/REVIEW.md) · [File checksums](papers/SHA256SUMS)
 
-These preprints were primarily AI-generated. No human verification or external peer review is claimed. The six papers above consolidate the earlier drafts retained at the repository root.
+All six preprints were submitted to [Hexagon](https://hexagonmath.org/) on 25 December 2026 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The identifiers are submission receipts. Public availability on Hexagon depends on moderation. The papers were primarily AI-generated. No human verification or external peer review is claimed. The six papers above consolidate the earlier drafts retained at the repository root.
 
 <details>
 <summary>Reproduce the calculations and figures</summary>
