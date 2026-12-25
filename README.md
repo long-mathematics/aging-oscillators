@@ -230,13 +230,13 @@ The constants are independent of $N$. With only the cell condition, the proof gi
 | [V. When does every solution of a degenerate gradient flow decay?](papers/V.pdf) | Which observation sequences force decay, and which perturbations preserve it. | [TeX](papers/V.tex) · [ZIP](papers/V.zip) | 2612.07728 |
 | [VI. How much decay do interval Gramians determine?](papers/VI.pdf) | What averaged measurements reveal about dissipation, noise and logarithmic decay. | [TeX](papers/VI.tex) · [ZIP](papers/VI.zip) | 2612.07729 |
 | [VII. Moving windows and intermittent observation of the free Schrödinger equation](papers/VII.pdf) | Optimal timing for a detector, observability in all dimensions and decay of massless waves. | [TeX](papers/VII.tex) · [ZIP](papers/VII.zip) | 2612.07742 |
-| [VIII. Polynomial wave decay for measurable thick damping](papers/VIII.pdf) | Why a fixed volume fraction suffices even when the damped set has empty interior. | [TeX](papers/VIII.tex) · [ZIP](papers/VIII.zip) | Repository preprint |
+| [VIII. Polynomial wave decay for measurable thick damping](papers/VIII.pdf) | Why a fixed volume fraction suffices even when the damped set has empty interior. | [TeX](papers/VIII.tex) · [ZIP](papers/VIII.zip) | 2612.07763 |
 | [IX. Observing free Schrödinger waves through hyperplane slices](papers/IX.pdf) | When rough detectors give frequency-independent observation, and an exact finite test for general thickness. | [TeX](papers/IX.tex) · [ZIP](papers/IX.zip) | Repository preprint |
 | [X. Schrödinger observation after deletions of linear volume growth](papers/X.pdf) | How much of a detector can be removed while preserving observation at the same time. | [TeX](papers/X.tex) · [ZIP](papers/X.zip) | Repository preprint |
 
 [Proof checks, prior work and limitations](papers/REVIEW.md) · [File checksums](papers/SHA256SUMS)
 
-Papers I–VII were submitted to [Hexagon](https://hexagonmath.org/) on 25 December 2026 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The identifiers are submission receipts. Public availability on Hexagon depends on moderation. The papers were primarily AI-generated. No human verification or external peer review is claimed. Papers I–VI consolidate the earlier drafts retained at the repository root.
+Papers I–VIII were submitted to [Hexagon](https://hexagonmath.org/) on 25 December 2026 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The identifiers are submission receipts. Public availability on Hexagon depends on moderation. The papers were primarily AI-generated. No human verification or external peer review is claimed. Papers I–VI consolidate the earlier drafts retained at the repository root.
 
 <details>
 <summary>Reproduce the calculations and figures</summary>

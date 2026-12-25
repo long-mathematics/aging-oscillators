@@ -74,7 +74,9 @@ The single file `main.tex` in [VII.zip](VII.zip) is byte-identical to [VII.tex](
 
 Theorem 3 gives a polynomial estimate on a thin Fourier shell using the original measurable set. Two cap selection arguments check the simultaneous mass and gradient bounds. Lemma 4 charges the full cost of the shell complement. Lemma 5 handles zero temporal frequency without an inverse wave operator. Theorem 1 and Section 5 distinguish uniform decay from the generator domain and decay for individual finite-energy solutions. Corollary 6 concerns polynomial stability for every fractional order.
 
-Paper VIII is a repository preprint. Its standalone archive contains the source as main.tex. The internal audit found no blocking issue. The arguments have no external referee report or formal verification. The proof of the rough-set result is separate from the submitted Paper VII.
+Paper VIII was submitted to Hexagon on 25 December 2026 under CC BY 4.0 as **2612.07763**, with primarily AI-generated text and no parts checked and understood by a human. The private preview compiled successfully. The receipt confirms submission, with public release subject to moderation. Hexagon recorded source-package SHA-256 `52e62973631abf2da95b01b79f32138d989674f6dad015e159d6da0cf271a2ff`. The displayed prefixes for main.tex and VIII.zip match the [repository checksums](SHA256SUMS). The sole file in [VIII.zip](VIII.zip) is byte-identical to [VIII.tex](VIII.tex).
+
+The internal audit found no blocking issue. The arguments have no external referee report or formal verification. The proof of the rough-set result is separate from the submitted Paper VII.
 
 ## IX. Observing free Schrödinger waves through hyperplane slices
 
