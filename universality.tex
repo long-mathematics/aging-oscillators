@@ -1,0 +1,407 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,d}
+\newcommand{\Rot}{\operatorname{Rot}}
+\newcommand{\meas}{\operatorname{meas}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\title{Resonance statistics beyond stretched exponentials\\[3pt]
+\large Smooth quantization, discrepancy and a change of the reversal law}
+\author{Long Mathematics \quad$\cdot$\quad Research draft}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct exact smooth quantization levels for a class of dilated frequencies whose limiting logarithmic slope is less than one. For a reference law with a power correction in log frequency we prove joint discrepancy $O(N^{-\eta})$ at its exact resonances for distinct power dilations of other laws. The reversal frequency involves a negative moment of a Bessel zero law. This remains true when the second phase crosses arbitrarily many turns inside one candidate window. An exact example shows that dropping the reference correction can suppress all large-scale reversals. Further results concern an Airy limit at slope one, coupled and cubic perturbations, an exponentially small spectral response and the arithmetic of last-zero quantiles.
+\end{abstract}
+
+\section{Setting and conclusions}
+Consider the real equation $x''+\omega^2 x=0$ on $t\ge0$ with
+\[
+ t=\lambda F(y),\quad F(y)=\int_0^y R(v)\dd v,\quad
+ \omega=e^{-y},\quad G=\int_0^\infty e^{-y}R(y)\dd y,\quad Z=\lambda G .
+\]
+The parameter $\lambda$ dilates time. The following hypotheses apply through the power-law example in Section 5.
+\begin{itemize}
+\item $R>0$ is smooth on $(0,\infty)$, with $F(\infty)=\infty$. Near zero,
+$R(y)=y^{m-1}b(y)$, $m>0$, $b$ smooth up to zero and $b(0)>0$.
+\item $d=(\log R)'$ tends to $\kappa\in[0,1)$, and its derivatives of each positive order are bounded on a tail.
+\end{itemize}
+Set
+\[
+ \lambda R(r)e^{-r}=1,\quad L=e^r,\quad T=\lambda F(r),\quad
+ s=(t-T)/L,\quad v=y-r,\quad a=1-\kappa,\quad \nu=\kappa/(2a).
+\]
+Use the unique large root. Write $\Phi$ for the angle at zero of the solution tending to 1 at infinity, lifted backwards from angle zero, and $\psi$ for a fixed initial direction. Real lifts can be shifted consistently by multiples of $\pi$. A resonance means $\Phi-\psi\in\pi\Z$. Denote by $t_*$ the last positive zero for this fixed line. All asymptotics keep laws, exponents and lines fixed.
+
+The reference in the quantitative sampling theorem has, eventually,
+\begin{equation}\label{ref}
+ R(y)=C e^{\kappa y}(1+y)^c,\qquad C>0,\quad c\ne0.
+\end{equation}
+For $\kappa=0$ require $c\ge-1$. We also allow replacing $1+y$ by $y+B$ on a tail for any constant $B$. This includes stretched powers except the exactly exponential reference. Examples outside the stretched family include $F=\log(1+y)$ and $R=e^{3y/4}(1+y)^2$. A follower needs only the two general assumptions. The distinction matters, as Section~5 shows.
+
+One tractable illustration uses stiffness $(1+t/Z_i)^{-4}$ and zero initial displacement. At $Z_0=2\lambda$, $Z_1=2\lambda^2$ the fraction of $[X,2X]$ with the first last zero later is asymptotic to $1/(4X^2)$. Replacing $Z_1$ by $4\lambda^2/\pi$ eliminates such reversals for large $X$ (Section~5).
+
+The smooth interpolation below extends the two-ended angle construction of \cite{comp}. Its role is to permit many differentiations of an exact level equation. The discrepancy proof uses more derivatives than the degree of every possible leading polynomial. It therefore needs no Diophantine lower bound on the action constants. The window theorem also has a separate qualitative version assuming uniform sampling alone.
+
+\section{Transition, escape and smooth levels}
+Write $X=x/\sqrt L$, $w=(\sqrt\omega x,x'/\sqrt\omega)$,
+$z=\int_t^\infty\omega$, and
+\[
+ S_r(v)=\int_0^v A_r(u)\dd u,\quad A_r(u)=R(r+u)/R(r),
+ \quad g(y)=\int_0^\infty e^{-u}R(y+u)/R(y)\dd u.
+\]
+Then $s=S_r(v)$, $z=e^{-v}A_r(v)g(r+v)$ and $X_{ss}+e^{-2v}X=0$.
+In particular $g\to1/a$. Write $B_r$ for the scaled solution tending to 1, so its physical counterpart here is $\sqrt L B_r$.
+
+\begin{lem}\label{trans}
+On compact $v$ intervals the bounded column and its $s$ derivative converge to the corresponding model with
+\[
+ S(v)=\int_0^v e^{\kappa u}\dd u,\quad
+ z_*=e^{-av}/a,\quad
+ B_*= \Gamma(1+\nu)(2a)^\nu e^{\kappa v/2}J_\nu(z_*).
+\]
+The initial length $N_r$ of the physical column tends to
+$N_\kappa=\sqrt{2a/\pi}\,\Gamma(1+\nu)(2a)^\nu$, and
+\[
+ \Phi=Z-\beta_\kappa+o(1)\pmod\pi,\qquad
+ \beta_\kappa=\pi/4+\pi\nu/2.
+\]
+For the reference \eqref{ref} the phase has an expansion through every fixed power of $1/r$, beginning with
+\begin{equation}\label{first}
+ \Phi=Z-\beta_\kappa-\frac{\pi c}{4a^2 r}+O(r^{-2})\pmod\pi .
+\end{equation}
+The integer ambiguity is constant on a final half-line.
+\end{lem}
+\begin{proof}
+In $v$ the bounded Volterra equation is
+\[
+ B_r(v)=1-\int_v^\infty (S_r(u)-S_r(v))e^{-2u} A_r(u) B_r(u)\dd u ,
+\]
+where composition with $S_r$ is understood. For any fixed $v_0$ and $\kappa<D<1$, the kernel on $u\ge v\ge v_0$ is dominated by $C e^{-(2-2D)u}$ for large $r$. At fixed $v,u$ all $r$ derivatives of each ratio are bounded by constants times that ratio, by the bounded log derivatives. Factorial iteration and differentiation of the inverse give bounded derivatives of all fixed orders on this interval. The same argument for $B_{r,s}$ uses the integral without the difference of $S_r$ terms. Differentiating locally in $v$ now follows from the equation. In particular $B_r\to1$ at the far right uniformly in large $r$. Dominated convergence and substitution give the displayed Bessel function.
+
+For clarity the Liouville variable $U=\sqrt\omega x$ satisfies
+\[
+ U_{zz}+(1+K(y)/z^2)U=0,\qquad K(y)=(1-2d(y))g(y)^2/4.
+\]
+At $v=0$, $(U,-U_z)=(X,X_s-X/2)$. In rotating coordinates $\Rot(-z)(U,-U_z)^t$ the transfer generator is a rotation conjugate of the matrix with sole nonzero entry $K/z^2$ in position $(2,1)$. It is uniformly integrable towards large $z$ while $y$ stays above a fixed positive constant. At the initial end split at $b_0=\lambda^{-1/(2+2m)}$. On $[b_0,y_0]$ the integral of the absolute perturbation is bounded by
+\[
+ (4\lambda)^{-1}\int_{b_0}^{y_0}|1-2d|e^y/R(y)\dd y
+ =O(\lambda^{-1}(1+b_0^{-m})).
+\]
+The shear between the two states at $b_0$ obeys the same bound. On $[0,b_0]$ the integrated perturbation of the rotation of $w$ is $b_0/2$. Thus for some $\sigma>0$ the early transfer from zero in $w$ is
+\begin{equation}\label{early}
+ \Rot(z-Z)+O(\lambda^{-\sigma}+1/z)\qquad(z\ge 1)
+\end{equation}
+with the initial small-$y$ part treated directly, including the shear wherever $y\ge b_0$. For any fixed $v$, $w_2=-U_z+U/(2e^{-v}A_r(v))$. Taking the model limit and then $z\to\infty$, the large-argument Bessel formula yields the length and phase. The same limiting procedure works for any solution prescribed by fixed data at a fixed $v$. All transferred states have bounded norm on the early region for bounded initial data.
+
+Here are details ensuring the all-orders assertion does not require an affine intercept. For $h=1/(r+B)$ we have $A_r(v)=e^{\kappa v}(1+hv)^c$ on the tail. On $v\ge0$ all fixed $h$ derivatives in the Volterra equation have polynomial factors absorbed by choosing $D>\kappa$. Thus the two bounded-column data at zero are smooth up to $h=0$ from the right. For propagation towards large $z$ replace $1+hv$ in $A_r(v)$ by $P(hv)$, smoothly positive, equal to $1+hv$ for $hv\ge-1/2$ and constant for $hv\le-3/4$. Define $g$ using this modified ratio, $d$ using its log derivative in $v$, and $z=\int_v^\infty e^{-u}A_r(u)\dd u$. The log derivative of $A_r$ is $\kappa+O(h)$ uniformly. Hence $g$ is bounded above and below, $\partial_v\log z=-1/g$, and $|v|\le C(1+|\log z|)$ for $z\ge1/2$. Differentiating the ratios under the exponentially decaying integral and implicitly inverting gives polynomial bounds in $1+|\log z|$ for all fixed $h$ derivatives of $K$ at fixed $z$. Multiplication by $z^{-2}$ makes these bounds integrable. The limiting rotating transfer is smooth in $h$ by differentiated Volterra iteration from a fixed point, after compact propagation from the moving join. The modification starts at $z\ge C e^{a(r+B)/2}$, so the effect of both omitted tails, including the physical initial estimate, is exponentially small in $r$. Taylor expansion gives the claim. The first variation of $A_r$ is $cv e^{\kappa v}$, exactly $c$ times the order-parameter variation in $\kappa$ of the pure model. Differentiating its phase $-\beta_\kappa$ gives \eqref{first}. No derivative of a discarded value error is used.
+\end{proof}
+
+\begin{thm}[Smooth quantization]\label{quant}
+For each finite $J$ there is a $C^J$ function $D_\psi=G\lambda+\mathcal B$ on a final half-line such that
+\[
+ (\lambda\partial_\lambda)^j\mathcal B=O_j(1)\quad(0\le j\le J),
+ \qquad D_\psi=n\pi\ \Longleftrightarrow\ \Phi-\psi=n\pi.
+\]
+After aligning lifts, $D_\psi-(\Phi-\psi)=O(\lambda^{-\sigma'})$ for some $\sigma'>0$. Near any level the signed distances have ratio $1+O(\lambda^{-\sigma'})$.
+\end{thm}
+\begin{proof}
+Use the angle $\theta$ of $w$. It satisfies $\theta_z=1-p\sin2\theta$ with $p=g(y)/(2z)$. Use distance $u=z$ from the right end and $u=Z-z$ from the left, cutting at $Z/2$. In each chart put $E=\lambda\partial_\lambda$ at fixed $u$. For $K_0\le u\le Z/2$,
+\[
+ |E^j\partial_u^i p|\le C_{ij}u^{-1-i}.
+\]
+On the right $Ey=-u\partial_u y=g(y)$ and all $y$ derivatives of $g$ are bounded away from the initial endpoint. On the left $u/\lambda=y^m b_1(y)$ near zero for smooth positive $b_1$, so $up=y b_1 e^y/(2b)$ and $u\partial_u y=-Ey=y b_1 e^y/b$. Continue on the remaining compact $y$ interval by smooth inversion. At $0<u\le K_0$ on the left, $|E^jp|\le C_j\lambda^{-1/m}u^{1/m-1}$, so the starting angle at $K_0$ has bounded Euler derivatives by the angle integral equation. On the right the same follows from the bounded Volterra solution, $dr/d\log\lambda=1/(1-d(r))$ and implicit inversion of $z$ on compact $v$. Both starting lifts can be taken bounded.
+
+For completeness, begin with $R_1=-p\sin2\theta$. Let $b_l$ be the angular mean of $R_l$ and take the zero-mean periodic primitive $(P_l)_\theta=b_l-R_l$. Put
+\[
+ R_{l+1}=(P_l)_z-p\sin(2\theta)(P_l)_\theta .
+\]
+The partial $z$ derivative is at fixed $\theta,\lambda$ and equals minus the left spatial derivative in that chart. Induction gives order $u^{-l-i}$ for $R_l,P_l,b_l$ after $i$ spatial and any fixed Euler and angular derivatives. For $M>J+2$, the same change $F_*=\theta+\sum_{l=1}^M P_l$ works on both halves. Increase $K_0$ so $(F_*)_\theta\ge1/2$. Its total derivative in $z$ is $1+\sum b_l+R_{M+1}$, where $b_1=0$. The residual in the inverse angle retains its order by implicit differentiation.
+
+Write $F_*=\pm u+D_\pm$ on the two shots, plus on the right. Integrability bounds $D_\pm$. In the equation for $E^jD_\pm$ the coefficient of this highest derivative is $O(u^{-M-1})$ and by induction the forcing is $O(u^{-2})$. Gronwall and spatial differentiation give
+$\partial_u^i E^jD_\pm=O(u^{-1-i}+u^{-M-1})$ for $1\le i\le J-j$, as each derivative of the angular argument costs at most a bounded factor. Thus evaluation at the moving midpoint preserves all required bounds by $E+u\partial_u$. The corrected midpoint difference is $Z+D_+-D_-$. If $P_\lambda$ maps an initial angle to the corrected midpoint angle, this difference is $P_\lambda(\Phi)-P_\lambda(\psi)$ up to a constant integer multiple of $\pi$. The lift commutes with translation by $\pi$. By \eqref{early}, determinant one and the size of the correction, $P_\lambda'=1+O(\lambda^{-\sigma'})$ uniformly in angle. Integrate over at most one remaining period to get both comparisons. Finally $D_\psi'=G+O(1/\lambda)>0$.
+\end{proof}
+
+\section{Quantitative joint sampling}
+For the reference take \eqref{ref}, with $\Phi_0(\lambda_n)-\psi_0=n\pi$. For followers take arbitrary laws as in Section 1 at scales $\lambda^{q_i}$, with distinct real $q_i>1$. Multiplicative constants can be absorbed into $R_i$. Put
+\[
+ u_{i,n}=(\Phi_i(\lambda_n^{q_i})-\psi_i)/\pi\bmod 1 .
+\]
+
+\begin{thm}\label{disc}
+For each fixed finite family the star discrepancy of $(u_{i,n})_i$ is $O(N^{-\eta})$ for some $\eta>0$, over the first $N$ consecutive levels starting at any fixed sufficiently large index. There is no rationality restriction on the actions.
+\end{thm}
+\begin{proof}
+Choose an integer $K>\max_i q_i+2$. Use sufficiently many derivatives in Theorem~\ref{quant}, for instance $J>8(K+2)$. Let $D_{\psi_0}(\Lambda(x))=\pi x$. As in \cite{comp}, implicit differentiation gives $\Lambda=Ax+O(1)$, $A=\pi/G_0$, with bounded Euler derivatives of the correction through order $J$ (ordinary derivatives of order $j\ge1$ of the correction are $O(x^{-j})$). Write $t=\log x$. By Lemma~\ref{trans} through second order, the level comparison and $a r=\log\lambda+c\log(r+B)+\log C$,
+\begin{equation}\label{expand}
+ \Lambda=Ax+B_0+B_1/t+(B_2\log t+B_3)/t^2+O(t^{-3}\log^2 t),
+ \qquad B_1=\pi c/(4aG_0)\ne0 ,
+\end{equation}
+where $a$ is the reference value. Indeed $r=(t+c\log t+O(1))/a$ and the constant in the $O(1)$ has a limit with error $O(\log t/t)$. The value remainder in \eqref{expand} is $o(t^{-2})$ after up to $K$ derivatives in $t$. To see this interpolate at $J$ equally spaced points starting at $t$ with spacing $h=t^{-1/(2K+2)}$. Taylor inversion bounds derivative $j$ by $O(h^{-j}t^{-3}\log^2t+h^{J-j})$.
+
+On $X\le x\le (K+3)X$ use the smooth phases
+$f_i(x)=D_{\psi_i}(\Lambda(x)^{q_i})/\pi$. The bounded corrections contribute $O(X^{-K})$ to derivative $K$ by Euler control. If $q_i$ is nonintegral,
+\[
+ f_i^{(K)}(x)\sim (G_i/\pi) A^{q_i}(q_i)_{\underline K} x^{q_i-K},
+\]
+where the subscript is a falling factorial. If $q_i=k$ is integral the polynomial terms vanish and
+\[
+ f_i^{(K)}(x)\sim
+ - (G_i/\pi) k A^{k-1} B_1
+ \left[\frac{d}{dv}(v)_{\underline K}\right]_{v=k-1}
+ x^{k-1-K}(\log x)^{-2}.
+\]
+Indeed $x^K\partial_x^K$ is the falling factorial polynomial of the Euler derivative. At a simple root its first surviving term differentiates $1/t$. The $t^{-2}$ terms displayed in \eqref{expand} therefore contribute $o(t^{-2})$ inside the corresponding bracket. Terms quadratic in the bounded correction lose a power of $x$.
+
+Define $\rho_i=q_i$ for nonintegers and $\rho_i=q_i-1$ for integers. These are pairwise distinct and each is at least 1. For any nonzero integer vector $\ell$ with $\|\ell\|_\infty\le X^\epsilon$, the largest active $\rho=\rho_i$ dominates uniformly if $\epsilon<1/16$ and smaller than half every gap. Thus $f=\sum\ell_i f_i$ has $K$th derivative of constant sign and size comparable throughout the enlarged interval to $|\ell_i| X^{\rho-K}$ times either 1 or $(\log X)^{-2}$.
+
+Here is a direct differencing bound to track uniformity. Set $l=K-2$, $H=\lfloor X^{1-(\rho-1)/l}/4\rfloor$ and $\delta=1/(8K)$. Apply the van der Corput inequality $l$ times with shifts at most $H$. By repeated Cauchy--Schwarz the normalized sum raised to $2^l$ is bounded by a constant times $H^{-1}$ plus the average absolute normalized final sums over the shift tuples. Normalization is by $X$ throughout, with intersected intervals, or equivalently zero extension of the sequence. Tuples with some step below $HX^{-\delta}$ have proportion $O_K(X^{-\delta})$. For every remaining tuple the integral formula for finite differences gives a second derivative comparable to a single size between $X^{-5/4}$ and $X^{-3/4}$ for large $X$, since $H^l X^{\rho-K}\asymp X^{-1}$. The classical second derivative test \cite{GK} gives normalized size $O(X^{-3/8})$. This proves a power saving uniform over the indicated characters. Replacing each smooth phase by the physical one costs $O(X^{\epsilon-\sigma''})$ by Theorem~\ref{quant} for a fixed $\sigma''>0$. Decrease $\epsilon$ below $\sigma''/2$. The Erd\H{o}s--Tur\'an--Koksma inequality \cite{KN} now costs a fixed power of $\log X$ plus $O(X^{-\epsilon})$. Dyadic summation finishes the proof.
+\end{proof}
+
+\paragraph{Scope.}
+If all dilation exponents $q_i$ are nonintegral the theorem holds for any reference of Section 1, since only the bounded Euler correction is used. The qualitative exponential-reference case of \cite{comp} remains valid for general followers by their limiting phases when the integer leading coefficients are irrational for all nonzero integer multiples. No power rate is inferred from mere irrationality.
+
+\section{Last zeros and reversal windows}
+The following argument uses only first moments in the transition. Write $j=j_{\nu,1}$. For an angle $\theta$ uniform modulo $\pi$, let $z_\theta$ solve
+\[
+ \cos\theta\,J_\nu(z)-\sin\theta\,Y_\nu(z)=0,\qquad 0<z<j .
+\]
+The exceptional line is ignored. Its density in $z$ is
+\begin{equation}\label{law}
+ p_\kappa(z)=\frac{2}{\pi^2 z(J_\nu(z)^2+Y_\nu(z)^2)} .
+\end{equation}
+Define
+\[
+ S_\kappa(z)=
+ \begin{cases}((az)^{-\kappa/a}-1)/\kappa,&\kappa>0,\\
+ -\log z,&\kappa=0,\end{cases}
+ \quad H_\kappa(z)=1+\kappa S_\kappa(z),
+ \qquad M_\kappa=\int_0^j\frac{p_\kappa(z)}{H_\kappa(z)}\dd z .
+\]
+In particular $M_0=1$ and $M_{1/2}=\pi/4$, the latter by uniformity of $z$ on $(0,\pi)$.
+
+\begin{lem}\label{escape}
+Uniformly away from the bounded line, with $\theta=\psi-\Phi\bmod\pi$,
+\[
+ (t_*-T)/L=S_\kappa(z_\theta)+o(1),\qquad
+ t_*/T=H_\kappa(z_\theta)+o(1).
+\]
+For all phases $t_*/T$ is bounded below by a positive constant. If $d_*=\Phi-\psi-n\pi\to0^+$, then
+\[
+ (t_*-T)/L=(1+o(1))/(N_\kappa^2 d_*).
+\]
+For small nonpositive detuning the scaled last zero is bounded.
+\end{lem}
+\begin{proof}
+$T/L=F(r)/R(r)\to1/\kappa$ for $\kappa>0$ by l'H\^opital. For $\kappa=0$ it tends to infinity by integrating over arbitrarily long fixed intervals ending at $r$. Compact propagation and \eqref{early} identify the limiting solution for unit data as a common nonzero multiple of $e^{\kappa v/2}(\cos\theta J_\nu-\sin\theta Y_\nu)$ up to sign. Indeed the two model columns in that normalization give orthogonal initial vectors of equal length by the large-$z$ sine and cosine formulas. On $(0,j)$ the ratio $Y_\nu/J_\nu$ increases from $-\infty$ to $+\infty$ by the Wronskian, giving \eqref{law}. The last two bounded zeros converge in scaled coordinates by Lemma~\ref{trans}, simplicity and uniform positivity on the tail. Their limiting physical ratios are both positive. Separation gives the lower bound and rules out additional zeros after the limiting final branch for separated phases.
+
+Choose a fixed sufficiently late $s_0$ in this branch. On it and to its right use the exact second solution
+$C_r(s)=B_r(s)\int_{s_0}^s B_r^{-2}\dd u$, extended by the equation. Its initial physical vector is bounded by the transfer estimates. The determinant is one. For unit data aligned up to sign with the bounded column, the coefficients of $B_r,C_r$ are $N_r^{-1}+O(d_*)$ and $-N_r\sin d_*$. The quotient $C_r/B_r$ increases from minus infinity to infinity after the last bounded zero and is $s(1+o(1))$ at infinity uniformly in large $r$, by the uniform Volterra tail and bounded $S_r(v)$ on fixed $v$ intervals. This proves both sign assertions. For slow power tails the additive error in the quotient need not tend to zero.
+\end{proof}
+
+Thus at the sampled parameters of Theorem~\ref{disc} the centered last zeros converge jointly in empirical law to independent $S_{\kappa_i}(z_{\theta_i})$. This follows by deleting arbitrarily small fixed angular neighborhoods and then using the lemma. The same proof holds with qualitative joint uniformity alone. The density is also an instance of the classical random-zero formula \cite{EK}.
+
+\begin{thm}[Frequency of reversal]\label{win}
+Use two laws with $\lambda_0=\lambda$, $\lambda_1=\lambda^q$, $q>1$. Assume
+\[
+ \frac{q}{1-\kappa_1}>\frac{1}{1-\kappa_0}.
+\]
+If the follower phase is uniformly distributed on the exact reference levels, then, uniformly for $b\ge b_*>0$,
+\begin{equation}\label{window}
+ \meas\{\lambda\in[X,2X]: t_{*,0}> b\,t_{*,1}\}
+ \sim\frac{M_{\kappa_1}}{\pi N_{\kappa_0}^2 b}
+ \int_X^{2X} \frac{L_0}{T_1}\dd\lambda .
+\end{equation}
+The same conclusion holds with any fixed positive continuous weight in $\lambda/X$ on both sides. In particular the ratio has lower limit zero and upper limit infinity, and its conditional survival function above one is asymptotic to $1/b$ uniformly for $b\ge1$.
+\end{thm}
+\begin{proof}
+The logarithmic derivatives of $L,T$ in their own dilation variable tend to $1/a$, since they are $1/(1-d(r))$ and $1+R(r)/(F(r)(1-d(r)))$. Hence $T_0=o(T_1)$, $w=L_0/T_1=o(1)$, and on dyadic intervals all ratios to their values at $X$ converge uniformly to the corresponding powers of $\lambda/X$ by integration.
+
+Write $P=1/(G_0N_{\kappa_0}^2)$. By Lemma~\ref{escape} and Theorem~\ref{quant}, an event must occur at $\lambda=\lambda_n+w(\lambda_n)u/b$ with $0<u<C$ for a fixed large $C$. Indeed detuning must tend to zero on the positive side, and there it equals $(G_0+o(1))(\lambda-\lambda_n)$. Uniformly throughout these intervals,
+\[
+ \frac{u t_{*,0}}{bT_1}=P+o(1).
+\]
+Choose $C$ larger than $P$ divided by a common positive lower bound for $t_{*,1}/T_1$ and $H_{\kappa_1}$, with slack. Thus one needs to average the test $uH_{\kappa_1}(z_\theta)<P$ over $u\in(0,C)$, with $\theta=\psi_1-\Phi_1$. We justify that replacement even if the phase moves rapidly.
+
+Take any sequence $b=b(X)\ge b_*$. Pass to a subsequence on which $D_X=X^{q-1}w(X)/b$ tends to a finite number or infinity. In the finite case the exact follower angle differs modulo $\pi$ from its value at the resonance by
+\[
+ -qG_1(\lambda_n/X)^{q-1}\frac{w(\lambda_n)}{w(X)}D_X u+o(1)
+\]
+by Lemma~\ref{trans} and Taylor's formula. The joint weighted limit of $(\lambda_n/X,\theta_n,u)$ on the indicated box has uniform angle independent of the other two variables. Indeed the reference spacing tends to $\pi/G_0$, and ordinary equidistribution applies on every fixed macroscopic subinterval by subtraction of prefixes. Step approximation handles the continuous weights. Translation by the displayed limiting function preserves this uniform angle.
+
+In the infinite case replace the phase on each candidate interval by $\psi_1+\beta_{\kappa_1}-G_1\lambda^q$ modulo $\pi$, with uniform $o(1)$ error. On each fixed positive-length subinterval of $u$ the derivative in $u$ has magnitude tending uniformly to infinity and varies by a relative $o(1)$. Change variables to this phase and count complete periods. This gives the same product limit uniformly in $n$, even without any assumption on the central phases in this case.
+
+In either limit one can delete an angular neighborhood of measure tending to zero after passage to the limit. Off it Lemma~\ref{escape} applies uniformly, and the boundary $uH=P$ has product measure zero by Fubini. Thus the limiting integrated length in $u$ is $P M_{\kappa_1}$. The candidate intervals are disjoint, endpoint losses are $O(w(X)/b)$, and the sum of $w(\lambda_n)$ is asymptotic to $(G_0/\pi)\int_X^{2X} w$. The same computation includes the stated continuous weight. Every subsequence admits this argument, proving uniformity. At exact resonances the reference time is $O(T_0)$, proving the lower limit. Arbitrarily large fixed thresholds and division of the measure formulas give the other assertions.
+\end{proof}
+
+
+\section{An obstruction and a critical endpoint}
+\paragraph{Exact power laws.}
+Take $R_i(y)=C_i e^{y/2}$ with $C_0=1$, $C_1>0$, $q=2$ and vertical initial lines. Then $Z_i=2C_i\lambda_i$ and $U_{zz}+U=0$. The initial zero gives $U\propto\sin(Z_i-z)$. The last positive zero in time corresponds to $z_i=Z_i\bmod\pi$ in $(0,\pi]$, taking $\pi$ at exact multiples for large $Z_i$. Consequently
+\[
+ t_{*,i}=Z_i^2/z_i-Z_i,\qquad Z_1=C_1 Z_0^2/2.
+\]
+For $C_1=1$ the reference levels are $\lambda_n=n\pi/2$. The follower phase divided by $\pi$ differs modulo one from $n^2\pi/2$ by a constant plus $o(1)$. Weyl's theorem gives equidistribution. Here $N_{1/2}^2=1/4$ and $w=\lambda^2/(2\lambda^2(\lambda^2-1))$, so \eqref{window} gives the fraction $1/(4b X^2)$ asymptotically.
+
+For $C_1=2/\pi$ we have $Z_1=Z_0^2/\pi$. Every reference resonance is a follower resonance. If $Z_0=n\pi+z_0$, then $z_1\le 2nz_0+z_0^2/\pi$, with the same convention. Hence $t_{*,0}/t_{*,1}=O(1/\lambda)$ uniformly. Neither separation of time scales nor smooth quantization suffices for reversal.
+
+\begin{prop}[A critical Airy regime]\label{airy}
+Outside the hypotheses of Section 1 take $R=e^y(1+y)^{-\alpha}$, $\alpha>1$. Put $Y=(2\lambda)^{1/\alpha}$ and $\ell=(2Y/\alpha)^{1/3}$. If $a_j<0$ is the $j$th Airy zero from the right, the $j$th bounded-solution zero counted backwards satisfies
+\[
+ 1+y_j=Y+\ell(a_j+o(1)),\qquad
+ \log t_j=Y+\ell(a_j+o(1)).
+\]
+\end{prop}
+\begin{proof}
+Here $d\to1$. The action is finite and $\int^\infty t\omega^2\dd t<\infty$ because $F\sim R$, so the solution tending to 1 exists by the bounded Volterra equation. Put $u=1+y$ and $x=\sqrt R\,V$. Then
+\[
+ V_{uu}+\left[\lambda^2 u^{-2\alpha}-1/4+\alpha/(2u)
+ +\alpha(2-\alpha)/(4u^2)\right]V=0.
+\]
+With $\xi=(u-Y)/\ell$ the scaled bracket converges to $-\xi$ on compact sets. It is negative for all $\xi\ge\epsilon$ for any fixed $\epsilon>0$ at large $Y$, by bounding the positive terms by their left endpoint values. The decaying solution $V$ is positive and decreasing there by convexity from infinity. Normalize its value and $\xi$ derivative to have joint norm one at zero. Every subsequential limit is a nonzero Airy solution nonnegative and nonincreasing on the positive half-line, hence the positive normalized $\mathrm{Ai}$. Compact $C^1$ convergence, simplicity and exclusion of later zeros give the claim. Finally $\log(\lambda F(y_j))=y_j+O(1)$ since $\lambda/u_j^\alpha\to1/2$.
+\end{proof}
+This is one critical family. For $R=e^y$ the equation has the inverse-square tail exactly and oscillates indefinitely for $\lambda>1/2$ by the Euler equation.
+
+\section{Coupled and nonlinear oscillators}
+The next limits treat two specified perturbation scales. Retain the general hypotheses of Section 1 with $\kappa=0$. Let $A$ be a fixed real vector. For a real symmetric continuous matrix $V$ compactly supported in $(0,1)$ and a fixed real $\mu$, impose terminal value $x(\infty)=\sqrt L A$ on
+\begin{equation}\label{coupled}
+ x''+\omega^2 x+\frac{2\omega}{T} V(t/T)x+
+ \frac{\mu\omega^2}{T}|x|^2x=0.
+\end{equation}
+The dimension is fixed and $|x|$ denotes the Euclidean norm.
+\begin{thm}\label{transport}
+For large $\lambda$ the bounded shot exists uniquely on the half-line. Write $b(u)\in\C^d$ for the solution, backwards from $b(1)=N_0 A$, of
+\[
+ b'=-iV(u)b-\frac{i\mu}{8}\big(2|b|^2b+(b^tb)\bar b\big).
+\]
+Here $N_0=\sqrt{2/\pi}$. Then
+\[
+ x(0)+i x'(0)=e^{i\Phi}b(0)+o(1).
+\]
+The errors are uniform on compact sets of $A$. In the scalar case with $V=0$ the additional backward phase is $3\mu N_0^2 A^2/8$.
+\end{thm}
+\begin{proof}
+On $s\ge0$ the terminal Volterra equation has nonlinearity $\mu L|X|^2X/T$ added to $X$ in the integrand. Its linear inverse is uniformly bounded in the sup norm by factorial iteration. Since $L/T\to0$, contraction around $B_r A$ gives a solution within $O(L/T)$ in value and in derivative at zero. Any solution with the same limit agrees on a sufficiently late tail by contraction there, hence everywhere both exist.
+
+Let $P(t)$ be the real two by two unperturbed transfer in $w$, acting componentwise. It and its inverse are uniformly bounded through $T$ by \eqref{early} and compact propagation. Write $w=P(t)c$, and identify the pair $c$ with $c_1+ic_2$. At $T$, $c=e^{i\Phi}N_0 A+o(1)$. For $u=t/T$ the exact differential equation for $c$ has right side
+\[
+ P^{-1}\binom{0}{-2V(u)w_1-\mu|w_1|^2w_1}.
+\]
+It is uniformly bounded and Lipschitz on bounded sets. For $u\le1-\epsilon$, $z\to\infty$ uniformly. Indeed any fixed distance in $v$ to the left of $r$ costs only $O(L)$ in physical time, and $z$ there tends to $e^{-v}$. Thus $P$ can be replaced there by rotation through $-\Theta=z-Z$ with vanishing error. The angle derivative $\Theta'=T\omega(Tu)$ decreases and is at least $T/L\to\infty$. Integration by parts, or the first derivative test, makes the primitives of all nonconstant Fourier modes uniformly small on this interval.
+
+For a precise averaging argument truncate outside a ball exceeding the limiting norm by two, using a Lipschitz radial cutoff in $c$. The truncated solutions are equicontinuous. On $[0,1-\epsilon]$ approximate their continuous coefficient factors and $V$ by step functions uniformly, then use the primitive bounds. The omitted interval costs $O(\epsilon)$. The angular mean of $e^{i\Theta}\Re(e^{-i\Theta}c)$ is $c/2$, and for the cubic it is $(2|c|^2 c+(c^tc)\bar c)/8$. Integral comparison and Gronwall now give the claimed averaged solution since the mean commutes with scalar phase. Its norm is constant by symmetry of $V$ and reality of $|b^tb|^2$, so the cutoff never acts for large $\lambda$. This proves existence back to zero and the uniform assertion.
+\end{proof}
+
+\paragraph{Linear splitting with noncommuting matrices.}
+For $\mu=0$ let $U$ be the unitary backward propagator of $b'=-iVb$ from 1 to 0. If the eigenvalues $e^{2i\gamma_j}$ of $U^t U$ are simple, every large phase cycle has a bounded shot on the common initial plane of angle $\psi$ near each
+\[
+ \Phi-\psi=-\gamma_j\pmod\pi ,
+\]
+and all such shots approach this set. Indeed the determinant for the real initial constraint, divided by $N_0^d$, is $\det\Im(e^{i(\Phi-\psi)}U)+o(1)$. Multiplying the imaginary-part matrix by $U^t$ gives $(e^{i(\Phi-\psi)}U^t U-e^{-i(\Phi-\psi)}I)/(2i)$. Simple roots give sign changes. Continuity of the exact determinant follows by parameter dependence on compact $\lambda$ intervals, and the phase crosses successive levels by Theorem~\ref{quant}. This argument gives localization and existence, without a uniqueness claim. For other weak-coupling phase reductions see \cite{PE}. A fixed small number of pulses on disjoint intervals realizes ordered products of arbitrary symmetric matrix exponentials with imaginary coefficients.
+
+\section{A beyond-all-orders response and a Stokes calculation}
+Consider a different exact optical construction on $0\le u\le1$. Put
+\[
+ f(u)=\exp(-A/u-B/(1-u)),\qquad 0<A<B,
+\]
+with zero endpoint values. Solve $h''=\epsilon f h$, $h(0)=0$, $h(1)=1$ for small real $\epsilon$. Smooth dependence from the free solution $h=u$ gives $h'>0$. Set
+\[
+ \omega=h(u)^2,\qquad t=\lambda\int_u^1 h(v)^{-2}\dd v .
+\]
+These are monotone laws of Section 1 with $\kappa=1/2$, since $R=1/(2hh')$ and $h$ is linear to all orders at zero. Writing $U=h x$, direct differentiation gives
+$-U''+\epsilon f U=\lambda^2 U$ in $u$. Boundedness and vertical initial data mean Dirichlet conditions at both ends.
+
+\begin{prop}\label{flat}
+Write $\lambda_n(\epsilon)$ for the $n$th positive resonance, starting with $n=1$, and set $k=2\pi n$. Then
+\begin{align*}
+ 2\pi n\,\lambda_n'(0)-\int_0^1 f
+ ={}&-\sqrt\pi A^{1/4}e^{-B}k^{-3/4}e^{-\sqrt{2Ak}}\\
+ &{}\cdot\left[\cos(\sqrt{2Ak}+3\pi/8)+O(k^{-1/2})\right].
+\end{align*}
+\end{prop}
+\begin{proof}
+Use the first variation of the simple eigenvalue with normalized eigenfunction $\sqrt2\sin(n\pi u)$. The squared eigenvalue parameter has derivative $\int_0^1 2 f(u)\sin^2(n\pi u)\dd u$, so the left side equals $-\Re\int_0^1 f(u)e^{iku}\dd u$.
+
+Following the bump-function saddle calculation of \cite{Johnson}, deform near zero to the ray $u=e^{i\pi/4}r$, near one to $1-u=e^{-i\pi/4}r$, joining at fixed positive height. The excised small arcs vanish by the positive real parts of the reciprocal variables. The connector contributes $O(e^{-c k})$. On the first ray put $r=\sqrt{A/k}\,v$. The exponent from $-A/u+iku$ becomes
+$-e^{-i\pi/4}\sqrt{Ak}(v+1/v)$. Outside $1/2<v<2$ its real part gives a strictly larger decay rate and the remaining factor is bounded. Inside, $e^{-B/(1-u)}=e^{-B}(1+O(k^{-1/2}))$. With $w=(v-1)/\sqrt v$ the phase is exactly quadratic plus a constant and the Jacobian at zero is one. Odd terms integrate to zero on a symmetric subinterval and the quadratic error gives relative order $k^{-1/2}$ in the complex integral. The complex Gaussian and the ray differential give phase $3\pi/8$. The other endpoint is $O(k^{-3/4}e^{-\sqrt{2Bk}})$ by the same estimate. Taking real parts proves the additive error inside the bracket.
+\end{proof}
+This detects a flat term in the first variation. It does not bound the higher variations at fixed nonzero perturbation.
+
+\paragraph{Exact lateral difference for the exponential model.}
+For comparison the analytic continuation of its order-zero Bessel equation has, for $x>0$, lateral Laplace integrals
+\[
+ I_\pm=e^x\int_{0}^{\infty\pm i0}\frac{e^{-xt}}{\sqrt{t(2-t)}}\dd t
+ =\pi I_0(x)\pm iK_0(x).
+\]
+Use the positive root on $(0,2)$. The substitutions $t=1-\cos\theta$ and $t=1+\cosh v$ prove the identity by the standard integral representations. Both branches share the expansion from zero, while their difference is $2iK_0(x)\sim i\sqrt{2\pi/x}\,e^{-x}$. This classical Stokes calculation \cite{DLMF} concerns a continued model. It is distinct from the real-axis spectral variation above.
+
+
+\section{Arithmetic across Bessel orders}
+One can prescribe the phase in the zero law \eqref{law}. For a rational fraction of the total probability, the two projective coefficients at that quantile are algebraic, by the angular parametrization. More generally we allow every real algebraic pair of coefficients. We use the constant elimination of Krisman \cite[Sections 2 and 7]{Krisman}, whose Bessel variant already treats $Y_\nu$ and $Y_\nu'$ at one order. The point here is simultaneous control across orders and directions.
+
+\begin{thm}\label{arith}
+Fix an integer $D\ge3$. Form the union of positive zeros of
+\[
+ P J_\nu(x)+Q Y_\nu(x),\qquad
+ \nu>0,\quad D\nu\in\Z,\quad 2\nu\notin\Z,\quad
+ (P,Q)\in(\overline{\mathbb Q}\cap\R)^2\setminus\{0\}.
+\]
+At most $\varphi(D)/2$ distinct numbers in this union are algebraic. For any one fixed order there is at most one. For positive half-odd-integer orders there are none. In particular the bound for $D=6$ is one simultaneously for all the indicated orders and all directions.
+\end{thm}
+\begin{proof}
+Use $f_\nu(z)=\Gamma(1+\nu)(2/z)^\nu J_\nu(z)$ with the entire series normalization, and $g(x)=\Gamma(x)/\Gamma(1-x)$ in this section only. At an algebraic positive argument $x$ the zero condition implies
+\begin{equation}\label{elim}
+ f_\nu(x)/f_{-\nu}(x)\in\overline{\mathbb Q}^{\,*}g(\nu).
+\end{equation}
+Indeed use the connection identity for $Y_\nu$ and the gamma recurrence. Neither normalized function can vanish there by the independence argument below, so a single surviving term is impossible.
+
+For distinct positive algebraic $x_i$, even allowing different indicated orders $\nu_i$, the ratios on the left are algebraically independent. We detail the inputs to this use of \cite{Krisman}. The functions $f_{\pm\nu_i}(x_i z)$ are the classical normalized Bessel E-functions for rational orders, with their first derivatives forming first-order systems regular at 1 (the equation is $f''+(1\pm2\nu_i)f'/z+x_i^2 f=0$). Over an algebraic extension of $\C(z)$, multiplying by $z^{1/2\pm\nu_i}$ gives a fundamental pair for
+\[
+ W''=\left(-x_i^2+(\nu_i^2-1/4)/z^2\right)W.
+\]
+Its differential Galois group is $\mathrm{SL}_2$. To recall why, a proper algebraic subgroup has a finite orbit of lines, by triangularization of its solvable identity component. This would give an algebraic Riccati solution $w=W'/W$. At ordinary finite points its only possible poles have residue one and it is unramified by local solution theory. At infinity its Puiseux series starts with $\pm i x_i$, then has only integral inverse powers by recursion and zero coefficient of $1/z$. A cover branched at most at zero is trivial, so $w$ is rational. The residue at zero must be $1/2\pm\nu_i$, incompatible with zero total residues for these orders.
+
+The joint Galois group has full product identity component by \cite[Lemma~2.2]{Krisman}. Indeed a diagonal identification would identify the adjoint systems after a finite algebraic extension, whereas their exponential parts at infinity are $0,\pm2ix_i z$, distinct as sets for different positive $x_i$. Thus for $n$ distinct arguments the transcendence degree for the $4n$ normalized functions and derivatives is $3n$. The Siegel--Shidlovskii theorem \cite{Beukers} gives the same degree at $z=1$. In each four-entry block the normalized Wronskian has a fixed nonzero algebraic value after the algebraic gauge above (compute at zero from the leading powers, giving $-2\nu_i$). The product of these determinant hypersurfaces is irreducible of dimension $3n$, hence the specialized point is generic over $\overline{\mathbb Q}$. The first-row ratios are independent there, as asserted.
+
+Consequently the corresponding $g(\nu_i)$ must be multiplicatively independent modulo algebraic numbers. The gamma recurrence reduces the arguments modulo 1. We give the short odd-character argument for the distribution bound (compare \cite{Kubert}). In the rationalized multiplicative quotient $\C^*/\overline{\mathbb Q}^{\,*}$ use additive notation $[g]$. Write $e_x$ for a formal symbol at a nonzero fraction of denominator dividing $D$, modulo
+\[
+ e_{1-x}=-e_x,\qquad
+ e_x=\sum_{j=0}^{p-1}e_{(x+j)/p}
+ \quad (x\text{ of order }d,\ pd\mid D,\ p\text{ prime}).
+\]
+The assignment $e_x\mapsto[g(x)]$ respects these relations by Gauss multiplication, since the powers of $2\pi$ cancel and the extra powers of $p$ are algebraic. Complexify this formal rational space. The unit group modulo $D$ acts by multiplication. Only odd characters occur. For each such character $\chi$ of conductor $h$, projection of the orbit of $1/d$ is zero unless $h\mid d$, and then is spanned by the projection of $e_{1/d}$. For $h\mid d$ and $pd\mid D$ project the relation at $1/d$. Each numerator $1+jd$ prime to $pd$ acts trivially in this component because it lifts to a unit modulo $D$ equal to 1 modulo $h$. There are $p$ such terms if $p\mid d$ and $p-1$ otherwise. The possible remaining term is in the orbit of $1/d$. Thus the projection at $pd$ is a multiple of that at $d$. Induction up from $h$ gives dimension at most one per odd character, proving the bound. For one order \eqref{elim} already suffices.
+
+Finally at half-odd-integer order the elementary sine and cosine formulas and recurrence express the two functions, up to a common factor, by an invertible algebraic matrix at algebraic $x>0$ (the order recurrence has determinant one on consecutive orders, or use the two Hankel polynomials, which cannot vanish simultaneously by the Wronskian). A nonzero algebraic linear combination cannot vanish by Hermite--Lindemann applied to $e^{2ix}$.
+\end{proof}
+For rational $\kappa>0$ the transformation between $S_\kappa$ and $z$ preserves algebraicity in both directions. The theorem counts distinct \emph{arguments} across orders, not distinct transformed times. At each covered order it gives at most one algebraic centered quantile among all rational probability levels in $(0,1)$. For the bounded cutoff itself Siegel's nonvanishing at algebraic arguments already suffices. No conclusion here decides the individual logarithmic constants at $\kappa=0$ or treats positive integer orders with a $Y$ component.
+
+\section{Scope and references}
+The base paper \cite{base} proves a quantitative two-column connection under stronger moment conditions. The companion \cite{comp} proves qualitative joint sampling for all stretched pairs. Here the first-moment construction, quantitative sampling for \eqref{ref}, negative moment in \eqref{window} and exact locking example should be read together. The Airy limit is a single critical family, the perturbation theorem uses weak coupling, and the flat-term calculation is at linear response. Equidistribution of eigenphases of a scattering matrix in a semiclassical limit \cite{GHZ} has a different sampling variable. Classical turning-point analysis, averaging, spectral variation, Bessel continuation, gamma distribution relations and E-function specialization are established methods. See the accompanying audit for comparisons and limitations. This is an AI-assisted research draft, without external review.
+\begin{small}
+\begin{thebibliography}{10}
+\bibitem{GHZ} J. Gell-Redman, A. Hassell and S. Zelditch, \href{https://arxiv.org/abs/1311.2353}{Equidistribution of phase shifts in semiclassical potential scattering}.
+\bibitem{PE} Y. Park and B. Ermentrout, \href{https://arxiv.org/abs/1603.02406}{Weakly coupled oscillators in a slowly varying world}.
+\bibitem{Kubert} D. S. Kubert, \href{https://doi.org/10.24033/bsmf.1891}{The universal ordinary distribution}, Bull. Soc. Math. France 107 (1979).
+\bibitem{base} Long Mathematics, \href{https://github.com/long-mathematics/aging-oscillators/blob/b9e0e22586968ab6d67d33763e433cb52d014056/aging-laws.pdf}{Aging oscillators beyond exponential decay}.
+\bibitem{comp} Long Mathematics, \href{https://github.com/long-mathematics/aging-oscillators/blob/b9e0e22586968ab6d67d33763e433cb52d014056/resonance-sampling.pdf}{Resonance sampling for aging oscillators}.
+\bibitem{GK} S. W. Graham and G. Kolesnik, \emph{Van der Corput's Method of Exponential Sums}, Cambridge, 1991.
+\bibitem{KN} L. Kuipers and H. Niederreiter, \emph{Uniform Distribution of Sequences}, Wiley, 1974.
+\bibitem{EK} A. Edelman and E. Kostlan, \href{https://arxiv.org/abs/math/9501224}{How many zeros of a random polynomial are real?}, Theorem 3.1.
+\bibitem{Johnson} S. G. Johnson, \href{https://arxiv.org/abs/1508.04376}{Saddle-point integration of $C^\infty$ bump functions}, 2015.
+\bibitem{DLMF} NIST, \href{https://dlmf.nist.gov/}{Digital Library of Mathematical Functions}, Chapters 2, 5, 9 and 10.
+\bibitem{Krisman} S. Krisman, \href{https://hexagonmath.org/2612.00579v1}{Constant elimination and the transcendence of spectra}, preprint, 2026.
+\bibitem{Beukers} F. Beukers, \href{https://arxiv.org/abs/math/0405549}{A refined version of the Siegel--Shidlovskii theorem}.
+\end{thebibliography}
+\end{small}
+\end{document}
