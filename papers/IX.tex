@@ -1,0 +1,521 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Observing free Schrodinger waves through hyperplane slices},pdfauthor={Christopher D. Long}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\setlength{\emergencystretch}{1em}
+\title{Observing free Schr\"odinger waves\\through hyperplane slices}
+\author{Christopher D. Long}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a frequency-independent observation inequality in every positive
+time for a class of measurable subsets of Euclidean space with possibly
+empty interior. In finitely many hyperplane orientations with spanning
+normals, we require a thick set of centers of disks of a common radius
+contained in the observation set up to slice null sets. The key step
+uses the time frequency of the free evolution to supply the missing
+normal Fourier variable of a moving spatial window. The estimate implies
+a uniform inequality on thin spectral shells and integrability of damped
+wave energy with one extra derivative. For unrestricted thick sets we
+identify the exact worst observation constant with a limit of finite
+matrix minima and show that failure of uniformity would give a single
+bad detector. Positivity of this limit for general thickness remains open.
+\end{abstract}
+\noindent\small\textbf{MSC 2020.} 35Q41, 93B07, 42B10.\par\normalsize
+
+\section{Geometry and main theorem}
+Write $U(t)=e^{it\Delta}$ on $\R^d$, $d\ge2$. For a measurable set $S$ put
+\[
+ \mathcal O_T(S,f)=\int_0^T\norm{\ind_S U(t)f}_2^2\,dt .
+\]
+A set is $(L,\eta)$-thick if every axis-parallel cube of side $L$
+meets it in measure at least $\eta L^d$, where $L>0$ and $0<\eta\le1$.
+For a unit vector $n$, let $P_n$ be projection onto $n^\perp$ and define
+\[
+ A_n=\left\{y:\int_{n^\perp\cap B(0,\rho)}
+                    \ind_{S^c}(y+w)\,dw=0\right\},\qquad \rho>0 .
+\]
+Integration here uses induced Lebesgue measure. Use Borel representatives.
+Tonelli shows that changing $S$ by a null set changes $A_n$ by at most
+a null set for each fixed $n$.
+
+\begin{thm}\label{main}
+Suppose $A_n$ is $(L,\eta)$-thick for every $n$ in a finite spanning set
+$\mathcal D$ of unit vectors. For $0<T\le1$,
+\begin{equation}\label{obs}
+ \mathcal O_T(S,f)\ge
+    \exp\left(-\frac{C\log(e/T)}{T}\right)\norm f_2^2,\qquad f\in L^2(\R^d).
+\end{equation}
+Here $C$ depends only on $d,\mathcal D,L,\eta,\rho$. For $T>1$ one
+may use the first unit interval.
+\end{thm}
+
+\paragraph{What the condition permits.}
+In each integer unit cube place $d$ disjoint closed smaller cubes with a
+common fixed side. In the $j$th small cube use a compact nowhere dense
+set of positive length in coordinate $j$ and the entire small intervals
+in all other coordinates. Require a uniform lower length and take the
+union over all cubes and all $j$. Positions and compact sets may vary
+from cell to cell. The resulting locally finite union is closed with
+empty interior. For $n=e_j$ trim the tangential intervals by a quarter
+of their lengths. The remaining centers give uniform positive volume
+per unit cube, hence thickness at side two. This construction needs
+neither a ball nor a periodic pattern.
+
+\paragraph{Where the argument stops.}
+Instead put a product of $d$ compact nowhere dense sets of uniformly
+positive length strictly inside each unit cube. The union is still thick.
+Every positive-radius hyperplane disk has a nontrivial interval in some
+coordinate projection. In a small relatively open piece in one cell
+there is then a smaller open piece outside the product. Disks in cell
+boundaries already miss the set. Thus no orientation has any admissible
+center. This is a counterexample to the geometric implication only.
+
+\paragraph{Context.}
+Thickness is necessary by Martin and Pravda-Starov \cite{MP}. For the
+one-dimensional theory see also Huang, Wang and Wang \cite{HWW} and
+Su, Sun and Yuan \cite{SSY}. Compare the periodic open case of
+T\"aufer \cite{Tau}, the periodic measurable planar theorem of
+Le Balc'h and Martin \cite{LM}, the shrinking-scale hypotheses of
+Le Balc'h and Yu \cite{LY} and the comb geometric control condition of
+Green and Kleinhenz \cite{GK}. Paper VII \cite{VII} treats moving windows
+with full-dimensional interior, and Paper VIII \cite{VIII} gives a
+polynomial shell cost for general thick sets. Here a time window permits
+one fewer spatial integration. Theorem~\ref{main} does not require a
+product structure. The last two sections concern arbitrary measurable sets.
+
+\section{Replacing one spatial variable by time}
+Use the unitary spatial Fourier transform with phase $-ix\cdot\xi$.
+By time translation use the observation interval $[-T/2,T/2]$.
+Let $\psi$ be nonnegative, smooth, supported in $(-1/4,1/4)$ with
+integral one. Set $\psi_T(r)=T^{-1}\psi(r/T)$. On each $n^\perp$
+use the same radial nonnegative smooth window $b$ of integral one,
+supported in the disk of radius $\rho$. Write $\Psi,B$ for their
+unnormalized Fourier integrals for $\psi,b$, so $\Psi(0)=B(0)=1$.
+
+Take Schwartz data of norm one and $u(t)=U(t)f$. For $k,y\in\R^d$ define
+\begin{align}
+ F_n(t,k,y)&=e^{-it|k|^2}\iint
+ \psi_T(r)b(w)e^{ir|k|^2-ik\cdot w}
+ u(t+r,y+2tk+w)\,dw\,dr \notag\\
+ &=(2\pi)^{-d/2}\int e^{iy\cdot\xi-it|\xi-k|^2}
+ m_n(k,\xi)\widehat f(\xi)\,d\xi, \label{window}\\
+ m_n(k,\xi)&=B(P_n(k-\xi))\Psi(T(|\xi|^2-|k|^2)).\notag
+\end{align}
+Thus $F_n$ extends boundedly and continuously to the closed lower
+half-plane, holomorphically inside, using the second expression alone.
+Write $d\sigma_n=(1+|k\cdot n|)\,dk\,dy$.
+
+\begin{lem}\label{real}
+For each real $t$,
+\[
+ \int |F_n|^2d\sigma_n\le C/T,\qquad
+ \int\ind_{A_n}(y+2tk)|F_n|^2d\sigma_n
+ \le (C/T)\int\psi_T(r)\norm{\ind_S u(t+r)}_2^2\,dr .
+\]
+\end{lem}
+\begin{proof}
+First put $z=y+2tk$. At fixed $z$ the transform, up to a phase, is
+the Fourier integral of
+$g_z(r,w)=\psi_T(r)b(w)u(t+r,z+w)$ at
+$(-|k|^2,P_n k)$. For $k=p+\lambda n$, $p\in n^\perp$,
+\[
+ \int_{\R}|\lambda|\,G(|p|^2+\lambda^2,p)\,d\lambda
+     =\int_{|p|^2}^\infty G(E,p)\,dE
+\]
+for nonnegative $G$. Both signs together give exactly one copy.
+Plancherel in $(r,w)$ controls this weighted term by $C\norm{g_z}_2^2$.
+The unweighted part for $|\lambda|\ge1$ is already controlled.
+For $|\lambda|<1$, apply Cauchy--Schwarz in $r$ on an interval of
+length $T/2$ and Plancherel in $w$, giving at most $CT\norm{g_z}_2^2$
+after integrating in $\lambda,p$. Integrate in $z$, either everywhere
+or over $A_n$. In the latter integral $z+w$ belongs to $S$ for almost
+every eligible pair. Use $\psi_T^2\le C\psi_T/T$ and unitarity.
+\end{proof}
+
+\begin{lem}\label{interior}
+For $0<h\le h_0$ small in terms of the fixed geometry and windows, let
+$\tau=h^{-2}$, $H_n=F_n(-i\tau,k,y)$ and
+\[
+ D=\sum_n\int |H_n|^2d\sigma_n,\qquad
+ G=\sum_n\int |(\nabla_y-ik)H_n|^2d\sigma_n .
+\]
+Uniformly in $T\in(0,1]$, $D\ge c h^d$ and $G\le C h^2 D$.
+\end{lem}
+\begin{proof}
+By Plancherel in $y$ the integrands against $|\widehat f(\xi)|^2d\xi$
+are respectively
+\[
+ D_\xi=\sum_n\int e^{-2|k-\xi|^2/h^2}|m_n(k,\xi)|^2(1+|k\cdot n|)\,dk
+\]
+and $G_\xi$ with the extra factor $|k-\xi|^2$. For $r=|\xi|$ put
+$M_r=\min(1+r,(Th)^{-1})$. We claim
+\begin{equation}\label{mult}
+ D_\xi\ge c h^d M_r,\qquad G_\xi\le C h^{d+2}M_r .
+\end{equation}
+Choose $n$ with $|\xi\cdot n|\ge c_* r$ by spanning.
+Write $k-\xi=s e+v$ with $e=\xi/r$ (any unit vector at zero),
+$v\perp e$. Restrict to
+$|v|\le c_0h$, $|s|\le c_0\min(h,1/[T(1+r)])$.
+For sufficiently small $c_0$, $|m_n|\ge1/4$ since
+$|k|^2-r^2=2rs+s^2+|v|^2$. The weight is at least $c(1+r)$
+and the Gaussian is bounded below. The volume gives the first estimate.
+
+For the second, ignoring both multipliers gives $C h^{d+2}(1+r)$.
+Alternatively absorb $|k-\xi|^2$ into the Gaussian at cost $Ch^2$.
+For the normal weight $|\lambda|$ apply the change of variables in
+Lemma~\ref{real} after retaining just the tangential Gaussian. This costs
+at most
+\[
+ Ch^2\int_{n^\perp} e^{-|p-P_n\xi|^2/h^2}\,dp
+       \int_\R |\Psi(T(r^2-E))|^2dE
+ \le C h^{d+1}/T .
+\]
+The constant part of the weight costs $C h^{d+2}$.
+Taking the better bound proves \eqref{mult} and the lemma.
+\end{proof}
+
+\section{The observation estimate}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Put $I=[-T/4,T/4]$ and
+$w_n(t,k,y)=\ind_I(t)\ind_{A_n}(y+2tk)$.
+If $A$ is any translate of $A_n$ and $g\in H^1$, then
+\[
+ \int_A|g|^2\ge\eta\norm g_2^2-\sqrt d L\norm g_2\norm{\nabla g}_2 .
+\]
+Indeed average $\int_A |g(y+z)|^2dy$ over the centered cube of side
+$L$, and bound its difference from the untranslated integral by
+$2|z|\norm g_2\norm{\nabla g}_2$ before averaging.
+Apply this with $g=e^{-ik\cdot y}H_n$. Integrating in $k$ with the
+indicated weight, summing and using Cauchy--Schwarz gives, for $t\in I$,
+\[
+ \sum_n\int w_n |H_n|^2d\sigma_n\ge\eta D-\sqrt d L\sqrt{DG}
+ \ge \eta D/2
+\]
+after fixing $h$ sufficiently small independently of $T$ by
+Lemma~\ref{interior}.
+
+Let $P(t)=\tau/[\pi(\tau^2+t^2)]$ and
+$p_n(k,y)=\int w_n(t,k,y)P(t)\,dt$. For $b_0>1$, at fixed $n,k,y$,
+\[
+ |H_n|^2 b_0^{p_n}\le\int_\R |F_n(t,k,y)|^2 b_0^{w_n(t,k,y)}P(t)\,dt .
+\]
+To see this apply the disk submean inequality to
+$\log(|F_n|^2+\varepsilon)$ using $z=-i\tau(1+\zeta)/(1-\zeta)$.
+Pass to the boundary by bounded convergence for fixed $\varepsilon$,
+add $p_n\log b_0$, exponentiate by Jensen and let
+$\varepsilon\downarrow0$. The single boundary point at infinity has
+zero measure.
+
+Integrate and sum. By convexity with probability weights
+$|H_n|^2d\sigma_n/D$, the left side is at least
+$D b_0^{(\eta/2)\int_I P}\ge c_1 b_0^{c_2 T}$.
+On the right $b_0^{w_n}=1+(b_0-1)w_n$.
+Lemma~\ref{real}, the boundedness of $P$ and $t+r\in[-T/2,T/2]$
+on the observed part give
+\[
+ c_1 b_0^{c_2 T}\le \frac{C_1}{T}
+ \left(1+(b_0-1)\int_{-T/2}^{T/2}\norm{\ind_S u(t)}_2^2\,dt\right).
+\]
+Enlarge $C_1\ge c_1$ and take $b_0=(2C_1/(c_1T))^{1/(c_2 T)}$.
+The observed integral is at least $1/(b_0-1)$. Density and unitarity
+complete the proof.
+\end{proof}
+
+\begin{cor}\label{shell}
+For sets in Theorem~\ref{main} there are $c,\delta>0$ independent of
+$\lambda\in\R$ such that
+\[
+ \operatorname{supp}\widehat f\subset\{\xi:\big||\xi|^2-\lambda\big|<\delta\}
+ \quad\Longrightarrow\quad \norm{\ind_S f}_2^2\ge c\norm f_2^2.
+\]
+If $0\le a\le M$ is static and $a\ge a_0>0$ almost everywhere on $S$,
+then for $u_{tt}-\Delta u+mu+a u_t=0$, $m\ge0$, the energy
+$E=\norm{\nabla u}_2^2+m\norm u_2^2+\norm{u_t}_2^2$ satisfies
+\[
+ \int_0^\infty E(t)\,dt+\sup_{t\ge0}(1+t)E(t)
+ \le C\big(\norm{u_0}_{H^2}^2+\norm{v_0}_{H^1}^2\big).
+\]
+\end{cor}
+\begin{proof}
+On $[0,1]$, $\norm{U(t)f-e^{-it\lambda}f}_2
+\le t\norm{(-\Delta-\lambda)f}_2$ for $f\in H^2$ by Plancherel.
+Theorem~\ref{main} thus gives the stationary bound
+\[
+ \norm f_2^2\le C(\norm{\ind_S f}_2^2+\norm{(-\Delta-\lambda)f}_2^2).
+\]
+Absorb $C\delta^2\norm f_2^2$ on the shell. For the wave application
+take $\lambda=s^2-m$ to get the stationary estimate of
+\cite[Section 5]{VII}. The other geometric input there is the form bound
+$\norm u_2^2\le C(\norm{\nabla u}_2^2+\norm{\sqrt a\,u}_2^2)$.
+Indeed $A_n\subset S$ up to a null set by slice differentiation and
+Fubini, so the cube Poincar\'e proof in \cite[Section 4]{VIII} applies.
+For clarity, apply the stationary estimate to the time transform of
+$V=\chi u_t$, with a smooth cutoff equal to one on $[1,R]$ and fixed
+unit transitions at the ends. Its wave residual
+$-\chi a u_{tt}+2\chi'u_{tt}+\chi''u_t$ and $\sqrt a V$
+have bounded space-time $L^2$ norms uniformly in $R$ by the energies
+and dissipations of $u,u_t$. The transformed equation puts $\widehat V$
+in $H^2_x$. Time Plancherel gives integrable kinetic energy.
+The functional $\operatorname{Re}\langle u_t,u\rangle+
+\norm{\sqrt a\,u}_2^2/2$ has derivative kinetic minus potential energy
+and a uniform lower bound by Young's inequality and the form bound.
+Integration and energy monotonicity give the result.
+\end{proof}
+
+\section{An exact finite test for unrestricted thickness}
+Fix $T>0$, $0<\eta\le1$. Call a set admissible if it occupies at least
+fraction $\eta$ of each cell $j+[0,1)^d$, $j\in\Z^d$. This implies
+$(2,\eta/2^d)$-thickness, and a thick set becomes admissible after
+rescaling, with the corresponding parabolic change of time. Define
+\[
+ c(T,\eta)=\inf_{S\ {\rm admissible},\,\norm f_2=1}\mathcal O_T(S,f).
+\]
+For comparison, Privat, Tr\'elat and Zuazua \cite{PTZ} study optimal
+observation on bounded domains, including spectral criteria.
+Here both the state and the detector minimize the observed mass.
+The next test uses just one growing integer. Its size is large, but
+there are no continuous shape or frequency parameters in a fixed test.
+
+For an integer $N\ge1$ take the flat torus of side $N$ with Lebesgue
+measure. Subdivide each unit cell into $N^d$ equal cubes and choose
+exactly $\lceil\eta N^d\rceil$ of them in each cell. Write $B$ for their
+union, $p_j=2\pi j/N$, $|j|_\infty\le N^2$. Form the Hermitian matrix
+\begin{equation}\label{matrix}
+ M_{jk}(B)=N^{-d}\int_B e^{i(p_k-p_j)\cdot x}dx
+                   \int_0^T e^{-it(|p_k|^2-|p_j|^2)}dt .
+\end{equation}
+Let $m_N(T,\eta)$ be the minimum least eigenvalue over all these choices.
+
+\begin{thm}\label{finite}
+One has
+\[
+ c(T,\eta)=\inf_{N\ge1}m_N(T,\eta)=\lim_{N\to\infty}m_N(T,\eta).
+\]
+Each finite minimum is strictly positive. If $c(T,\eta)=0$, a single
+admissible open set fails observation in time $T$. If $c(j,\eta)=0$
+for every positive integer $j$, a single admissible open set fails in
+every finite time.
+\end{thm}
+\begin{proof}
+The matrix is the observation form on normalized torus modes. A
+nonzero trigonometric polynomial cannot vanish on a selected open cube.
+Continuity in time and finiteness of the family give strict positivity.
+
+\paragraph{From a torus to Euclidean space.}
+Extend $B$ periodically. For torus data $\sum_j a_j e^{ip_j\cdot x}$
+take Euclidean data obtained by multiplying by
+$g_R(x)=R^{-d/2}g(x/R)$ with $g$ Schwartz of norm one.
+At each time the exact solution differs in $L^2$ by $o(1)$ from the
+torus solution times $g_R$, uniformly up to $T$ for fixed data.
+Indeed the envelope on mode $j$ becomes
+$(U(t)g_R)(x-2tp_j)$ and the error is at most
+$tR^{-2}\norm{\Delta g}_2+2t|p_j|R^{-1}\norm{\nabla g}_2$.
+Against $|g_R|^2$, bounded periodic functions converge in average to
+their cell means by tiling and Riemann sums. This applies also to the
+time-integrated observed density. The ratio of observed to initial mass
+therefore tends to the torus ratio. Thus $c(T,\eta)\le m_N(T,\eta)$.
+
+\paragraph{From Euclidean space to every sufficiently large torus.}
+Fix an admissible $S$ and unit Schwartz data with smooth compact Fourier
+support. Such data suffice by density. Take a centered fundamental box
+of side $N$ with integer vertices, and periodize the solution there by
+summing over $N\Z^d$. This is the torus evolution of the periodized
+data. Its modes lie in the prescribed cutoff for all large $N$ by
+Fourier inversion. In the box the difference from the original solution
+tends to zero in $L^2$ uniformly for $0\le t\le T$: each nonzero translate
+is bounded by $C_A N^{-A}|j|_\infty^{-A}$ for any $A>d$ and
+$j\ne0$, with a constant independent of $t$. The initial norms tend
+to one.
+
+In each cell choose the required number of cubes with smallest averages
+of the torus density $W_N(x)=\int_0^T|u_N(t,x)|^2dt$. If a fractional
+last cube is allowed, selecting the bottom fraction $\eta$ minimizes the
+integral of the piecewise constant averages. It costs at most the
+integral of those averages over $S$ in the box. Rounding up adds at most
+$N^{-d}$ times the cell supremum. Replacing averages by $W_N$ on $S$
+costs at most $\sqrt d N^{-1}$ times the cell supremum of
+$|\nabla W_N|$. The sums of both types of suprema over all unit cells
+are bounded independently of $N$ by uniform Schwartz bounds and their
+periodizations. Hence $\limsup m_N(T,\eta)\le\mathcal O_T(S,f)$.
+Taking the infimum proves both equalities.
+
+\paragraph{Combining bad tests.}
+If the infimum is zero, take a sequence of periodic patterns and
+Euclidean unit states with observations tending to zero as above.
+For the last assertion take horizons $j$ and errors $1/j$.
+Discard all cube boundaries in each pattern, a null change. For each
+state choose a finite box of unit cells outside which its free space-time
+mass on the relevant interval is less than $1/j$. Translate these boxes
+and the corresponding states by integer vectors so the boxes are disjoint.
+Inside each box use its chosen open subcubes and elsewhere use open unit
+cells. This gives a single admissible open set. Each translated state
+still has small observation since the total outside mass was small.
+Monotonicity in the horizon proves the last assertion.
+\end{proof}
+
+There is also a stationary version. In \eqref{matrix} omit the time
+factor and restrict the indices to
+$\big||p_j|^2-\lambda\big|<\delta$ for a common real $\lambda$.
+Minimize over nonempty index patterns as well as over $B$. There are
+only finitely many patterns as $\lambda$ varies. The same equalities
+hold for the infimum of $\norm{\ind_S f}_2^2$ over admissible sets,
+unit data supported in such a Fourier shell, and shell centers.
+Indeed choose $\widehat g$ compactly supported in the first transfer
+so all shifted envelopes stay in the open shell for large $R$.
+In the reverse transfer approximate in Fourier space by smooth functions
+compactly supported in that shell and use $W_N=|f_N|^2$.
+
+Positivity for some $\delta>0$ is equivalent to uniform observability
+in some finite time. For necessity use the argument of
+Corollary~\ref{shell} on the given interval. Conversely split into
+the shell and its complement, bounded in norm by
+$\delta^{-1}\norm{(-\Delta-\lambda)f}_2$. The triangle inequality gives
+the stationary estimate there with uniform constants. Apply this estimate
+to the temporal transform of $\chi(t/T)U(t)f$ for a nonzero smooth
+$\chi$ supported in $(0,1)$, first for Schwartz data.
+With time phase $e^{-it\sigma}$ take $\lambda=-\sigma$.
+The residual costs $T^{-1}\norm{\chi'}_2^2\norm f_2^2$ after squaring
+and integration, while the left side is $T\norm\chi_2^2\norm f_2^2$.
+Absorb for large $T$ and use density. This last step is the classical
+resolvent principle \cite{Miller}. It gives no automatic conclusion for
+a prescribed short time.
+
+\begin{cor}\label{univ}
+For each $d,\eta$ one admissible open set $S_*$ realizes the worst
+constant simultaneously for all $T>0$:
+\[
+ \inf_{\norm f_2=1}\mathcal O_T(S_*,f)=c(T,\eta).
+\]
+The same set realizes the stationary infima for every shell width.
+It may be chosen with a ball in every unit cell whose radius is bounded
+below by any prescribed numbers $0<r_j\le1/4$ tending to zero as
+$|j|\to\infty$. Without the radius prescription, independent random
+choices of the allowed cell patterns with a common full-support law
+also realize these infima almost surely.
+\end{cor}
+\begin{proof}
+Take the countable alphabet consisting of all choices of open subcubes
+in a unit cell used in Theorem~\ref{finite}, over all subdivision
+parameters $N$. List all finite cubical arrays of these letters and
+place each array in a disjoint integer box. Fill all remaining cells
+with their open interiors. Each letter contains some ball, so the box
+can be placed far enough out to meet the prescription. Alternatively
+sample the letters independently with positive probability for each.
+Any fixed finite pattern has positive probability on each of infinitely
+many disjoint trials. Almost surely all countably many patterns appear.
+
+For each finite test copy its periodic extension on a box containing
+all but $\varepsilon$ of the space-time mass of the Euclidean test
+state in the first transfer. The box, with subcube boundaries ignored,
+occurs somewhere in $S_*$. Translate the state accordingly.
+The observation changes by at most $\varepsilon$ for unit data.
+Take the infimum and use admissibility for the reverse inequality.
+For shells use spatial mass instead. The pattern property is independent
+of time, shell width and state, so there is no uncountable intersection
+of probability-one events. This is the finite-pattern principle familiar
+from pseudo-ergodic operators \cite{Dav}.
+\end{proof}
+Thus a lower bound valid for every open admissible set with any fixed
+vanishing ball prescription, even with a constant depending on the set,
+would suffice for general measurable sets at the same time and density.
+\section{Two tests for a possible failure}
+\paragraph{Encoding a moving set in one extra dimension.}
+Write $c_d$ for the preceding constant in dimension $d$.
+For any jointly measurable $E\subset[0,T]\times\R^{d-1}$ whose slices
+$E_t$ are admissible for almost every $t$, we have
+\begin{equation}\label{lift}
+ \int_0^T\norm{\ind_{E_t}U_{d-1}(t)f}_2^2\,dt
+ \ge c_d(T,\eta)\norm f_2^2 .
+\end{equation}
+Here $U_j$ denotes the free group in dimension $j$.
+This gives a lower-dimensional way to disprove universal observability
+if one can construct a sequence of moving detectors with vanishing observed mass
+on unit states.
+
+To prove \eqref{lift} extend $E_t$ by full space outside the interval,
+using Borel representatives. For $V>0$ use the static detector
+$S_V=\{(x,y):x\in E_{y/V}\}$, admissible by integration over each unit
+interval of $y$. Take data $f(x)e^{iVy/2}g(y)$ with $\norm g_2=1$.
+By Galilean translation its observed mass is
+\[
+ \int_\R\int_0^T |U_1(t)g(z)|^2
+   \int_{\R^{d-1}}\ind_{E_{t+z/V}}(x)|U_{d-1}(t)f(x)|^2\,dx\,dt\,dz .
+\]
+The product of the two squared amplitudes is an
+$L^1(dt\,dx)$ test on the interval for almost every $z$.
+Translate this test, extended by zero, against the bounded indicator.
+Continuity of translations in $L^1$ gives convergence as $V\to\infty$.
+The dominating function $\norm f_2^2\int_0^T|U_1(t)g(z)|^2dt$ is integrable
+in $z$. Passing to the limit proves the assertion without a time modulus.
+
+\paragraph{Why one cap cannot suffice.}
+Fix $h>0$ and take unit Fourier data with constant modulus on the shell
+$R^2-h^2\le|\xi|^2\le R^2$, zero elsewhere, $R\ge 4h$.
+In the notation of \cite[Theorem 3]{VIII}, the squared mass $D(k)$
+of every single imaginary translate satisfies
+\[
+ D(k)\le
+ \frac{\int_{\rm shell}e^{-2|\xi-k|^2/h^2}\,d\xi}{|\mathrm{shell}|}
+ \le C_d(h/R)^{d-1}.
+\]
+Indeed on each sphere of radius $r$ in the shell, if $|k|\ge r/2$ use
+$|\xi-k|^2=(r-|k|)^2+2r|k|(1-\cos\vartheta)$ and integrate in the
+angle $\vartheta$ from $k$. The normalized integral is at most
+$C_d(h/r)^{d-1}$. For $|k|<r/2$ exponential decay suffices.
+Thus even the best single cap can have vanishing mass. This tests a
+method of proof and entails no smallness of the observed mass itself.
+
+\paragraph{Scope and provenance.}
+No positive lower bound uniform in $N$ for the unrestricted tests is
+established here. This ninth paper was generated by ChatGPT under the
+contributor's direction. The
+\href{https://github.com/long-mathematics/aging-oscillators}{repository}
+records proof checks, literature comparisons and numerical tests using
+Python and NumPy. No external review or formal proof is claimed.
+\clearpage
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{Dav} E. B. Davies, Spectral theory of pseudo-ergodic operators,
+\arx{math/0008136}.
+\bibitem{GK} W. Green and P. Kleinhenz, Observability of Schr\"odinger
+equations in Euclidean space, \arx{2604.11695}.
+\bibitem{HWW} S. Huang, G. Wang and M. Wang, Observable sets, potentials
+and Schr\"odinger equations, \arx{2003.11263}.
+\bibitem{LM} K. Le Balc'h and J. Martin, Observability estimates for the
+Schr\"odinger equation in the plane with periodic bounded potentials
+from measurable sets, \arx{2304.08050}.
+\bibitem{LY} K. Le Balc'h and J. Yu, Application of uncertainty principles
+for decaying densities to the observability of the Schr\"odinger equation,
+\arx{2602.18371}.
+\bibitem{VII} C. D. Long,
+\href{https://github.com/long-mathematics/aging-oscillators/blob/main/papers/VII.pdf}{Moving windows and intermittent observation of the free Schr\"odinger equation},
+Paper VII (2026).
+\bibitem{VIII} C. D. Long,
+\href{https://github.com/long-mathematics/aging-oscillators/blob/main/papers/VIII.pdf}{Polynomial wave decay for measurable thick damping},
+Paper VIII (2026).
+\bibitem{MP} J. Martin and K. Pravda-Starov, Geometric conditions for the
+exact controllability of fractional free and harmonic Schr\"odinger
+equations, \arx{2007.04096}.
+\bibitem{Miller} L. Miller, Controllability cost of conservative systems:
+resolvent condition and transmutation, \arx{math/0402058}.
+\bibitem{PTZ} Y. Privat, E. Tr\'elat and E. Zuazua, Optimal observability
+of the multi-dimensional wave and Schr\"odinger equations in quantum
+ergodic domains, \arx{1211.5655}.
+\bibitem{SSY} P. Su, C. Sun and X. Yuan, Quantitative observability for
+one-dimensional Schr\"odinger equations with potentials, \arx{2309.00963}.
+\bibitem{Tau} M. T\"aufer, Controllability of the Schr\"odinger equation on
+unbounded domains without geometric control condition, \arx{2206.10204}.
+\end{thebibliography}
+\end{document}

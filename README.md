@@ -193,6 +193,16 @@ The data space matters. An undamped strip can carry high-frequency packets for a
 
 [Proof and counterexample](papers/VIII.pdf) · [Audit and prior work](AUDIT-THICK-WAVES.md) · [Reproducible checks](check_thick_waves.py)
 
+### Can we observe a quantum particle through a set with empty interior?
+
+[Paper IX](papers/IX.pdf) gives a positive answer for detectors built from hyperplane slices. In the plane, imagine a detector made of horizontal and vertical line segments. The segments can sit at heights and offsets drawn from fat Cantor sets. The pattern can change from cell to cell, and the detector can contain no open ball.
+
+The theorem requires a fixed segment length and a positive fraction of eligible centers in every sufficiently large square for each orientation. In higher dimensions the segments become disks in hyperplanes whose normals span the space. **The observation cost is independent of frequency for every positive time.** The proof uses the time frequency of the wave to recover the spatial coordinate missing from each slice. The integrable energy bound for damped waves then holds in this geometry as well.
+
+**Does volume fraction alone suffice for Schrödinger observation?** This remains open here. A product of nowhere dense sets can have positive volume without containing a disk in any hyperplane. Paper IX reduces the general question to a sequence of finite matrix problems. Each minimum is positive. The missing step is a lower bound that holds as the matrices grow.
+
+[Proofs and reductions](papers/IX.pdf) · [Audit and prior work](AUDIT-SLICES.md) · [Matrix and Fourier checks](check_slices.py)
+
 ## Papers and proofs
 
 | Paper | What it explains | Files | Hexagon ID |
@@ -205,6 +215,7 @@ The data space matters. An undamped strip can carry high-frequency packets for a
 | [VI. How much decay do interval Gramians determine?](papers/VI.pdf) | What averaged measurements reveal about dissipation, noise and logarithmic decay. | [TeX](papers/VI.tex) · [ZIP](papers/VI.zip) | 2612.07729 |
 | [VII. Moving windows and intermittent observation of the free Schrödinger equation](papers/VII.pdf) | Optimal timing for a detector, observability in all dimensions and decay of massless waves. | [TeX](papers/VII.tex) · [ZIP](papers/VII.zip) | 2612.07742 |
 | [VIII. Polynomial wave decay for measurable thick damping](papers/VIII.pdf) | Why a fixed volume fraction suffices even when the damped set has empty interior. | [TeX](papers/VIII.tex) · [ZIP](papers/VIII.zip) | Repository preprint |
+| [IX. Observing free Schrödinger waves through hyperplane slices](papers/IX.pdf) | When rough detectors give frequency-independent observation, and an exact finite test for general thickness. | [TeX](papers/IX.tex) · [ZIP](papers/IX.zip) | Repository preprint |
 
 [Proof checks, prior work and limitations](papers/REVIEW.md) · [File checksums](papers/SHA256SUMS)
 
@@ -229,6 +240,7 @@ python check_excitation.py
 python check_loss.py
 python check_observation.py
 python check_thick_waves.py
+python check_slices.py
 python figures.py
 python reversal_figure.py
 python animations.py

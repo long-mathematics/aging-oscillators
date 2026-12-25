@@ -76,6 +76,14 @@ Theorem 3 gives a polynomial estimate on a thin Fourier shell using the original
 
 Paper VIII is a repository preprint. Its standalone archive contains the source as main.tex. The internal audit found no blocking issue. The arguments have no external referee report or formal verification. The proof of the rough-set result is separate from the submitted Paper VII.
 
+## IX. Observing free Schrödinger waves through hyperplane slices
+
+[Paper IX](IX.pdf) · [Audit and priority comparisons](../AUDIT-SLICES.md) · [Checks](../check_slices.py)
+
+Theorem 1 gives observability for thick sets of disk centers with spanning normals. The proof sums over carriers using a time window and the two normal frequency branches. The audit gives a second computation using just the Jacobian weight. Theorem 5 and Corollary 6 identify the worst unrestricted constant with a limit of finite minima and with the constant of one open detector. The positivity of that limit is unresolved. A finite planar check exhausts 1,296 patterns and independently integrates the minimizing wave.
+
+Paper IX is a repository preprint. The internal audit found no blocking issue in the stated partial results. No human verification, formal proof or external peer review is claimed.
+
 ## Verification record for I–VI
 
 The literature check used publication records, journal and preprint searches, primary PDFs and the prior comparisons linked above. It covered near-threshold scattering and phase matching, Bessel endpoints, resonance statistics, differential Galois theory, matrix oscillation, adiabatic transport, excitation tests, projection products and perturbations. Some comparisons rely on abstracts or secondary reports. In particular the Karnakov–Mur–Popov attribution follows Liverts and Barnea and the Praly attribution follows Barabanov and Ortega. No claim of an exhaustive priority search is made.
