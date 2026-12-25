@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={A connection formula for strongly coupled aging springs},pdfauthor={Christopher D. Long}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\ii}{\mathrm i}
+\title{A connection formula for strongly coupled aging springs}
+\author{Christopher D. Long}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an oscillator with a common decaying frequency scale and a uniformly positive matrix factor we separate a unitary transport through the oscillatory region from a real symplectic connection determined by a translated profile. The error is uniform through internal frequency crossings. A comparison estimate controls how local profile errors accumulate even when the oscillatory phases separate by many turns. The final return threshold is stable with multiplicity. A rotating example has a fixed connection in a moving frame despite persistent coupling through the transition.
+\end{abstract}
+\noindent\small\textbf{Keywords.} matrix oscillator, unitary transport, symplectic connection, mode crossing.\par\normalsize
+\section{The two maps}
+Let $x\in\R^n$ solve
+\[
+ x''(t)+e^{-2y}M(y)x(t)=0,\qquad
+ t=\lambda\int_0^y R(z)\dd z,\quad \lambda\to\infty .
+\]
+Take $R>0$ of class $C^1$, $d=(\log R)'$ continuous, $-D_0\le d\le D<2/3$ for constants $D_0,D\ge0$, and $\int_0^\infty R=\infty$. Let $M$ be real symmetric $C^2$ with $0<mI\le M\le M_0 I$, and bounded first two derivatives. All estimates use fixed bounds and dimension. The bounds also allow parameter-dependent families provided the root $r$ below tends to infinity. No separation between eigenvalues of $M$ is assumed. A sufficient condition for strictly decreasing stiffness is $2M-M'>0$.
+
+Let $\lambda R(r)e^{-r}=1$, with a unique large solution by $d<1$. Put
+\[
+ T=t(r),\quad L=e^r,\quad v=y-r,\quad X=x/\sqrt L,
+ \qquad s=(t-T)/L.
+\]
+Write $d_r(v)=d(r+v)$, $M_r(v)=M(r+v)$. For this pair on $[-r,\infty)$ or for a model pair on the whole line with the same bounds on $d,M$, suppress the subscript and set
+\[
+ h(v)=\exp\int_0^v d(z)\dd z,\qquad
+ s(v)=\int_0^v h(z)\dd z,\qquad \rho(v)=e^{-v}h(v).
+\]
+The scaled equation and prescribed data are
+\begin{equation}\label{eq}
+ X_{ss}+e^{-2v}M(v)X=0,\qquad X=A+sV+o(1)\quad(s\to\infty).
+\end{equation}
+If the model has finite right endpoint $s(\infty)$, continue with zero stiffness beyond it and impose the affine data there. The physical interval is infinite. At $v=0$ the instantaneous frequency scale times the local time scale is one. On $v\le0$, $\rho\ge e^{-\alpha v}$ for $\alpha=1-D>0$.
+
+Define $C=M^{1/4}$, $B=C^2$, $G=C'C^{-1}-I/2$, $S=(G-G^T)/2$, $N=(G+G^T)/2$ with primes here denoting $v$ derivatives. Identify a real phase space with $\mathbb C^n$ by
+\[
+ a(v)=e^{-v/2}C X+\ii e^{v/2} C^{-1} X_s .
+\]
+Let $U(v,w)$ be the unitary propagator, from $w$ to $v$, of
+\begin{equation}\label{unit}
+ U_v=(-\ii\rho B+S)U,\qquad U(w,w)=I .
+\end{equation}
+For any whole-line model define its connection by
+\[
+ \CC[d,M](A,V)=\lim_{v\to-\infty} U(0,v)a(v).
+\]
+This real-linear map uses the model propagator. The physical transport in the next formula always uses the true translated pair.
+
+\begin{theorem}[Transport and transition]\label{main}
+There is a unique solution of \eqref{eq} for each $(A,V)$. The model limit exists, is symplectic for the form $\Im(a^*b)$ on the output and the standard position--momentum form on the input, and has uniformly bounded norm and inverse. Truncating at $v=-W\le0$ costs $O(e^{-\alpha W})$ in operator norm.
+
+Let $(d_*,M_*)$ be any whole-line model, possibly depending on $r$. For $1\le W\le r$ assume on $v\ge-W$
+\begin{equation}\label{err}
+ |d_r-d_*|+\sum_{j=0}^2\|M_r^{(j)}-M_*^{(j)}\|
+ \le \eps (1+|v|)^p,\qquad p\ge0.
+\end{equation}
+With the original unshifted $M(0)$ on the left, the physical connection satisfies
+\begin{equation}\label{map}
+ M(0)^{1/4}x(0)+\ii M(0)^{-1/4}x'(0)
+ = U_r(-r,0)\big[\CC[d_*,M_*]+O_p(e^{-\alpha W}+\eps(1+W)^{p+2})\big](A,V).
+\end{equation}
+The inverse in these normalized variables has the same absolute accuracy. In particular the error is $O_p(\eps(1+|\log\eps|)^{p+2})$ when $0<\eps<e^{-1}$ and $W=\alpha^{-1}\log(1/\eps)$ is available. If the translated and model coefficients approach one another only locally uniformly ($C^2$ for $M$), the error is still $o(1)$.
+\end{theorem}
+
+The observable terminal velocity is $V/\sqrt L$. Cancellation in this component requires an absolute error interpretation. The unitary factor retains mixing within the entire positive frequency sector. Independent scalar phases do not encode this mixing. The model requires a single transition calculation per profile, regardless of how many oscillations precede it.
+
+\section{Proof of the connection formula}
+\paragraph{The final data.}
+On $v\ge0$ use
+\[
+ X(v)=A+s(v)V-
+ \int_v^\infty(s(z)-s(v))e^{-2z}M(z)X(z)h(z)\dd z,
+\]
+writing $X(v)$ for $X(s(v))$. Here $h\le e^{Dv}$ and $s\le v e^{Dv}$. Dividing by $(1+v)e^{Dv}$ gives a Volterra majorant $C_1(1+z)^2e^{-(2-3D)z}$. Ordered iteration with the factorial denominator gives a unique solution of bounded weighted norm, and the undivided integral tends to zero. Differentiation gives $X_s=V+\int_v^\infty e^{-2z}M(z)X(z)h(z)\dd z$ with $(1+s)|X_s-V|\to0$. For a finite model endpoint these formulas match the affine data in value and derivative there, also for intermediate coefficients used in interpolation. Conversely any solution with the value asymptotic has this derivative limit by integrability of the acceleration, hence satisfies the integral equation. Wronskians at infinity are exactly the input symplectic form.
+
+Interpolate linearly between the two pairs of coefficients in \eqref{err}, using $\partial$ for the interpolation derivative. Then
+$|\partial h|/h\le\eps(1+|v|)^{p+1}$, with the corresponding integrated estimate for $s$. On the positive half-line each differentiated factor in the iteration introduces at most a polynomial times $\eps$ into the majorant. More explicitly the differentiated free term in the equation for $\partial X$ (including the derivative of the operator applied to $X$) is bounded by $O_p(\eps)(1+v)^{p+3}e^{Dv}$ on unit inputs. In this larger weight the same iteration works with a polynomial of increased degree. Thus $\partial a(0)=O_p(\eps)$. This also justifies differentiation by difference quotients or termwise ordered iteration. For local convergence use the integrable majorant and dominated convergence in each term, truncating the series uniformly.
+
+\paragraph{The oscillatory region.}
+Direct differentiation gives
+\[
+ a'=(-\ii\rho B+S)a+N\bar a .
+\]
+Indeed the diagonal real blocks on position and momentum are $G,-G^T$ and the off-diagonal blocks are $\rho B,-\rho B$. Put $b=U(0,v)a$, $U=U(v,0)$. Then
+\[
+ b'=F\bar b,\qquad F=U^* N\bar U.
+\]
+All matrix roots and inverses used here have bounded derivatives through order two by smooth functional calculus on a compact positive interval. Solve
+\[
+ BZ+ZB=N,\qquad Z=\int_0^\infty e^{-zB}N e^{-zB}\dd z .
+\]
+This uses sums of positive frequencies even when two frequencies agree. Both $Z,Z'$ are uniformly bounded, the latter by differentiating the Sylvester equation. For $P=Z/(\ii\rho)$, put
+\[
+ J=U^*P\bar U,\qquad E=U^*(P'-SP+PS)\bar U .
+\]
+Then $F=J'-E$ and $\|J\|+\|E\|\le C_2/\rho$, since $\rho'/\rho=d-1$.
+
+On any interval $l\le v\le h_0\le0$, integration by parts gives
+\[
+ b(v)-b(l)=[J\bar b]_l^v-\int_l^v(J\bar b'+E\bar b)\dd z .
+\]
+As $\int_{-\infty}^{h_0}\rho^{-1}\dd z\le 1/(\alpha\rho(h_0))$, the right side is bounded by $C_3\sup |b|/\rho(h_0)$. Far enough left this can be absorbed using either endpoint as initial point. The bounded remaining interval uses Gronwall. Thus the real propagators of $b$ and their inverses are uniformly bounded on all negative subintervals. On far left intervals they differ from identity by $O(1/\rho(h_0))$. This proves the limit assertion and truncation estimate, also for finite left endpoints when comparing $-r$ to $-W$. All transformations preserve the indicated symplectic form, so the limit is symplectic and its inverse norm equals its norm.
+
+\paragraph{Why a large phase error is harmless after removing transport.}
+On $[-W,0]$ put $m_p(v)=\eps(1+|v|)^{p+1}$. Smoothness of the root maps and the differentiated Sylvester equation bound the variations of $B,S,N,Z,Z'$ by $O_p(m_p)$. The relative variation of $\rho$ and variation of $\rho'/\rho$ satisfy this bound as well. Unitary variation of constants gives
+\[
+ \|\partial U(v,0)\|\le C_p\int_v^0\rho(z)m_p(z)\dd z
+ \le C_p\rho(v)m_p(v).
+\]
+Consequently $\|\partial J\|+\|\partial E\|\le C_p m_p$. Directly estimating $\partial F$ would lose a factor $\rho$.
+
+For detail, use the doubled system for $(b,\bar b)$, with generator $\mathcal F$ having upper right block $F$, lower left block $\bar F$, and zeros elsewhere. Define $\mathcal J,\mathcal E$ likewise and let $D_b$ be its propagator. Differentiating the map from $0$ to $-W$ gives
+\[
+ \int_0^{-W} D_b(-W,v)\big[(\partial\mathcal J)'-\partial\mathcal E\big]
+ D_b(v,0)\dd v .
+\]
+Integrate the derivative by parts. Both propagators and their $v$ derivatives are bounded since $\mathcal F$ is bounded. The result costs $O_p(\eps(1+W)^{p+2})$ including boundary terms. Combining with the data at zero, integrating in the interpolation parameter, and truncating both left ends proves \eqref{map}. For local convergence first fix $W$ and pass to the limit by continuous dependence, then send $W$ to infinity. At the physical left endpoint $a(-r)$ is the left side of \eqref{map}. This proves Theorem~\ref{main}.
+
+\paragraph{A useful exhaustion.}
+Uniform second derivative bounds imply local subsequential $C^1$ compactness of translated matrix factors. If the scalar slopes are also equicontinuous, local limits supply profiles. For $C^1$ limits with Lipschitz first derivative the oscillatory argument uses bounded almost-everywhere $Z'$ and integration by parts for absolutely continuous functions. Local comparison then needs only $C^1$ convergence of the matrices.
+
+\section{The last return threshold}
+Let $B_0(v)$ denote the position block in \eqref{eq} for $V=0$, $A=I$. Under the bounds above the tail has finite first moment. By the variational argument of \cite[Theorem A.1 and Proposition A.2]{spr}, the last singularity of $B_0$ is the sharp threshold for launches with strictly increasing radius and nonzero terminal velocity. At the threshold there is a bounded launch. Before it some launch returns. These statements apply starting at any finite interior point of a model interval. With a finite free extension the same proof uses the variational problem on the interval ending at $s(\infty)$ with free right end. Indeed, the constant extension minimizes the exterior derivative cost, and the bounded columns have zero derivative there. Dirichlet tests converging to this free-end test taper a constant to zero over an arbitrarily long free interval.
+\begin{cor}
+Fix a whole-line model. Its bounded block has a last singularity, say at $v_*$, of some nullity $k$. Under \eqref{err} with $W\to\infty$ and $\eps\to0$, the translated physical block has exactly $k$ singularities counted with nullity in a sufficiently small fixed neighborhood of $v_*$ and none to the right of the neighborhood. Each has $v=v_*+O(\eps)$. Thus the sharp physical time is
+\[
+ T+L\big[s_*(v_*)+O(\eps)\big].
+\]
+Under local convergence the errors inside the scaled variables are $o(1)$. The constants may depend on the fixed model. Orthogonal conjugates of a fixed model have identical constants.
+\end{cor}
+\begin{proof}
+The positive-side Volterra estimate makes $B_0$ uniformly close to $I$ sufficiently far right. Far left on $[v,v+1]$ the $s$-length is at least $e^{-D_0}h(v)$ and the scaled stiffness dominates $m e^{-2(v+1)} I$. A Dirichlet sine trial has potential-to-kinetic ratio at least $m\rho(v)^2 e^{-2D_0-2}/\pi^2>1$ eventually. Thus the quoted variational criterion gives a later singularity.
+
+To control multiplicities write $Y=B_0$, $P_0=Y_s$. The stacked columns have full rank by uniqueness and $Y^TP_0=P_0^TY$ by the Wronskian. Near any singularity take a real $c$ making $D_1=P_0+cY$ invertible. Such $c$ exists since $P_0+\ii Y$ has positive definite Gram matrix. Then $Z_0=Y D_1^{-1}$ is symmetric. Its derivative in $v$, compressed to its kernel at the singularity, is $h(v)I$, since $P_0D_1^{-1}=I-cZ_0$. Take the Schur complement of the invertible complementary block in a fixed orthonormal basis at that point. The cross blocks vanish there, so the derivative of the Schur complement is positive definite throughout a small interval. This isolates the singularity and proves existence of a last one.
+
+On that fixed interval the physical position and momentum are $C^1$ close as functions of $v$ by the positive-side estimates and ordinary finite-interval propagation, with error $O(\eps)$ under \eqref{err}. The Schur complement stays strictly increasing with derivative bounded below, and its ordered eigenvalues cross zero within $O(\eps)$ of $v_*$, with repetitions retained. Compactness and the uniform far-right bound exclude later zeros outside the interval. The same proof gives the qualitative assertion.
+\end{proof}
+
+\section{Profiles and limits of the method}
+\paragraph{Constant matrix and exponential aging.}
+For $d=0$ and constant $M$, work in a fixed orthonormal basis with $M$ diagonal. For an eigenvalue $b^2$ the terminal columns in $s=v$ are
+\[
+ J_0(be^{-v}),\qquad (\gamma+\log(b/2))J_0(be^{-v})-\tfrac\pi2 Y_0(be^{-v}).
+\]
+By the classical Bessel expansions \cite{DLMF} (\href{https://dlmf.nist.gov/10.7}{DLMF 10.7}, \href{https://dlmf.nist.gov/10.17}{10.17}) the corresponding row in complex notation is
+\[
+ \sqrt{2/\pi}\,e^{\ii(b-\pi/4)}
+ \left[A_b+\big(\gamma+\log(b/2)+\ii\pi/2\big)V_b\right].
+\]
+In particular the phase factor left in the connection is $b-\pi/4$, since the transport from $v$ to zero removes $b(e^{-v}-1)$.
+
+\paragraph{Persistent rotation.}
+Let $O(y)=\exp(yJ)$ for constant real skew $J$, $M(y)=O(y)M_cO(y)^T$ and $d=\delta\ge0$ constant in the allowed range. In the basis rotated by $O(r)$ the translated pair is exactly the same whole-line model for every $r$. Thus
+\[
+ a(-r)= U_r(-r,0) O(r)\CC[\delta,M]\big(O(r)^TA,O(r)^TV\big)
+       +O(e^{-(1-\delta)r})\|(A,V)\|.
+\]
+Here the last term denotes a vector with that norm bound. The connection is computed once. In dimension two take $M_c=\mathrm{diag}(1,4)$ and angular speed one. The matrices fail to commute and $2M_c-[J,M_c]$ has diagonal entries $2,8$ and determinant $7$, so stiffness strictly decreases. The final threshold in scaled time is exactly constant once $r$ includes the last singularity.
+
+\paragraph{Slow drift on top of rotation.}
+The same construction works with $M_c$ replaced by $M_c(y)$ with bounded positive spectrum away from zero and $d(y)$ variable, if $|d'|+\|M_c'\|+\|M_c''\|=O((1+y)^{-1})$. Freeze only $d,M_c$ at $r$ and keep the rotation. For $W=\alpha^{-1}\log r$ the mismatch in \eqref{err} has $p=1$, $\eps=O(1/r)$ by integration on $y\ge r-W$. The normalized connection error is $O((1+\log r)^3/r)$ even at mode coincidences.
+
+\paragraph{Context.}
+Fulling \cite{Fulling} develops higher-order WKB expansions for positive Hermitian systems. Our sign decomposition avoids following individual eigenvectors through changes of multiplicity. Compare B\"osch, Fichtner and Serra-Garcia \cite{BFS} on adiabatic transport in classical systems, Aktosun, Klaus and Weder \cite{AKW} on matrix zero-energy scattering, and \cite{base} on scalar Bessel comparison. The threshold argument uses the variational count of \cite{spr}. The transition profile remaining after unitary propagation can itself require the solution of a coupled equation. The estimates use separation of the two frequency signs and a common decay scale. They do not treat independent vanishing scales or loss of the uniform lower bound on the matrix factor.
+
+\paragraph{Provenance and checks.}
+ChatGPT generated the arguments and most of the text under the contributor's direction. The internal checks were AI-assisted. No human verification of the arguments or external refereeing is claimed.
+Computational checks are available in \href{https://github.com/long-mathematics/aging-oscillators/blob/9c397e4f6275c950770813a3fcb7e80d2edb2331/check_geometry.py}{\texttt{check\_geometry.py}}. They test specific claims and examples and do not establish the general theorems.
+\begin{small}
+\begin{thebibliography}{99}
+\bibitem{BFS} C. B\"osch, A. Fichtner and M. Serra-Garcia, \href{https://doi.org/10.1103/PhysRevB.110.064307}{Differences between quantum and classical adiabatic evolution}, Phys. Rev. B 110 (2024), 064307.
+\bibitem{AKW} T. Aktosun, M. Klaus and R. Weder, \href{https://arxiv.org/abs/1105.1794}{Small-energy analysis for the selfadjoint matrix Schr\"odinger operator on the half line}.
+\bibitem{base} C. D. Long, \href{https://github.com/long-mathematics/aging-oscillators/blob/main/papers/I.pdf}{Aging oscillators beyond exponential decay: A quantitative Bessel connection formula with a varying order}, Paper I (2026).
+\bibitem{spr} C. D. Long, \href{https://github.com/long-mathematics/aging-oscillators/blob/main/papers/III.pdf}{Escape and limiting speed in systems of aging springs}, Paper III (2026).
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/2.8}{Section 2.8} and \href{https://dlmf.nist.gov/10}{Chapter 10}, especially Sections 10.7, 10.17 and 10.21.
+\bibitem{Fulling} S. A. Fulling, \href{https://doi.org/10.1063/1.522592}{Adiabatic expansions of solutions of coupled second-order linear differential equations. I}, J. Math. Phys. 16 (1975), 875--883.
+\end{thebibliography}
+\end{small}
+\end{document}

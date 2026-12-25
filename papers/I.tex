@@ -1,0 +1,412 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Aging oscillators beyond exponential decay: A quantitative Bessel connection formula with a varying order},pdfauthor={Christopher D. Long}}
+\usepackage{xcolor,graphicx}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\col}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\dd}{\,d}
+\newcommand{\C}{\mathcal C}
+\newcommand{\E}{\mathcal E}
+\newcommand{\M}{\mathcal M}
+\title{Aging oscillators beyond exponential decay\\[4pt]\large A quantitative Bessel connection formula with a varying order}
+\author{Christopher D. Long}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study $x''+\omega(t)^2x=0$ under slow dilation of a decreasing frequency. In inverse log-frequency coordinates the local logarithmic derivative of the time scale selects a comparison equation. We bound the error of its full connection matrix by a weighted oscillation of this derivative and an initial endpoint error. The order can vary with the dilation and need not converge. For $\omega^2=\exp(-\varepsilon t^p)$ the matrix error is $O_p((\log(1/\varepsilon))^{-2})$ after retaining the varying order. We obtain a sharp last-crossing threshold, an unwrapped counting phase and an escape law valid arbitrarily close to the bounded line. We also obtain transcendence consequences for rational comparison parameters and give a rational check of a numerical example in Krisner and Troy.
+\end{abstract}
+\noindent\small\textbf{Keywords.} aging spring, connection formula, Bessel functions, zero-energy scattering.\par\normalsize
+\section{The scale and the result}
+One question in \cite[pp. 336--341]{KT} is how to describe the end of oscillations for general aging laws. A suggestion by Steven Strogatz (24 December 2026, public post) motivates using rescaling. We use a family of exactly solvable comparison equations and propagate errors in the remaining phase. This is a change of scale and a comparison argument, without a perturbative renormalization-group ansatz.
+
+Write
+\[
+ t=\lambda F(y),\qquad \omega(t)=e^{-y},\qquad
+ R(y)=F'(y),\qquad d(y)=(\log R)'(y).
+\]
+Here $F$ increases continuously from 0 onto $[0,\infty)$, is $C^2$ with $R>0$ for $y>0$, and $\lambda\to\infty$. Thus $y$ is minus the log frequency. Equivalently $d$ is the time derivative of $\ell=-\omega/\omega'=\lambda R$. For some $y_0>0$ suppose
+\begin{equation}\label{hyp}
+ -1/4\le d(y)\le D<2/3\quad(y\ge y_0),\quad D>0,\qquad
+ H_r=\sup_{y\ge r/2}\frac{|d(y)-d(r)|}{1+|y-r|}\longrightarrow0.
+\end{equation}
+Every limit $d(y)\to\kappa\in[0,2/3)$ satisfies the eventual conditions. Another example is $d(y)=1/4+(1/8)\sin(\log(1+y))$, with $R=\exp(\int_0^y d)$ and $F=\int_0^y R$. Here $H_r=O(1/r)$ but there is no single limiting order.
+
+Use the unique large root and scales
+\begin{align}
+ \lambda R(r)e^{-r}&=1, &T&=\lambda F(r), & L&=e^r, &s&=(t-T)/L,\label{scales}\\
+ z(t)&=\int_t^\infty\omega(u)\dd u, &Z&=z(0)=\lambda\int_0^\infty e^{-y}R(y)\dd y.\nonumber
+\end{align}
+Indeed $(\log(Re^{-y}))'\le D-1$ on the tail. In physical variables $L=\ell(T)=1/\omega(T)$. Put $X=x/\sqrt L$, so $X_s=\sqrt L x'$. The exact rescaling, with $v=y-r$, reads
+\begin{equation}\label{res}
+ s=\int_0^v R(r+u)/R(r)\dd u,\qquad X_{ss}+Q_r(s)X=0,\qquad Q_r(s)=e^{-2v}.
+\end{equation}
+Replacing $d$ by $\delta=d(r)$ gives $s=(e^{\delta v}-1)/\delta$ and
+\[
+ Q_\delta^*(s)=(1+\delta s)^{-2/\delta},\qquad Q_0^*(s)=e^{-2s}.
+\]
+For negative $\delta$ extend the model by zero beyond its right endpoint. For positive $\delta$ only $s>-1/\delta$ is used. Write
+\[
+ a=1-\delta,\quad \nu=\frac{\delta}{2a},\quad
+ w=1+\delta s,\quad z_*=w^{-a/\delta}/a,\qquad z_*|_{\delta=0}=e^{-s}.
+\]
+The time-domain model functions are
+\begin{align}
+ B_*(s)&=G(\nu)\sqrt w J_\nu(z_*),\qquad G(h)=\Gamma(1+h)(2a)^h,\label{basis}\\
+ C_*(s)&=\big[G(-\nu)\sqrt w J_{-\nu}(z_*)-B_*(s)\big]/\delta.\nonumber
+\end{align}
+At $\delta=0$ take $B_*=J_0(e^{-s})$ and
+$C_*=(\gamma-\log 2)B_*-\frac\pi2Y_0(e^{-s})$, with $\gamma$ Euler's constant. In the zero extension use $B_*=1,C_*=s$. Substitution and the small-argument series give $B_*=1+o(1)$, $C_*=s+o(1)$ at infinity. Indeed the second numerator solution has leading term $w$ with error $O(w z_*^2)$, tending to zero since $\delta<2/3$. At a finite right edge the same series matches the first derivatives. These formulas use the signed order even for $\delta<0$.
+
+Define a column and matrix using the \emph{actual} total phase
+\begin{align}
+ P(h)&=\sqrt{2a/\pi}\,G(h)\col{\cos(Z-\pi/4-\pi h/2)\\ \sin(Z-\pi/4-\pi h/2)},\label{mat}\\
+ \M_\delta(Z)&=\big[P(\nu),\ (P(-\nu)-P(\nu))/\delta\big].\nonumber
+\end{align}
+At zero the second column is $(\gamma-\log 2)P(0)+(\pi/2)(-P_2(0),P_1(0))^t$. The gamma reflection formula gives determinant 1 and the matrices and inverses are uniformly bounded in the parameter range of \eqref{hyp}.
+
+For an initial endpoint error use
+\[
+ I_\lambda=\inf_{0<b\le y_0}\left[b+\lambda^{-1}
+ \left(1+\sup_{[b,y_0]}\frac{e^y}{R(y)}
+ +\int_b^{y_0}\frac{(1+|d(y)|)e^y}{R(y)}\dd y\right)\right].
+\]
+It tends to zero by first fixing $b$. Set $\E=H_r+e^{-(1-D)r/2}+I_\lambda$.
+\begin{thm}[Connection]\label{main}
+There are unique exact solutions $B,C$ in $s$ with $B=1+o(1)$ and $C=s+o(1)$ at infinity. For $X=A B+V C$ we have
+\begin{equation}\label{connection}
+ \col{x(0)\\x'(0)}=\big[\M_\delta(Z)+O(\E)\big]\col{A\\V}. 
+\end{equation}
+The exact map has determinant one because the scaling of displacement and velocity is reciprocal. The error is in operator norm and the inverse has the same accuracy. In physical units
+\[
+ x(t)=\sqrt L A+(t-T)V/\sqrt L+o(1),\qquad x'(\infty)=V/\sqrt L.
+\]
+On $s\ge0$ both model columns approximate the exact columns with $O(H_r)$ error in value and derivative. This also holds on the part to the left corresponding to any fixed bounded range of negative model $v$. The angle $\Phi$ of the physical vector $(\sqrt L B,B_s/\sqrt L)$, lifted backwards from zero angle at infinity and evaluated at $t=0$, satisfies
+\begin{equation}\label{lift}
+ \Phi=Z-\pi/4-\pi\nu/2+O(\E)
+\end{equation}
+as a real number. Constants may depend on the law and fixed comparison range, never on initial data.
+\end{thm}
+In particular for initial vector $(\alpha,\beta)$, if $\theta=Z-\pi/4-\pi\nu/2$, then
+\[
+ \sqrt L\, x'(\infty)=\sqrt{2a/\pi}\,G(\nu)
+ (\beta\cos\theta-\alpha\sin\theta)+O(\E)\|(\alpha,\beta)\|.
+\]
+At earlier times $0\le t\le T$, writing $\Theta=Z-z(t)$, one has
+\[
+ \col{\sqrt\omega\,x\\x'/\sqrt\omega}=
+ \col{\alpha\cos\Theta+\beta\sin\Theta\\-\alpha\sin\Theta+\beta\cos\Theta}
+ +O(\E+1/z)\|(\alpha,\beta)\|.
+\]
+The Bessel approximation supplies the small error bound when $z$ becomes order one.
+The terminal slope error above is absolute in scaled units. No relative claim is made at a cancellation. The free intercept at $t=0$ is $\sqrt L A-TV/\sqrt L$ and can be less well conditioned than the centered intercept.
+
+\subsection{Why combine renormalization with WKB?}
+\label{methods}
+The inverse angular frequency $1/\omega$ and the local aging time $\ell=-\omega/\omega'$ have ratio $\mu=|\omega'|/\omega^2$, the WKB parameter. Its late crossing of 1 locates the loss of adiabaticity. The last zero can occur elsewhere. For $p<1$ the initial derivative of the stretched exponential is singular, so the late crossing matters. No finite frequency zero supplies a simple Airy turning point.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{figures/methods.pdf}
+\end{center}
+\noindent\textbf{Figure 1.} At $T$ the phase estimate meets the two solutions normalized at infinity.
+
+\paragraph{What the rescaling selects.}
+Chen, Goldenfeld and Oono \cite{CGO} describe perturbative renormalization by allowing integration constants to evolve, recovering amplitude equations in multiple-scale problems. Here we rescale the frequency profile itself. At a point $b$ where $\omega>0$ and $\omega'<0$ put
+\[
+ (\mathcal R_b\omega)(s)=\frac{\omega(b+\ell(b)s)}{\omega(b)}.
+\]
+This function has value 1 and slope $-1$ at zero. At $b=T$ its square is exactly the rescaled coefficient in \eqref{res}. For a profile $h$, write $\ell_h=-h/h'$. Direct differentiation gives
+\[
+ \ell_{\mathcal R_b\omega}(s)=
+ \frac{\ell(b+\ell(b)s)}{\ell(b)},\qquad
+ \ell_{\mathcal R_b\omega}'(0)=\ell'(b).
+\]
+Consequently the normalized positive decreasing $C^2$ profiles fixed under every such change of origin are exactly
+\[
+ h_\delta(s)=(1+\delta s)^{-1/\delta},\qquad h_0(s)=e^{-s},
+\]
+on their natural open domains $1+\delta s>0$, or on restrictions where the identities are defined. Indeed invariance forces $\ell_h'(b)=\ell_h'(0)$, so $\ell_h(b)=1+\delta b$. Integrating the log derivative gives the displayed family. Conversely $1+\delta(b+(1+\delta b)s)=(1+\delta b)(1+\delta s)$ verifies invariance. The zero continuation used for negative $\delta$ lies outside this positive-profile statement.
+
+Freezing $\ell$ to its tangent at $T$ thus selects an exactly solvable profile with the same local derivative $\delta=d(r)$. In the stretched case $\delta=(1/p-1)/r$ is generally of order $1/r$, while the variation $H_r$ is only $O_p(r^{-2})$. This distinction explains the extra order of accuracy. The proof needs control beyond a Taylor expansion at a single point.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{figures/transition.pdf}
+\end{center}
+\noindent\textbf{Figure 2.} The exponential profile, with the bounded solution normalized to 1 at infinity. The dashed curve is $\sqrt{2/(\pi z)}\cos(z-\pi/4)$ with $z=e^{-s}$. The dotted curve shows the first two small-$z$ series terms for $s\ge0$.
+
+\paragraph{What the plot measures.}
+The last zero of the leading WKB expression in Figure~2 is at $-\log(3\pi/4)$, only $\log(j_{0,1}/(3\pi/4))\simeq0.0204$ scaled units later than the true zero. Yet it grows like $e^{s/2}/\sqrt\pi$ as $s\to\infty$. A close zero estimate alone does not certify the correct drift. For $0<z\le1$ the alternating Bessel series bounds the error of $1-z^2/4$ by $z^4/64$. For general laws the Volterra estimate plays the role of this tail expansion.
+
+\paragraph{Which method answers which question?}
+A regular expansion detects the first secular phase correction, and multiple scales separate fast motion from slow aging. Ordinary WKB integrates the phase cheaply through many cycles. The uniform comparison here retains Bessel functions at $z=O(1)$ and uses the integrable $z^{-2}$ weight in \eqref{liou} to propagate errors. Sturm separation and the lifted Pr\"ufer angle settle the integer count. The Wronskian gives the exact threshold characterization even when an asymptotic approximation cannot decide the sign of a tiny terminal velocity. In scattering language the late crossing arises near a pole of the scattering length, as discussed in Section~8.
+
+\section{Proof of the connection theorem}
+\subsection{The tail, including infinity}
+For $v\ge0$ denote the exact and model maps in \eqref{res} by $S(v),S_*(v)$. The inequality for the difference of two exponentials using their larger exponent gives
+\[
+ 0\le S,S_*\le (e^{Dv}-1)/D,\qquad
+ |S-S_*|\le C H_r (v^2+v^3)e^{Dv}.
+\]
+Indeed the difference in the logs of their derivatives is bounded by $H_r(v+v^2/2)$. The layer representation
+$Q_r(s)=\int_0^\infty 2e^{-2v}{\bf1}_{s<S(v)}\dd v$ for $s\ge0$ holds also for the extended model with $S_*$. Hence
+\begin{equation}\label{layer}
+ \int_0^\infty (1+s)^2|Q_r-Q_\delta^*|\dd s
+ \le C H_r\int_0^\infty (v^2+v^3)e^{-(2-3D)v}\dd v.
+\end{equation}
+Both weighted norms are uniformly bounded with uniformly vanishing tails, since $Q\le(1+Ds)^{-2/D}$. This step prevents a remote tail from changing the connection despite local convergence.
+
+For $f=1,s$ respectively solve $Y=f-K_QY$ with
+\[
+ K_Q Y(s)=\int_s^\infty(u-s)Q(u)Y(u)\dd u .
+\]
+In norm $\sup|Y(s)|/(1+s)$ the $n$th iterate is bounded by $\|\,(1+u)^2Q\,\|_1^n/n!$ by ordering the integration points. This gives existence and a uniform inverse. The integral tends to zero and its derivative is $o(1/s)$, so the Wronskian $BC_s-B_sC$ is 1. This also proves uniqueness from the two independent asymptotes. Subtraction gives weighted error $O(H_r)$, then reinsertion in the integrals gives the same unweighted error for values and derivatives. On bounded negative $v$ the maps and derivatives differ by $O(H_r)$ with derivatives bounded below. Inversion and ordinary continuous dependence extend the estimate to the asserted left intervals (enlarge the bounded range slightly first).
+
+\subsection{Propagation through arbitrarily many oscillations}
+Set $U=\sqrt\omega\,x$ and use $z$ as independent variable. With
+\[
+ g(y)=\int_0^\infty e^{-u}R(y+u)/R(y)\dd u,\qquad
+ z=\lambda e^{-y}R(y)g(y),
+\]
+direct differentiation gives
+\begin{equation}\label{liou}
+ U_{zz}+\left(1+\frac{k(y)}{z^2}\right)U=0,\qquad
+ k(y)=\tfrac14(1-2d(y))g(y)^2,\qquad
+ -\frac{d\log z}{dy}=1/g(y).
+\end{equation}
+For example $-U_z=x'/\sqrt\omega-U/(2\lambda R\omega)$. The model has $g_*=1/a$ and $k_*=\tfrac14-\nu^2$. For $y\ge y_0$, $4/5\le g\le1/(1-D)$. For $y\ge r/2$ the same exponential estimate as before gives
+\[
+ |g(y)-1/a|+|k(y)-k_*|\le C H_r(1+|y-r|).
+\]
+In the integral for $g$ use the majorant $H_r e^{-(1-D)u}[u(1+|y-r|)+u^2/2]$. In particular $z(T)=1/a+O(H_r)$. For $y_0\le y\le r$, $z(y)\ge c e^{(1-D)(r-y)}$. Consequently
+\[
+ \int_{z(T)}^{z(\lambda F(y_0))}|k-k_*|z^{-2}\dd z
+ \le C(H_r+e^{-(1-D)r/2}).
+\]
+Here the earlier portion $y\le r/2$ uses only boundedness.
+
+For clarity, the model columns in $U$ are
+\[
+ G(\nu)\sqrt{az}J_\nu(z),\qquad
+ \frac{\sqrt{az}}{\delta}[G(-\nu)J_{-\nu}(z)-G(\nu)J_\nu(z)].
+\]
+At $T$, $U=X$ and $-U_z=X_s-X/2$ for both systems. For $y\ge y_0$ the two measured vectors are related by a shear of size $g/(2z)$. To compare at a common $z$, continue the explicit model from $1/a$ to $z(T)$, on an interval bounded away from zero. The $O(H_r)$ shift in starting $z$ therefore costs $O(H_r)$ in Cauchy data. The free system in $(U,-U_z)$ is a rotation. Variation of constants and Gronwall bound the transfers and their inverses by $\exp\int |k|z^{-2}\dd z$ and bound the difference by a constant times the displayed difference integral plus the initial mismatch. This proves a uniform comparison for the whole interval. The standard large-$z$ Bessel expansion \cite{DLMF} yields \eqref{mat} with $Z$ replaced by $z$ and error $O(1/z)$ in this vector. Uniformity at $\delta=0$ follows by differentiating the expansion in order (or Cauchy's formula on a compact complex neighborhood). Alternatively the free rotation remainder from infinity is $O(1/z)$ uniformly by the same integrable potential bound and the explicit limiting columns.
+
+\subsection{Initial endpoint and the lifted phase}
+On $b\le y\le y_0$ the integral of $|k|z^{-2}\dd z$ is bounded by
+$\frac1{4\lambda}\int_b^{y_0}|1-2d|e^y/R\dd y$. At either endpoint the shear between $(U,-U_z)$ and $(\sqrt\omega x,x'/\sqrt\omega)$ costs at most the supremum term of $I_\lambda$ times a bounded vector. On $0<y<b$ the latter physical normalized vector obeys a rotation plus the diagonal generator $\operatorname{diag}(-1/2,1/2)$ in $y$. Its integrated perturbation is at most $b/2$, including at a singular initial derivative. Free transport back to $t=0$ adds exactly the remaining phase difference. Taking the infimum proves \eqref{connection}. The same proof gives the usual oscillatory approximation, in normalized physical coordinates, with error $O(\E+1/z)$ for unit initial data and $t\le T$.
+
+To track the integer in the phase, choose a fixed large positive $v$ where both bounded columns are positive throughout the remaining tail by the uniform Volterra estimate. Their physical angles there lie in the first quadrant. On the finite comparison range use the vectors $(B,B_s)$ and the corresponding model vectors, which stay uniformly away from zero by continuous dependence and compactness. Positive diagonal changes and shears preserving the sign of the first component are lifted by continuously deforming from the identity. They preserve the index of every crossing of the vertical axis. Thus at the match the canonical angles agree to $O(H_r)$ on the same lift. On the oscillatory interval both canonical vectors remain bounded away from zero by the transfer bounds. The small uniform vector error cannot insert an entire turn. The large-$z$ model angle is $z-\pi/4-\pi\nu/2+O(1/z)$ on this lift: at the $n$th positive zero of $J_\nu$ it is $(n-1/2)\pi$, and $j_{\nu,n}=(n+\nu/2-1/4)\pi+O(1/n)$ \cite{DLMF}. The first component is initially positive and the zeros are simple. The small initial endpoint errors likewise hold along the path (use the supremum in $I_\lambda$). This proves \eqref{lift} and Theorem \ref{main}.
+
+\paragraph{Extension when an affine intercept can fail.}
+All assertions about $B$, its lifted angle and the terminal slope hold with $D<1$ in place of $D<2/3$. Use weight $1+s$ in \eqref{layer}, giving $2-2D>0$, and the supremum norm for $B$. The first Bessel column still applies. For a second column take $B(s)\int_{s_0}^s B(u)^{-2}\dd u$ on the positive tail, with $s_0$ sufficiently large, and extend by the equation. This is asymptotic to $s$ with derivative tending to 1 since $s B_s=o(1)$. Thus the first column alone recovers the slope by the Wronskian. A finite intercept really can fail: for $Q=(1+\delta s)^{-2/\delta}$ with $2/3\le\delta<1$, any solution of slope 1 has $Y_s-1=\int_s^\infty QY\dd u\asymp s^{2-2/\delta}$, whose integral diverges. At $\delta=1$ even finite oscillation can fail, as $x''+(1+t/\lambda)^{-2}x=0$ has log-periodic oscillations for $\lambda>1/2$.
+
+\section{Sharp shutdown, counting and escape}
+\begin{thm}[Last-crossing threshold]
+Write $b(t)=B((t-T)/L)$, and let $\tau$ be its last zero. For large $\lambda$ this exists. Every nonzero solution crossing zero at $t_0>\tau$ escapes strictly monotonically with nonzero slope of its crossing sign. No smaller threshold works. For each fixed $n\ge1$ the $n$th zero of $b$ from the right is
+\begin{equation}\label{root}
+ T+L\{f_\delta(j_{\nu,n})+O_n(H_r)\},\quad
+ f_\delta(z)=\frac{(az)^{-\delta/a}-1}{\delta},\quad f_0(z)=-\log z .
+\end{equation}
+For the integral threshold $\int_{t^*}^\infty (u-t^*)\omega(u)^2\dd u=1$ replace $j_{\nu,n}$ in \eqref{root} by $\sqrt{2(2-\delta)/a}$.
+\end{thm}
+\begin{proof}
+Constancy of $b x'-b'x$ gives $x'(\infty)=b(t_0)x'(t_0)$. On the final positive interval $(x/b)'=x'(\infty)/b^2$. Hence after the crossing the sign is fixed, and the acceleration opposes that sign, so the derivative stays at least as large in magnitude as its nonzero limit. At $\tau$ itself the bounded solution precludes lowering the threshold. The model roots are simple, with uniform separation and nonzero derivative for each fixed finite set by compactness. In model $v$ they are $-\log(a j_{\nu,n})/a$, uniformly bounded. The tail estimate excludes extra zeros at large positive $s$; on compact regions use the $C^1$ estimate and simplicity. For the integral criterion the model integral equals $w^{2-2/\delta}/[2a(2-\delta)]$ or $e^{-2s}/4$ at zero order. It decreases strictly through 1. Apply \eqref{layer} and compact comparison on the left. This proves both formulas.
+\end{proof}
+
+\begin{thm}[Exact counting]
+After possibly changing overall sign write the nonzero initial vector as $\rho(\cos\psi,\sin\psi)$, $-\pi/2<\psi\le\pi/2$. The number of strictly positive zeros and the exceptional line are
+\[
+ N=\left\lceil(\Phi-\psi)/\pi\right\rceil,\qquad
+ V=0\quad\Longleftrightarrow\quad\Phi-\psi\in\pi\mathbb Z.
+\]
+\end{thm}
+\begin{proof}
+The forward angle of $(x,x')$ has derivative $-(x'^2+\omega^2x^2)/(x^2+x'^2)<0$. Its limit is an integer multiple of $\pi$ by the terminal asymptotics. For two independent solutions the difference of their lifted angles cannot pass through a multiple of $\pi$ by the Wronskian. If $(\Phi-\psi)/\pi\in(k,k+1)$, the difference (bounded minus given) tends to $(k+1)\pi$: the unbounded vector approaches its limiting angle from above by $1/t+o(1/t)$ and the bounded one by $o(1/t)$. For dependent solutions the difference stays fixed. Count the vertical directions strictly below $\psi$ down to that limiting angle. This also handles $\psi=\pi/2$, excluding the initial zero.
+\end{proof}
+Thus \eqref{lift} decides the exact count outside an $O(\E)$ neighborhood of the jump set in angle. In that neighborhood one needs the exact phase or tighter estimates. For continuous dilation the angle is continuous by the Volterra equation with uniform moment domination on compact $\lambda$ intervals. In fact it increases strictly: comparing two frequencies with larger $\lambda$ gives a strictly larger backwards angle, first on a common positive tail by the Wronskian integral, then by scalar angle comparison. At equality of directions the backwards angular speed is larger for the larger frequency except at a vertical direction, and the scalar comparison follows by the integrating factor for the difference. Thus each sufficiently large equation $\Phi=\psi+n\pi$ has one solution. This argument uses strict increase of $\omega(t)$ with $\lambda$ for every $t>0$.
+
+\begin{thm}[Near the exceptional line]\label{escape}
+Under \eqref{hyp} let $A\ne0$, $\eta=-V/A\to0$. For $\eta>0$ there is exactly one zero after $\tau$, with
+\[
+ s_{\rm last}=\eta^{-1}+o(1).
+\]
+For $\eta<0$ the unique zero after $\tau$ instead satisfies
+\[
+ s_{\rm last}=\tau_s-\eta/B_s(\tau_s)^2+O(\eta^2),\qquad \tau_s=(\tau-T)/L.
+\]
+At $\eta=0$ the last zero is $\tau$ itself. The late maximum of $X/A$ for $\eta>0$ satisfies
+\begin{equation}\label{turn}
+ \int_{s_{\rm turn}}^\infty Q_r(u)\dd u=\eta(1+o(1)).
+\end{equation}
+The statements are uniform in simultaneous limits $\lambda\to\infty$, $\eta\to0$.
+\end{thm}
+\begin{proof}
+On the final interval $C/B$ increases from $-\infty$ to $+\infty$ since its derivative is $1/B^2$ and $C(\tau_s)=-1/B_s(\tau_s)<0$, where $\tau_s=(\tau-T)/L$. Thus for \emph{either} nonzero sign there is a zero there. For the negative sign Taylor expansion of $B-\eta C$ at that simple zero gives the stated shift with uniform error by compact comparison. For the positive sign the root tends uniformly to infinity since $C/B$ stays uniformly bounded on any fixed sufficiently late compact interval. The Volterra bounds give $s(B-1)=o(1)$ and $C-s=o(1)$ uniformly, whence $C/B=s+o(1)$. For any sufficiently large fixed $v=M$, $B$ is uniformly close to 1 from $S(M)$ onward. Indeed $\int_{S(M)}^\infty(1+s)^2Q_r(s)\dd s\le C e^{-(2-3D)M}$ by the layer estimate. Also $B_s(S(M))$ has a positive lower bound depending on $M$, by integrating over $M\le v\le M+1$ and using $S'(v)\ge e^{-v/4}$. Thus $B-\eta C$ is positive and increasing there for sufficiently small positive $\eta$. At its zero its derivative is negative. Strict concavity between these points gives a unique intervening maximum. Its $v$ tends to infinity, so $B_s=\int_s^\infty Q_r B$ and $C_s=1+o(1)$ there give \eqref{turn}. This proof does not assume that a fixed negative model order has an infinite right domain.
+\end{proof}
+For either sign the crossover of the two affine terms is $s=1/|\eta|$. The sharper zero estimate requires the exact $\eta$, not a rounded transfer matrix. For initial angle $\psi=\Phi+h$ modulo $\pi$, let $m$ be the length of the exact first physical column at 0. Determinant one gives $\eta=-m^2 h+O(h^2)$ uniformly: the slope coefficient is $m\sin h$ for unit data with the matched sign and the bounded coefficient is $1/m+O(h)$. Thus an arbitrarily late last crossing is possible even though the threshold itself is sharp.
+
+\section{Stretched exponentials and other examples}
+For $\omega^2=e^{-\eps t^p}$ take $m=1/p$, $\lambda=(2/\eps)^m$, $F(y)=y^m$. Then
+\[
+ Z=\lambda\Gamma(1+m),\quad
+ r=\log(\lambda m)+(m-1)\log r,\quad
+ T=\lambda r^m,\quad L=\lambda m r^{m-1},\quad \delta=(m-1)/r.
+\]
+In particular $r=\log\lambda+(m-1)\log\log\lambda+\log m+o(1)$. The initial phase is $t-\eps t^{p+1}/[2(p+1)]+O_p(\eps^2t^{2p+1})$ while $\eps t^p=o(1)$. The first order-one phase correction therefore occurs at scale $\eps^{-1/(p+1)}$, before order-one amplitude change at $\eps^{-1/p}$. The final layer has relative width $m/r$. On the positive side of the near-critical case \eqref{turn} becomes
+\[
+ 2v_{\rm turn}=\log(1/(2\eta))+(m-1)\log(1+v_{\rm turn}/r)+o(1).
+\]
+Indeed $\int_v^\infty e^{-2u}(1+u/r)^{m-1}\dd u$ equals half the integrand at $v$ times $1+O_m((r+v)^{-1})$ by integration by parts. Convert back by $s=(r/m)[(1+v/r)^m-1]$. If $\log^2(1/\eta)=o(r)$ this gives $s_{\rm turn}=\frac12\log(1/(2\eta))+o(1)$, much earlier than $s_{\rm last}$.
+
+\begin{cor}[First correction]\label{corr}
+The matrix \eqref{mat} has error $O_p(r^{-2})$, and
+\begin{align*}
+ \Phi&=Z-\frac\pi4-\frac{\pi(m-1)}{4r}+O_p(r^{-2}),\\
+ \frac{\tau-T}{L}&=-\log j+\frac{m-1}{r}\,\mathcal C+O_p(r^{-2}),\qquad j=j_{0,1},\\
+ \mathcal C&=\frac{\displaystyle\int_{-\log j}^\infty
+ u^2e^{-2u}J_0(e^{-u})^2\dd u}{j^2J_1(j)^2}
+ \simeq 0.1867155315,\\
+ \frac{t^*-\tau}{L}&=\log(j/2)+\frac{m-1}{r}
+ \left(\frac34-\log2+\frac12\log^22-\mathcal C\right)+O_p(r^{-2}).
+\end{align*}
+\end{cor}
+\begin{proof}
+Here $H_r\le 2|m-1|/r^2$ and $I_\lambda$ is exponentially small in $r$ by taking $b=\lambda^{-1/(2+2m)}$ in its definition (the integral is $O_m(1+b^{-m})$ for fixed $y_0$). Expand \eqref{lift} and \eqref{root}. To verify the coefficient independently differentiate the model equation at zero order. Its potential derivative is $s^2e^{-2s}$. With $B_0=J_0(e^{-s})$ and dot denoting $\partial_\delta$ at 0,
+$(B_0\dot B_s-B_{0,s}\dot B)'=-s^2 e^{-2s}B_0^2$.
+The Wronskian vanishes at infinity. Differentiation is justified by the layer representation: for a test integrand $h$ with $|h(s)|\le C(1+s)^2$, differentiate $\int 2e^{-2v}\int_0^{S_*}h(s)\dd s\dd v$ for continuous $h$. The derivative is dominated by $C(1+v)^2e^{-(2-3D)v}$ near zero order. Equivalently the signed potential difference quotients are nonnegative by monotonicity in $\delta$ and their weighted masses converge to the derivative mass, giving weighted $L^1$ convergence by taking minima. Apply the Volterra inverse and implicit differentiation at the root. The $O(\delta^2)$ Taylor remainder follows from analyticity of the simple Bessel root in order. The integral threshold follows by expanding $f_\delta(\sqrt{2(2-\delta)/a})$.
+\end{proof}
+
+The leading cutoff gap is $\log(j/2)\simeq0.18433019$. The two vectors in the numerator of the second column coalesce at zero order. One must retain the divided difference in \eqref{mat}. In particular inserting $\delta=0$ before forming the second column would lose the intercept information.
+
+\paragraph{Comparing exponents.}
+For fixed $0<p_1<p_2$, the sharp thresholds satisfy $\tau_1/\tau_2\to\infty$ as $\eps\downarrow0$. The same holds for counts for any nonzero data by the counting theorem. Every solution has a zero at least as late as the penultimate bounded zero by separation. Thus for fixed $p$ its last zero is at least $T-O_p(L)$. Outside a fixed angular neighborhood of the bounded line, $|V|$ is bounded below for unit data, so the last zero is $T+O(L)$ by the uniform tail estimates. Without an angular restriction one cannot substitute the last zero for the cutoff uniformly in the data.
+
+\paragraph{Further laws.}
+For $\omega=(1+t/\lambda)^{-b}$ with $b>1$, $F=e^{y/b}-1$, so $\delta=1/b$, $\nu=1/[2(b-1)]$ and the model is exact in the transition. The intercept requires $b>3/2$. For $\omega=\exp(1-e^{t/\lambda})$, $R=1/(1+y)$ gives $\delta=-1/(1+r)$ and $H_r=O(r^{-2})$. For $\omega=\exp(-\log^2(1+t/\lambda))$, $R=e^{\sqrt y}/(2\sqrt y)$, hence $\delta=1/(2\sqrt r)-1/(2r)$ and $H_r=O(r^{-3/2})$. The latter two initial errors are exponentially small in $r$ by the same splitting argument. More generally $R=e^{\kappa y}(1+y)^h$, $0<\kappa<2/3$, gives a nonzero limiting order with an $O(1/r)$ change of $d$ and $O(r^{-2})$ matrix error. These rates are upper bounds, with constants depending on the law.
+
+\section{Reversal of the last-zero ordering for fixed data}
+The prediction on p.~340 of \cite{KT} requires specifying what it means to oscillate longer. Even for the fixed data $(1,0)$ the literal last-zero ordering can reverse.
+\begin{thm}
+Fix $p_2>1$. For almost every $p_1\in(0,1)$ there are arbitrarily small common $\eps$ for which the $p_2$ solution has a later last zero than the $p_1$ solution, with unbounded ratio along a sequence. The reverse ratio is also unbounded along another sequence. For the boundary pair $(p_1,p_2)=(1/2,1)$ both conclusions hold as well.
+\end{thm}
+\begin{proof}
+Use $h=2/\eps$ and let $h_n\to\infty$ be successive exact bounded parameters for the second exponent, so $\Phi_2(h_n)=n\pi$. These exist by continuity, strict monotonicity and \eqref{lift}. Put $m=1/p_1>1$. On every compact interval $I\subset(1,\infty)$ consider
+\[
+ u_n(m)=\big(\Gamma(1+m)h_n^m-\pi/4\big)/\pi .
+\]
+For large $n$ the derivative is positive, increasing, and its minimum tends to infinity by differentiating twice. For $0<q<1/2$ the measure of $\{m\in I:\operatorname{dist}(u_n(m),\mathbb Z)<q\}$ is at most $2q|I|+o(1)$. Indeed after changing variables the weight $1/u_n'$ is decreasing, and the integral of the mean-zero periodic discrepancy against it is bounded by a constant times its maximum, by integration by parts using a bounded primitive. Thus the set on which these distances tend to zero has measure at most $2q|I|$ by Fatou's lemma for every $q$. Exhaust by compact intervals and change variables back. The $o(1)$ phase error for each fixed exponent preserves a subsequence with distance bounded below. No uniformity in $p_1$ is needed.
+
+For the explicit boundary pair $h_n$ can be taken to be $j_{1,n}$ since the exact bounded solution is $J_0(h e^{-t/h})$. Put $b_n=\pi(n+1/4)$. Then $h_n=b_n-3/(8b_n)+O(b_n^{-3})$ \cite{DLMF}. The first phase divided by $\pi$ is $(2b_n^2-3/2-\pi/4)/\pi+o(1)$. It cannot approach the integers since its second differences tend to $4\pi\notin\mathbb Z$.
+
+In both cases, at the selected $h_n$ the first last zero is $T_1+O(L_1)$ and the second is $\tau_2$, giving one unbounded ratio. Increase $h$ infinitesimally above each selected $h_n$. The first angle remains separated in a neighborhood, so its last zero stays bounded there. For the second solution the sign in Theorem \ref{escape} is now positive for $\eta$, since $\psi-\Phi_2$ modulo $\pi$ is slightly negative. Its last zero tends to infinity as $h\downarrow h_n$ from above. This also follows directly from $C/B$ and continuity at any fixed finite time after $\tau_2$. Choose the displacement small enough to make the second last-zero time exceed $n$ times the first. This proves the other assertion.
+\end{proof}
+
+\section{Numerical audit of the printed example}
+For $(p,\eps)=(1/2,0.05)$, use $u=\sqrt t/20$ and normalize $b(\infty)=1$. The exact rational check in the companion program gives
+\[
+ \begin{split}
+ -0.006975913337&< b(144700)<-0.006975913336,\\
+ 144892.90575&<\tau<144892.90576.
+ \end{split}
+\]
+Thus the literal zero and velocity $(144700,-0.0035)$ in the vicinity of \cite[eq.~(26)]{KT} give positive terminal velocity about $2.44157\cdot10^{-5}$. The paper displays an approximate time. The certificate concerns the displayed values; it does not identify the authors' underlying numerical procedure. The existence theorem is unaffected. For comparison the integral threshold is approximately $151410.59$ and the leading and first corrected cutoffs are about $144282.40$ and $144879.89$.
+
+Here are details making the certificate reproducible. In physical time let $K$ be the same tail operator with $Q(t)=e^{-u}$. Then $b=\sum_{n\ge0}(-1)^nK^n1$ and $K^n1=e^{-nu}P_n(u)$. With $P_0=1$,
+\[
+ P_n(u)=320000 e^{nu}\int_u^\infty(z^3-u^2z)e^{-nz}P_{n-1}(z)\dd z .
+\]
+All polynomial coefficients are nonnegative, as is clear on setting $z=u+h$. The program uses integration by parts over the rationals. With $M=K1(t)$ we have
+$(n+1)K^{n+1}1(t)\le M K^n1(t)$: insert the extra point in each possible position in the ordered integral. Splitting a gap replaces its length by the product of the two sublengths, bounded by the old length times the extra point's distance to $t$. The last insertion obeys the same bound. Thus the alternating sums of orders 15 and 16 enclose $b$ since $M<1.5$ here. The derivative terms are integrals of $QK^{n-1}1$ with alternating signs, so the analogous tail check works. Square roots use integer brackets and the exponential uses the reciprocal Taylor bounds through degree 120 with twice the next term for the upper remainder of $e^u$.
+
+The endpoint values at the reported bracket have opposite signs (respectively near $-2.00047\cdot10^{-10}$ and $1.61588\cdot10^{-10}$). To exclude further zeros, each zero followed by another consumes strictly more than one unit of $\int (v-t)Q(v)\dd v$ on that nodal interval: scale the outgoing slope to 1, bound the positive arc by its tangent and integrate to its maximum. The final zero consumes at least one unit by the same argument up to infinity using limiting slope zero. The eventual positivity of $b$ ensures a final zero if there are any. Hence $M<1.5$ excludes two zeros to the right of the test point. Independent backward integration in physical time gives $144892.90575553$ and a bounded limit about $-96.783$ if the velocity at that corrected zero is $-0.0035$.
+
+\section{Arithmetic of the cutoff constants}
+Write $j=j_{0,1}$ and $g=\log(j/2)$. Transcendence of a zero and transcendence of its logarithm are different questions.
+
+\begin{thm}
+For every rational $\delta\ne0$ in the comparison range $-1/4\le\delta<2/3$, the model location $f_\delta(j_{\nu,n})$ is transcendental for every $n\ge1$. The model integral threshold is algebraic, so its difference from the sharp threshold is transcendental. For $\delta=0$ the integral threshold $-\log 2$ is transcendental. At least one of $-\log j$ and $g$ is transcendental.
+\end{thm}
+\begin{proof}
+Siegel's theorem on Bessel zeros \cite{Siegel} gives transcendence of $j_{\nu,n}$ for rational $\nu$ here. For nonzero rational $\delta$, algebraicity of $s=f_\delta(j_{\nu,n})$ would make
+$j_{\nu,n}=(1+\delta s)^{-a/\delta}/a$ algebraic. The substitute argument in the integral criterion is algebraic and positive and its image under $f_\delta$ is algebraic. At zero order use Hermite--Lindemann and $-\log j+g=-\log 2$.
+\end{proof}
+
+These are exact model statements. They apply to actual normalized cutoffs of the exact power laws when the relevant roots are in the physical interval. They do not transfer by a limiting argument to a nearby potential. Another unconditional application is the exponential law with nonzero positive algebraic $\eps$. For algebraic $(\alpha,\beta)\ne(0,0)$,
+\[
+ x'(\infty)=\beta J_0(2/\eps)-\alpha J_1(2/\eps)
+\]
+is transcendental by the algebraic independence of $J_0$ and $J_0'$ at nonzero algebraic arguments \cite{Siegel}. Indeed $b(t)=J_0((2/\eps)e^{-\eps t/2})$. The two terminal velocities of the coordinate initial vectors are algebraically independent.
+
+\begin{cor}
+The first correction has the independent expression
+\[
+ \boxed{\mathcal C=1-\log j+\tfrac12\log^2 j-\frac{1}{2j^2J_1(j)^2}.}
+\]
+At least one of $\mathcal C$ and the first correction to the normalized gap,
+$\mathcal D=\tfrac34-\log 2+\tfrac12\log^2 2-\mathcal C$, is transcendental.
+\end{cor}
+\begin{proof}
+At order zero $\partial_\nu J_\nu(z)|_0=(\pi/2)Y_0(z)$ by the connection identity for $J_{-\nu}$. The Bessel Wronskian gives $J_1(j)Y_0(j)=2/(\pi j)$. Implicit differentiation yields $\partial_\nu j_{\nu,1}|_0=1/(jJ_1(j)^2)$. Expanding $f_\delta(j_{\nu,1})$ at zero, with $\nu'(0)=1/2$, proves the formula by Corollary \ref{corr}. The sum $\mathcal C+\mathcal D$ is a nonconstant rational polynomial in $\log 2$, hence transcendental.
+\end{proof}
+
+\paragraph{Scope of recent transcendence claims.}
+Proving transcendence of $g$ is equivalent to ruling out $J_0(2e^\alpha)=0$ for real algebraic $\alpha$ in $(0,\log(3/2))$, since only the first positive zero lies in $(2,3)$ \cite{DLMF}. Fischler--Rivoal \cite{FR} treat logarithms of values at algebraic inputs. The point $2e^\alpha$ is transcendental for $\alpha\ne0$. The order-zero Bessel integral involves the same parameter in its phase, so an exponential-integral theorem requiring algebraic phase data does not directly apply. Nor do results on values at several algebraic scalings imply a theorem at this moving argument. We do not assert individual transcendence of $g$, $\log j$, $\mathcal C$ or $\gamma-\log 2$.
+
+For comparison, assuming the Schanuel statement of \cite{OAI}, $\pi$ and $\log 2$ are algebraically independent (apply it to $i\pi,\log2$). Thus the leading phase loss and $\mathcal C+\mathcal D$ would be algebraically independent. Assuming the ordinary-period consequence of \cite{Long}, if $g$ were algebraic then $j$ would be transcendental even over the field of ordinary periods: indeed $dg=0$ and the discrepancy $dg-d(e^g)/e^g$ must be nonzero over that period field by Proposition 8.1 under its stated assumptions (here $e^g=j/2$ is transcendental by Siegel). This gives no contradiction without separate information on $j$. These observations are conditional and play no role in the analysis.
+
+\section{Adversarial checks and priority}
+The conversion to scattering is exact. In $u=t/\lambda$ the equation is $-x_{uu}-\lambda^2 e^{-2F^{-1}(u)}x=0$, with $x$ now viewed as a function of $u$. Dirichlet initial data give a zero-energy radial $s$-wave problem. For $V\ne0$ the intercept of the asymptotic line on the time axis is $T-LA/V$. This explains the scattering-length pole in the escape result. The matrix estimate controls the numerator and denominator separately.
+
+For a regular origin and zero angular momentum the modified quantization formula of Liverts--Barnea \cite[Sec.~VI, Eqs.~(55)--(56)]{LB}, citing Karnakov--Mur--Popov (their reference 28, consulted through Liverts--Barnea), gives $Z\simeq\pi(n-1/4)$. This is exactly the leading zero-order condition here for Dirichlet data, up to indexing. For a homogeneous attractive tail of exponent $b_{\rm pot}=2/\delta$ the classical order $1/(b_{\rm pot}-2)$ equals $\nu$. These leading formulas are prior work. The question addressed by Theorem \ref{main} is the error in both columns for a single slowly varying comparison parameter at each dilation, including oscillating $d$. The comparison controls affine data even near a pole of the scattering length.
+\paragraph{Comparison with the critical Bessel endpoint.}
+There is a concrete obstruction to applying the fixed-order hypothesis of Kostenko--Teschl \cite[Eq.~(1.2)]{KTeschl} directly. In the coordinate $\xi=z/\lambda$ the equation \eqref{liou} reads
+\[
+ -U_{\xi\xi}+\left(-\frac{1}{4\xi^2}+q(\xi)\right)U=\lambda^2U,\qquad
+ q(\xi)=\frac{1/4-k(y)}{\xi^2}.
+\]
+For $F=y^m$ put $c=m-1$. Integrating $(1+u/y)^c$ against $e^{-u}\dd u$ gives
+$g(y)=1+c/y+c(c-1)/y^2+O_m(y^{-3})$ by Taylor's formula with polynomially bounded remainder for $y\ge1$. Hence
+\[
+ k(y)=\frac14-\frac{m^2-1}{4y^2}+O_m(y^{-3}),\qquad
+ \xi=m e^{-y}y^{m-1}g(y).
+\]
+If $m\ne1$, then $|q(\xi)|\sim |m^2-1|/(4\xi^2\log^2(1/\xi))$. Thus $\xi q$ is integrable near zero, while $\xi(1-\log\xi)|q|$ has divergent integral there. The latter is the weight required at angular parameter $-1/2$ in that reference. This distinguishes the hypotheses, without ruling out other approaches to this endpoint.
+
+
+\begin{itemize}
+\item Local rescaling alone does not bound the affine data. For example a nonnegative bump of unit width and mass $n^{-2}$ at $s=n$ on top of $e^{-2s}$ vanishes locally but contributes order one to the second moment. The proof uses \eqref{layer} and the separate propagation estimate \eqref{liou}. Initial phase is evaluated exactly. Replacing it by a relative approximation would generally lose the count.
+\item The independent checks within this note use the determinant, the exact exponential and power models, the differentiated root identity, and a second numerical route to the tail. Run \texttt{python check\_aging.py} for the certificate or add \texttt{-{}-test} for the SciPy checks. The optional numerical run propagates both terminal columns for $p=1/2,1,2$ and $r=5,7,9$. The largest entrywise errors at $r=9$ are respectively about $0.02529$, $0.0000366$ and $0.00269$. For the oscillating $d$ in Section 1, direct integration in $y$ gives largest entrywise errors about $0.0188,0.0203,0.0165$ at $r=5,8,11$. These tests are diagnostics, not proofs of an error rate. At $p=1/2,r=5$ the error is about $0.1303$; the asymptotic formula is not a high-precision finite-parameter solver.
+\item The exponential solution, WKB growth, principal-solution reasoning, phase counting and simple scattering poles have classical antecedents \cite{CW,KT,Hartman,Kaiser}. Bessel approximants at singular endpoints are also standard in large-parameter theory \cite[Sec.~2.8]{DLMF}. The scaling $d\to0$ is related to self-neglecting auxiliary functions \cite{BO}. Bessel comparison with an attractive power tail and dependence on total action have clear precedents in scattering \cite{EF,RF}. The sign in the exponential semiclassical problem of \cite{CDST} is different. In variables $u=t/\lambda$ our problem is precisely a zero-energy attractive half-line equation with coupling $\lambda^2$. A change of application alone carries no priority claim.
+\end{itemize}
+
+\paragraph{Provenance and checks.}
+ChatGPT generated the arguments and most of the text under the contributor's direction. The internal checks were AI-assisted. No human verification of the arguments or external refereeing is claimed.
+Computational checks are available in \href{https://github.com/long-mathematics/aging-oscillators/blob/9c397e4f6275c950770813a3fcb7e80d2edb2331/check_aging.py}{\texttt{check\_aging.py}}, \href{https://github.com/long-mathematics/aging-oscillators/blob/9c397e4f6275c950770813a3fcb7e80d2edb2331/audit_checks.py}{\texttt{audit\_checks.py}}. They test specific claims and examples and do not establish the general theorems.
+\begin{small}
+\begin{thebibliography}{99}
+\bibitem{KT} E. V. Krisner and W. C. Troy, New insights into the behavior of the classic aging spring problem, \emph{Discrete Contin. Dyn. Syst.} 46 (2026), 331--347. \href{https://doi.org/10.3934/dcds.2025102}{doi:10.3934/dcds.2025102}.
+\bibitem{CW} H. Cheng and T. T. Wu, An aging spring, \emph{Studies in Applied Mathematics} 49 (1970), 183--185. \href{https://doi.org/10.1002/sapm1970492183}{DOI}. Historical attribution via \cite{KT}.
+\bibitem{Hartman} P. Hartman, \emph{Ordinary Differential Equations}, Wiley, 1964, chapter on linear second-order equations.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/2.8}{Section 2.8} and \href{https://dlmf.nist.gov/10}{Chapter 10}, especially Sections 10.7, 10.17 and 10.21.
+\bibitem{BO} N. H. Bingham and A. J. Ostaszewski, Uniformity and self-neglecting functions, II. Beurling regular variation and the class $\Gamma$, \href{https://arxiv.org/abs/1307.5305}{arXiv:1307.5305}.
+\bibitem{EF} C. Eltschka, M. J. Moritz and H. Friedrich, Near-threshold quantization and scattering for deep potentials with attractive tails, \emph{J. Phys. B} 33 (2000), 4033--4051. \href{https://doi.org/10.1088/0953-4075/33/19/315}{DOI}.
+\bibitem{RF} H. Friedrich and P. Raab, \href{https://doi.org/10.1103/PhysRevA.77.012703}{Near-threshold quantization and scattering lengths}, Phys. Rev. A 77 (2008), 012703.
+\bibitem{CDST} O. Costin, R. Donninger, W. Schlag and S. Tanveer, Semiclassical low energy scattering for one-dimensional Schr\"odinger operators with exponentially decaying potentials, \href{https://arxiv.org/abs/1105.4221}{arXiv:1105.4221}.
+\bibitem{Kaiser} N. Kaiser, Born series for S-wave scattering length and some exact results, \emph{Axioms} 15 (2026), 85, Eqs. (17)--(18). \href{https://doi.org/10.3390/axioms15020085}{DOI}.
+\bibitem{LB} E. Z. Liverts and N. Barnea, Transition states and the critical parameters of central potentials, \href{https://arxiv.org/abs/1104.3680}{arXiv:1104.3680}, especially Sections VI--VII.
+\bibitem{Siegel} C. L. Siegel, \"Uber einige Anwendungen diophantischer Approximationen, Abh. Preuss. Akad. Wiss., Phys.-Math. Kl. 1929, no.~1, Teil I. See also the historical discussion in \href{https://arxiv.org/abs/1907.12855}{Lvovsky--Mangoubi}, Section 1, and \href{https://hexagonmath.org/2612.00579v1}{Krisman}, introduction.
+\bibitem{FR} S. Fischler and T. Rivoal, Transcendence of values of logarithms of $E$-functions, \href{https://arxiv.org/abs/2409.18537}{arXiv:2409.18537}.
+\bibitem{OAI} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026}{Schanuel's conjecture}, December 2026 preprint.
+\bibitem{Long} C. D. Long and A.-A. Le Blanc, \href{https://hexagonmath.org/2612.01535v1}{A relative Schanuel theorem over fields of periods}, Hexagon 2612.01535v1 (2026), Proposition 8.1.
+\bibitem{KTeschl} A. Kostenko and G. Teschl, Spectral asymptotics for perturbed spherical Schr\"odinger operators and applications to quantum scattering, \href{https://arxiv.org/abs/1205.5049}{arXiv:1205.5049v2}.
+\bibitem{CGO} L.-Y. Chen, N. Goldenfeld and Y. Oono, The renormalization group and singular perturbations: multiple-scales, boundary layers and reductive perturbation theory, \href{https://arxiv.org/abs/hep-th/9506161}{arXiv:hep-th/9506161}.
+\end{thebibliography}
+\end{small}
+\end{document}

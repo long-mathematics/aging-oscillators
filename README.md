@@ -35,7 +35,7 @@ The plot uses exact solutions just above $\lambda=12\pi$. A ratio above one mean
 
 For the unlocked pair, choose $\lambda$ uniformly from $[X,2X]$. The probability that the first spring crosses last is asymptotic to $1/(4X^2)$. The reversal becomes rare even as its possible size grows without bound.
 
-[Exact calculation and proof, Sections 4–5](universality.pdf) · [Plot code](reversal_figure.py)
+[Exact calculation and proof, Sections B.4–B.5](papers/II.pdf) · [Plot code](reversal_figure.py)
 
 ## Why the last crossing can be so late
 
@@ -84,7 +84,7 @@ $$
 
 It guarantees that every sufficiently late launch from the origin with nonzero velocity moves strictly farther away and approaches a nonzero velocity. Conversely, that escape property forces the integral to be finite. The same condition lets us prescribe any final resting position. The springs can be strongly coupled, and their normal modes can rotate over time.
 
-[The system theorem and an example with infinitely many coordinate crossings](matrix-springs.pdf) address the two questions raised by [Krisner and Troy](https://doi.org/10.3934/dcds.2025102) about other stiffness laws and systems of oscillators.
+[The system theorem and an example with infinitely many coordinate crossings](papers/III.pdf) address the two questions raised by [Krisner and Troy](https://doi.org/10.3934/dcds.2025102) about other stiffness laws and systems of oscillators.
 
 ### Same frequencies, three different outcomes
 
@@ -102,11 +102,11 @@ In the middle example, **every fixed projection changes sign infinitely often**.
 
 The teal arrow is **velocity**. Its length settles near one while its tip circles the origin. The gold shadow on the horizontal axis gives the signed component plotted on the right. This is an exact solution of the middle system. To fit two turns on screen, the animation advances the angle $\theta=\log\log\log t$ uniformly, starting at $\theta=2$.
 
-[Speed and direction](speed-and-direction.pdf) gives a test for how many independent motions retain speed. For a planar system with positive definite stiffness and no late returns, there is a simple test when the integral above diverges. Divide the remaining time into intervals that each contribute one unit to that integral. Integrate the time-weighted stiffness matrix over each overlapping pair of intervals. If the smaller eigenvalues of those matrices have finite sum, one independent motion retains speed. If the sum diverges, every speed tends to zero.
+[Speed and direction](papers/III.pdf) gives a test for how many independent motions retain speed. For a planar system with positive definite stiffness and no late returns, there is a simple test when the integral above diverges. Divide the remaining time into intervals that each contribute one unit to that integral. Integrate the time-weighted stiffness matrix over each overlapping pair of intervals. If the smaller eigenvalues of those matrices have finite sum, one independent motion retains speed. If the sum diverges, every speed tends to zero.
 
 ### Following strongly coupled motion
 
-When the frequencies decay on a common scale, [the matrix connection formula](matrix-connection.pdf) separates the long oscillatory motion from the final transition. The first calculation tracks how modes mix. The second gives the slope and intercept of the line the motion approaches in scaled coordinates. It remains valid when two positive frequencies coincide. In the paper’s example with steadily rotating axes, one transition calculation works for every sufficiently large dilation.
+When the frequencies decay on a common scale, [the matrix connection formula](papers/IV.pdf) separates the long oscillatory motion from the final transition. The first calculation tracks how modes mix. The second gives the slope and intercept of the line the motion approaches in scaled coordinates. It remains valid when two positive frequencies coincide. In the paper’s example with steadily rotating axes, one transition calculation works for every sufficiently large dilation.
 
 ## Which motions survive in higher dimensions?
 
@@ -120,7 +120,7 @@ Start with the identity matrix and multiply on the left by $I-B_j/2$ at each ste
 
 Why did the planar test use two intervals? In three dimensions a spring can act on one axis at a time, visiting each axis infinitely often. Any two successive steps leave a direction untouched, yet every velocity can die away.
 
-The [higher-dimensional test](excitation.pdf) lets the signal decide when to end a block. Wait until the block product has reduced squared length by at least a quarter on a subspace of codimension one. Start a new block. For each adjacent pair of complete blocks, record the smallest fraction of squared length lost by any unit vector. Every velocity dies away exactly when these losses have infinite sum. A block that never ends leaves only finitely many terms.
+The [higher-dimensional test](papers/V.pdf) lets the signal decide when to end a block. Wait until the block product has reduced squared length by at least a quarter on a subspace of codimension one. Start a new block. For each adjacent pair of complete blocks, record the smallest fraction of squared length lost by any unit vector. Every velocity dies away exactly when these losses have infinite sum. A block that never ends leaves only finitely many terms.
 
 ## What interval averages can hide
 
@@ -133,13 +133,13 @@ For the gradient flow, the half-step product estimates **squared length lost** f
 | Along the two coordinate axes in succession | 2.90 × 10⁻⁴⁴ |
 | Half a unit along each of two tilted axes | 0.03352 |
 
-The first and last 100 units are identical in both experiments. Changing the order and directions of damping in the middle lets some of the surviving signal move into the direction protected at the end. [The quantitative paper](loss.pdf) gives the exact example and explains when adjacent losses also control the logarithmic decay rate.
+The first and last 100 units are identical in both experiments. Changing the order and directions of damping in the middle lets some of the surviving signal move into the direction protected at the end. [The quantitative paper](papers/VI.pdf) gives the exact example and explains when adjacent losses also control the logarithmic decay rate.
 
 **Which errors matter?** For a bounded regressor, stability survives every perturbation that vanishes at infinity exactly when there is a positive uniform margin to failure. Measurement noise can behave very differently. A unit regressor rotating through angle $\sqrt{1+t}$ tolerates every uniform regressor change of size strictly below one, yet vanishing observation noise can keep the estimation error at unit length forever.
 
 ![Estimation errors under the same rotating measurement. The clean error spirals inward. With fading noise the error keeps circling at unit length.](figures/fading-noise.svg)
 
-Both errors start at the same point. The dashed line shows the rotating measurement direction. On the right the noise $w(t)=-1/(2\sqrt{1+t})$ keeps the error perpendicular to that line. The bars show magnitudes on a common scale from zero to one. The animation covers two turns at a constant angular pace. [Exact solution and noise criterion](loss.pdf)
+Both errors start at the same point. The dashed line shows the rotating measurement direction. On the right the noise $w(t)=-1/(2\sqrt{1+t})$ keeps the error perpendicular to that line. The bars show magnitudes on a common scale from zero to one. The animation covers two turns at a constant angular pace. [Exact solution and noise criterion](papers/VI.pdf)
 
 ## Beyond the basic spring
 
@@ -149,18 +149,18 @@ The papers also examine weakly coupled springs, a cubic restoring force, exponen
 
 ## Papers and proofs
 
-| Paper | Main questions | Files |
+| Paper | What it explains | Files |
 | --- | --- | --- |
-| [Aging oscillators beyond exponential decay](aging-laws.pdf) | Where is the sharp threshold? How do initial conditions determine the final motion? | [Source](aging-laws.tex) · [Audit](AUDIT.md) |
-| [Resonance sampling for aging oscillators](resonance-sampling.pdf) | When do last-zero times reverse? How often and by how much? | [Source](resonance-sampling.tex) · [Audit](AUDIT-SAMPLING.md) |
-| [Resonance statistics beyond stretched exponentials](universality.pdf) | What controls phase sampling, locking, critical decay and weak interactions? | [Source](universality.tex) · [Audit](AUDIT-UNIVERSALITY.md) |
-| [When does a system of aging springs stop returning?](matrix-springs.pdf) | Which scalar conclusions carry over to coupled motion? How do the final returns disappear? | [Source](matrix-springs.tex) · [Audit](AUDIT-MATRIX.md) |
-| [Speed and direction in systems of aging springs](speed-and-direction.pdf) | When can speed settle while direction keeps turning? How many motions retain speed? | [Source](speed-and-direction.tex) · [Audit](AUDIT-GEOMETRY.md) |
-| [A connection formula for strongly coupled aging springs](matrix-connection.pdf) | How does mode mixing affect the final motion and the last return threshold? | [Source](matrix-connection.tex) · [Audit](AUDIT-GEOMETRY.md) |
-| [When does every solution of a degenerate gradient flow decay?](excitation.pdf) | Which observation sequences force decay? What changes of regressor preserve it? | [Source](excitation.tex) · [Audit](AUDIT-EXCITATION.md) |
-| [How much decay do interval Gramians determine?](loss.pdf) | How accurate are the loss estimates? What survives under noise, nonlinear damping and in Hilbert space? | [Source](loss.tex) · [Audit](AUDIT-EXCITATION.md) |
+| [I. Aging oscillators beyond exponential decay](papers/I.pdf) | How the last crossing and final velocity emerge from a Bessel approximation. | [TeX](papers/I.tex) · [With figures](papers/I.zip) |
+| [II. Resonance statistics for aging oscillators](papers/II.pdf) | How often the order of the last crossings reverses, and how phase locking prevents it. | [TeX](papers/II.tex) |
+| [III. Escape and limiting speed in systems of aging springs](papers/III.pdf) | How identical stiffness eigenvalues can give three different long-term motions. | [TeX](papers/III.tex) |
+| [IV. A connection formula for strongly coupled aging springs](papers/IV.pdf) | How to track mode mixing through frequency crossings. | [TeX](papers/IV.tex) |
+| [V. When does every solution of a degenerate gradient flow decay?](papers/V.pdf) | Which observation sequences force decay, and which perturbations preserve it. | [TeX](papers/V.tex) |
+| [VI. How much decay do interval Gramians determine?](papers/VI.pdf) | What averaged measurements reveal about dissipation, noise and logarithmic decay. | [TeX](papers/VI.tex) |
 
-These are AI-assisted research drafts. The audit notes give proof checks, literature comparisons and limitations. They have not undergone external peer review.
+[Proof checks, prior work and limitations](papers/REVIEW.md) · [File checksums](papers/SHA256SUMS)
+
+These preprints were primarily AI-generated. No human verification or external peer review is claimed. The six papers above consolidate the earlier drafts retained at the repository root.
 
 <details>
 <summary>Reproduce the calculations and figures</summary>
@@ -187,7 +187,7 @@ python animations.py
 Compile each LaTeX source twice with pdfLaTeX, or run the following from the repository root.
 
 ~~~sh
-latexmk -pdf aging-laws.tex resonance-sampling.tex universality.tex matrix-springs.tex speed-and-direction.tex matrix-connection.tex excitation.tex loss.tex
+latexmk -pdf papers/*.tex
 ~~~
 
 </details>
