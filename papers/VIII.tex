@@ -1,0 +1,485 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Polynomial wave decay for measurable thick damping},pdfauthor={Christopher D. Long}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathcal N}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\setlength{\emergencystretch}{1em}
+\title{Polynomial wave decay for measurable thick damping}
+\author{Christopher D. Long}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that a bounded measurable nonnegative damping coefficient on
+$\R^d$ gives uniform polynomial wave energy decay with one extra derivative
+of data if and only if its averages on cubes of some fixed size have a
+positive lower bound. This answers Question 2 of Green and Kleinhenz
+and includes zero mass. If a positive level set occupies fraction at least
+$\eta$ of every such cube, every energy exponent below
+$2\eta/(d-1+2\eta)$ works. We also give a logarithmic correction at this
+threshold. The main estimate is a polynomial observation inequality on
+thin Fourier shells. An imaginary translation selects a Gaussian frequency
+cap. Its real boundary values test the original measurable set without
+enlargement. The argument gives polynomial stability for every positive
+order of the fractional Klein--Gordon equation, answering the polynomial
+part of Suzuki's Problem 2.
+\end{abstract}
+\noindent\small\textbf{MSC 2020.} 35L05, 42B10, 93D20.\par
+\noindent\textbf{Keywords.} Damped waves, thickness, spectral inequality, analytic continuation.\par\normalsize
+
+\section{The decay question}
+Green and Kleinhenz \cite[p.~4, Question 2]{GK} ask whether relative
+density implies polynomial wave decay on $\R^d$. We take damping to be
+static, $0\le a\le M<\infty$ measurable, and consider
+\[
+ u_{tt}+Au+a u_t=0,\quad A=-\Delta+m,\quad m\ge0,\quad
+ (u,u_t)|_{t=0}=(u_0,v_0).
+\]
+All unmarked norms are spatial $L^2$ norms. Write
+\[
+ E(t)=\norm{\nabla u(t)}^2+m\norm{u(t)}^2+\norm{u_t(t)}^2,\qquad
+ \N^2=\norm{u_0}_{H^2}^2+\norm{v_0}_{H^1}^2 .
+\]
+A measurable set $S$ is $(L,\eta)$-thick if
+$|Q\cap S|\ge\eta L^d$ on every axis-parallel cube of side $L>0$,
+where $0<\eta\le1$. Relative density of $a$ means
+$\inf_Q L^{-d}\int_Q a>0$ for some $L$. Equivalently,
+\begin{equation}\label{th}
+ S=\{a\ge a_0\}\text{ is }(L,\eta)\text{-thick for some }a_0,L,\eta>0 .
+\end{equation}
+Indeed a mean lower bound $b>0$ allows $a_0=b/2$ and $\eta=b/(2M)$.
+The converse follows by integration. Balls and cubes give equivalent
+existence conditions by inscribing one in the other.
+
+\paragraph{Two interpretations.}
+We state a uniform estimate on the domain of the wave generator.
+A different reading, asking for a polynomial rate for each solution with
+only finite energy, has a negative answer even with a thick open damping
+set. We give both arguments below.
+The proof uses the curvature of a thin Fourier shell to control how
+much of a function a detector can miss. Its key step is Theorem~\ref{shell}.
+
+\newpage
+\begin{thm}\label{main}
+In every dimension $d\ge2$, \eqref{th} is equivalent to each of the following conditions.
+\begin{enumerate}
+\item $\sup_{\N\le1} E(t)\to0$,
+\item $E(t)\le C(1+t)^{-\gamma}\N^2$ for some $\gamma>0$ and all data.
+\end{enumerate}
+More precisely, set $\beta=(d-1)/\eta$, $\theta=2/(\beta+2)$. Then
+\begin{equation}\label{endpoint}
+ E(t)\le C(1+t)^{-\theta}\log^{2+2\theta}(e+t)\N^2.
+\end{equation}
+Thus any $0<\gamma<\theta$ works. Constants in \eqref{endpoint} depend
+only on $d,m,M,L,\eta,a_0$. No optimal exponent is asserted.
+\end{thm}
+
+The estimate is for energy. The corresponding exponent for its square
+root is half as large. At zero mass we make no claim about decay of the
+$L^2$ displacement. The additional regularity in $\N$ matters even for
+very simple open damping sets, as shown in Section~\ref{limits}.
+
+\paragraph{Prior work.}
+Inami and Suzuki \cite[Theorem 1.7]{IS} established the equivalence of
+thickness, logarithmic stability and uniform decay from the generator
+domain for positive-mass Klein--Gordon equations of order at least two in
+higher dimensions. Suzuki \cite[Theorems 1.1 and 2.1, Problem 2]{Su}
+developed the spectral and extrapolation framework and asked whether
+thickness gives polynomial stability. Green \cite{G} gives stronger
+rates in one dimension. Wunsch \cite{W} obtained polynomial decay with a
+periodic open lower bound and positive mass. See also Anantharaman and
+L\'eautaud \cite{AL} for the relation to Schr\"odinger control on compact
+spaces. Paper VII \cite{VII} gives integrable energy for a uniform network
+of balls, including zero mass. We retain its velocity argument but must
+allow a polynomial loss in the stationary estimate.
+
+Green, Jaye and Mitkovski \cite{GJM} give a radius-independent annular
+inequality for neighborhoods of geometric control sets. Compare also the
+annular estimates of Green and Kleinhenz \cite[Section 3]{GK}, the
+two-torus results of Jaye and Sethi \cite{JS} under additional control
+and regularity assumptions, and Le Balc'h and Yu \cite{LY} on observability
+with thickness at shrinking spatial scales. Our shell has bounded width
+in \emph{squared} frequency. We allow polynomial growth in its radius
+and observe the exact thick set. This suffices for polynomial decay
+without proving lossless Schr\"odinger observability for rough sets.
+
+\section{A polynomial observation inequality on shells}
+Use the unitary Fourier transform with phase $-ix\cdot\xi$.
+We first record what complex translation buys when the spatial
+observation set is only measurable. Replace sets by Borel representatives
+throughout, which has no effect on the integrals.
+\begin{lem}\label{transport}
+Suppose $\norm f=1$, $\widehat f$ has compact support, and
+$c-v\cdot\xi\ge0$ there for a real scalar $c$ and vector $v$.
+Define
+\[
+ H=\mathcal F^{-1}(e^{-(c-v\cdot\xi)}\widehat f),\quad
+ D=\norm H^2,\qquad P(t)=\frac{1}{\pi(1+t^2)} .
+\]
+If $\int {\bf1}_S(x-tv)|H(x)|^2\,dx\ge q D$ for every real $t$,
+with $0<q\le1$, then
+\[
+ \int_S |f|^2\ge (D/2)^{1/q}.
+\]
+\end{lem}
+\begin{proof}
+For each $x$ use the entire function
+\[
+ F_x(z)=(2\pi)^{-d/2}\int e^{ix\cdot\xi}e^{iz(c-v\cdot\xi)}
+                  \widehat f(\xi)\,d\xi .
+\]
+It is bounded in the closed upper half-plane by the $L^1$ Fourier norm
+times the normalization factor. We have $F_x(i)=H(x)$ and
+$|F_x(t)|=|f(x-tv)|$. Put $w_x(t)={\bf1}_S(x-tv)$,
+$p_x=\int w_x P\,dt$. For every $B>1$,
+\begin{equation}\label{one}
+ |H(x)|^2 B^{p_x}\le\int |F_x(t)|^2 B^{w_x(t)}P(t)\,dt .
+\end{equation}
+Indeed use the submean inequality for $\log(|F_x|^2+\varepsilon)$ after
+mapping the disk by $z=i(1+\zeta)/(1-\zeta)$. The boundary measure is
+$P(t)\,dt$ and bounded convergence applies at fixed $\varepsilon>0$.
+Add $p_x\log B$, apply the arithmetic--geometric mean inequality on the
+boundary and let $\varepsilon\downarrow0$. This includes $H(x)=0$.
+
+Integrate \eqref{one}. Convexity under $|H|^2 dx/D$ and the assumed
+translated bounds give a lower bound $D B^q$ on the left.
+Translation at fixed $t$ and Tonelli give exactly
+$1+(B-1)\int_S |f|^2$ on the right. Set $B=(2/D)^{1/q}$.
+Then $\int_S |f|^2\ge1/(B-1)\ge1/B$.
+\end{proof}
+
+\begin{thm}\label{shell}
+Let $S$ be $(L,\eta)$-thick. Take $h>0$, $R\ge0$ and
+$q=\eta-dLh/2>0$. If
+\[
+ \operatorname{supp}\widehat f\subset
+ \{\xi:R^2-2h^2\le|\xi|^2\le R^2\},
+\]
+then, with $C_d\ge1$ depending only on dimension,
+\begin{equation}\label{sample}
+ \norm f^2\le \left[C_d(1+R/h)^{d-1}\right]^{1/q}\int_S|f|^2 .
+\end{equation}
+\end{thm}
+\begin{proof}
+Normalize $\norm f=1$. For $k\in\R^d$ put
+\[
+ \psi_k(\xi)=\frac{R^2+|k|^2-2k\cdot\xi}{h^2}
+ =\frac{R^2-|\xi|^2+|\xi-k|^2}{h^2},\quad
+ H_k=\mathcal F^{-1}(e^{-\psi_k}\widehat f),\quad D(k)=\norm{H_k}^2 .
+\]
+The second expression makes $\psi_k$ nonnegative on the support.
+The first is affine in $\xi$ as required by Lemma~\ref{transport}.
+Take a global maximizer $k_*$ of $D$, which is positive, smooth and
+tends to zero at infinity. Write $D_*=D(k_*)$.
+
+\paragraph{Mass of a cap.}
+For every allowed $\xi$ the ball $B(\xi,h)$ lies in
+$U=\{k:\big||k|-R\big|\le3h\}$, since $R-|\xi|\le\sqrt2 h$.
+Throughout that ball $\psi_k(\xi)\le3$. Thus
+\[
+ |U|D_*\ge\int_U D(k)\,dk\ge e^{-6}|B(0,h)|,\qquad
+ |U|\le C'_d h(R+h)^{d-1}.
+\]
+The volume bound follows by subtracting the volumes at radii $R+3h$
+and $(R-3h)_+$. Consequently $D_*\ge c_d(1+R/h)^{-(d-1)}$.
+
+\paragraph{Spread of the same cap.}
+At the maximizer,
+\[
+ 0\ge\Delta_k D(k_*)=\int
+ \left(\frac{16|\xi-k_*|^2}{h^4}-\frac{4d}{h^2}\right)
+ e^{-2\psi_{k_*}(\xi)}|\widehat f(\xi)|^2\,d\xi .
+\]
+In particular $g(x)=e^{-ik_*\cdot x}H_{k_*}(x)$ satisfies
+$\norm{\nabla g}\le\sqrt d\,h\norm g/2$. Demodulation is essential.
+
+\paragraph{Thickness at every translate.}
+For any translate $S'$ of $S$, average
+$\int_{S'} |g(x+z)|^2dx$ over $z\in[-L/2,L/2]^d$ with normalized
+measure. The result is at least $\eta\norm g^2$ by thickness.
+The difference between this average and the integral at $z=0$ is bounded by
+\[
+ \sup_{z\in[-L/2,L/2]^d} 2\norm g\norm{g(\cdot+z)-g}
+ \le\sqrt d L\norm g\norm{\nabla g}\le(dLh/2)\norm g^2 .
+\]
+Hence Lemma~\ref{transport} applies with $c=(R^2+|k_*|^2)/h^2$,
+$v=2k_*/h^2$ and $H=H_{k_*}$. Substitution gives \eqref{sample}.
+\end{proof}
+
+\paragraph{An alternative selection argument.}
+The same polynomial power, with a different dimensional coefficient
+in $q=\eta-O_d(Lh)$, follows without maximizing. On the region $U$
+above, let $G(k)=\norm{\nabla(e^{-ik\cdot x}H_k)}^2$. For each
+frequency $\xi$ in the shell, retain the ball $B(\xi,h)$ in the
+denominator and integrate the numerator over all of $\R^d$. This gives
+\[
+ \frac{\int_U|\xi-k|^2 e^{-2\psi_k(\xi)}\,dk}
+      {\int_U e^{-2\psi_k(\xi)}\,dk}
+ \le h^2
+ \frac{\int_{\R^d}|z|^2 e^{-2|z|^2}\,dz}
+      {\int_{|z|\le1}e^{-2|z|^2}\,dz}
+ =:C''_d h^2.
+\]
+The radial factor cancels before integration against $|\widehat f|^2$.
+After cross multiplication and integration we have
+$\int_U G\le C''_d h^2\int_U D$.
+At least half of the $D(k)\,dk$ mass on $U$ therefore has
+$G(k)\le 2C''_d h^2D(k)$. Some such $k$ also has
+$D(k)\ge\int_U D/(2|U|)$, by averaging over the good set.
+This checks that the spread and mass bounds can hold simultaneously
+even for spectral data dispersed among many caps.
+
+\section{From shells to a stationary estimate}
+We include the fractional Klein--Gordon operators at the same time.
+Use either of the following rows, and set $A=\phi(-\Delta)$,
+$\ell(r)=\log(e+r)$ for $r\ge0$.
+\[
+\begin{array}{c|c|c|c}
+ \phi(y)&\text{range}& b & \kappa\\ \hline
+ y+m & m\ge0 & \beta & 0\\
+ (1+y)^{s/2} & s>0 & 2\beta/s & (4/s-2)_+
+\end{array}
+\qquad \beta=(d-1)/\eta .
+\]
+Put $\nu=b+2\kappa$, $j=\beta+4$ and $W(r)=(1+r)^\nu\ell(r)^j$.
+
+\begin{lem}\label{station}
+Assume \eqref{th}. For every $\lambda\in\R$ and $w\in D(A)$,
+\begin{equation}\label{st}
+ \norm w^2\le C W(|\lambda|)
+ \left(\norm{(A-\lambda^2)w}^2+\norm{\sqrt a\,w}^2\right).
+\end{equation}
+\end{lem}
+\begin{proof}
+Write $r=|\lambda|$. First take $r^2\ge\phi(0)$ and define
+$y_*=\phi^{-1}(r^2)$. For smaller $r$ use $y_*=0$.
+Set $h=h_0/\ell(r)$ where $0<h_0\le\min(1/2,\eta/(dL))$.
+Let $P$ be the frequency projection onto
+$\big||\xi|^2-y_*\big|\le h^2$, a shell of Theorem~\ref{shell}
+with $R=\sqrt{y_*+h^2}$. In the first row $R\le C(1+r)$ and in the
+second $R\le C_s(1+r)^{2/s}$. Since
+$q\ge\eta/2$ and $1/q-1/\eta\le C/\ell(r)$, we obtain
+\begin{equation}\label{close}
+ \norm{Pw}^2\le C(1+r)^b\ell(r)^\beta\norm{{\bf1}_S Pw}^2 .
+\end{equation}
+Indeed raising $1+R/h$ to the excess exponent
+$(d-1)(1/q-1/\eta)$ costs a bounded factor since
+$\log(1+R/h)\le C\ell(r)$.
+
+Off this projection, monotonicity gives
+\[
+ |\phi(|\xi|^2)-r^2|\ge c h^2(1+r)^{-\kappa}.
+\]
+For the linear symbol the bound holds with $c=1$. For the fractional
+symbol integrate the derivative over length $h^2$ from $y_*$ toward the
+frequency in question. On this interval $1+y$ is comparable to
+$1+y_*$, and $\phi'(y)\ge c_s(1+r)^{-\kappa}$. Below the spectral bottom
+the gap can only increase. Thus
+$\norm{(I-P)w}\le C h^{-2}(1+r)^\kappa\norm{(A-r^2)w}$.
+Use $\norm{{\bf1}_S Pw}\le a_0^{-1/2}\norm{\sqrt a\,w}+\norm{(I-P)w}$
+in \eqref{close}. Squaring the off-shell cost supplies the four additional
+logarithmic powers in \eqref{st}.
+\end{proof}
+
+\section{Dissipation and zero mass}
+In both rows write
+\[
+ E(t)=\norm{A^{1/2}u(t)}^2+\norm{u_t(t)}^2,\qquad
+ \N_A^2=\norm{u_0}^2+\norm{Au_0}^2+\norm{v_0}^2+\norm{A^{1/2}v_0}^2 .
+\]
+In the first row $\N_A$ is equivalent to $\N$.
+\begin{lem}\label{decay}
+Under \eqref{th} and \eqref{st}, for $T>2$ and $K\ge1$,
+\begin{equation}\label{split}
+ E(T)\le C\left(\frac{W(K)}{T}+\frac1{K^2}\right)\N_A^2 .
+\end{equation}
+\end{lem}
+\begin{proof}
+Put $v=u_t$. On $D(A^{1/2})\times L^2$ with the graph norm, the
+undamped group exists by spectral calculus, including at zero since
+$|\sin(t\sqrt y)/\sqrt y|\le |t|$ for $y\ge0$. Damping is a bounded
+perturbation, so the generator domain remains
+$D(A)\times D(A^{1/2})$. For data there, energy differentiation gives
+$E'=-2\norm{\sqrt a\,v}^2$. The time derivative solves the same system
+with energy data $(v_0,-Au_0-av_0)$. Approximation in the energy space
+on finite intervals gives its integrated identity as well. Hence
+\begin{equation}\label{diss}
+ \sup_{t\ge0}\big(E(t)+\norm{v_t(t)}^2+\norm{A^{1/2}v(t)}^2\big)
+ +\int_0^\infty(\norm{\sqrt a\,v}^2+\norm{\sqrt a\,v_t}^2)\,dt
+ \le C\N_A^2 .
+\end{equation}
+No derivative of the spatial multiplier occurs.
+
+Take $\chi(t)=\zeta(t)\zeta(T+1-t)$ with $0\le\zeta\le1$ smooth,
+zero on $(-\infty,1/4]$ and one on $[3/4,\infty)$. On the whole time
+line, extending by zero as necessary, we have in distributions
+\[
+ V=\chi v,\qquad (\partial_t^2+A)V=G=-\chi a v_t+2\chi'v_t+\chi''v .
+\]
+The cutoff derivatives have uniformly bounded size and support of
+bounded measure. By $a^2\le Ma$ and \eqref{diss},
+\[
+ \int_\R(\norm G^2+\norm{\sqrt a\,V}^2)\,dt\le C\N_A^2,\qquad
+ \int_\R\norm{\partial_t V}^2\,dt\le C T\N_A^2 .
+\]
+Take the unitary time Fourier transform. Testing against $D(A)$ gives
+$(A-\lambda^2)\widehat V=\widehat G$ weakly for every $\lambda$ by
+compact time support. In fact $\widehat V(\lambda)\in D(A^*)=D(A)$,
+since the pairing with $A$ on test vectors is represented by
+$\widehat G(\lambda)+\lambda^2\widehat V(\lambda)\in L^2$.
+On $|\lambda|\le K$ apply \eqref{st} and use that multiplication by
+$\sqrt a$ commutes with the time transform. On the complement use
+$1\le\lambda^2/K^2$. Plancherel, followed by \eqref{diss} on $[0,1]$,
+gives
+\begin{equation}\label{kin}
+ \int_0^T\norm v^2\,dt\le C\big(W(K)+T/K^2\big)\N_A^2.
+\end{equation}
+
+For potential energy we need
+\begin{equation}\label{form}
+ \norm w^2\le C_0\left(\norm{A^{1/2}w}^2+\norm{\sqrt a\,w}^2\right)
+ \qquad(w\in D(A^{1/2})).
+\end{equation}
+This is immediate with a positive gap. In the massless case, for
+$w_Q$ the mean on a cube of side $L$,
+\[
+ \eta|Q||w_Q|^2\le2\int_{S\cap Q}|w|^2+2\int_Q|w-w_Q|^2 .
+\]
+Use the cube Poincar\'e inequality with constant $L^2/\pi^2$ and sum
+over a tiling. This proves \eqref{form}.
+
+Now $J=\operatorname{Re}\langle v,u\rangle+\norm{\sqrt a\,u}^2/2$
+satisfies $J'=\norm v^2-\norm{A^{1/2}u}^2$. In particular
+$|J(0)|\le C\N_A^2$, and by \eqref{form}
+\[
+ J(T)\ge -C_0\norm v^2-\frac{\norm u^2}{4C_0}
+          +\frac{\norm{\sqrt a\,u}^2}{2}
+ \ge -C_0\norm v^2-\tfrac14\norm{A^{1/2}u}^2\ge-C\N_A^2
+\]
+at the terminal time. Thus $TE(T)\le\int_0^T E
+=2\int_0^T\norm v^2+J(0)-J(T)$ by monotonicity. Apply \eqref{kin}.
+\end{proof}
+
+\paragraph{Optimization.}
+For large $T$ choose $K=(T/\ell(T)^j)^{1/(\nu+2)}\ge1$.
+Since $\ell(K)\le\ell(T)$, both terms in \eqref{split} are bounded by
+$C T^{-2/(\nu+2)}\ell(T)^{2j/(\nu+2)}$. Bounded times follow from
+energy contraction. In the first row $\nu=\beta$ and
+$2j/(\nu+2)=2+2\theta$, which proves \eqref{endpoint}.
+
+\begin{cor}\label{frac}
+Let $d\ge2$, $s>0$, $A=(1-\Delta)^{s/2}$. Under \eqref{th}, for any
+\[
+ 0<\alpha<\left[2+\frac{2(d-1)}{s\eta}
+                      +2(4/s-2)_+\right]^{-1},
+\]
+the damped evolution maps $H^s\times H^{s/2}$ to $H^{s/2}\times L^2$
+with norm at most $C_\alpha(1+t)^{-\alpha}$.
+\end{cor}
+\begin{proof}
+Take square roots of the second-row estimate and absorb the logarithm.
+Here the energy is the squared target norm and $\N_A$ is equivalent
+to the domain norm. For the generator $\mathcal A(u,v)=(v,-Au-av)$,
+$\mathcal A^{-1}(f,g)=(-A^{-1}(g+af),f)$ is bounded from the energy
+space into that domain. Thus the estimate gives polynomial stability in
+the convention of \cite{Su}. This answers the second bullet of Problem~2
+there. The first bullet about exponential stability is separate.
+\end{proof}
+
+\section{Necessity and the choice of data space}\label{limits}
+\paragraph{Failure of thickness.}
+If relative density fails, choose cubes $Q_n$ of side $n$ and centers
+$x_n$ with $\int_{Q_n}a\le1/n$. Take fixed nonzero Schwartz velocity
+with Fourier support in a compact annulus away from zero, normalize
+the data $(0,v_0)$ to unit domain norm and translate by $x_n$.
+For any fixed $T$ the free velocity is a translate of a uniformly
+Schwartz family for $0\le t\le T$, for either symbol. Hence
+$\int_0^T\norm{\sqrt a\,v_{\rm free}}^2dt\to0$ by the supremum bound
+inside $Q_n$ and the tail bound outside. The difference between damped
+and free solutions solves the damped equation with zero data and forcing
+$-a v_{\rm free}$. Its energy square root is at most
+$\int_0^T\norm{a v_{\rm free}}dt=o(1)$ by the forced energy inequality.
+The free energy is a fixed positive constant independent of $n,T$.
+Thus the supremum at each $T$ stays bounded below, completing
+Theorem~\ref{main} and proving necessity also in Corollary~\ref{frac}.
+
+\paragraph{Why one cannot simply use all finite-energy data.}
+For $d\ge2$ put $a={\bf1}_{\{|x_2|\ge1\}}$. This is thick with $L=4$
+and $\eta=1/2$. For a nonzero smooth compactly supported $\varphi$
+inside the undamped strip and the ordinary wave symbol, set
+\[
+ U_N(t,x)=N^{-1}e^{iN(x_1-t)}\varphi(x-te_1).
+\]
+Its velocity is undamped. The wave residual is exactly
+$N^{-1}e^{iN(x_1-t)}(m-\sum_{j=2}^d\partial_j^2)\varphi(x-te_1)$.
+The energy tends to $2\norm\varphi^2$ uniformly in time and the
+initial $H^1\times L^2$ norm stays bounded. The exact damped solution
+with these data differs in energy norm by $O(T/N)$ at any fixed $T$.
+Consequently no uniform rate tending to zero holds on this weaker
+data ball. In fact some fixed finite-energy data have no polynomial rate.
+For each integer $j\ge1$ the operators taking the initial state to
+$n^{1/j}(\nabla u(n),\sqrt m\,u(n),u_t(n))$, $n\ge1$, have unbounded
+norms. For each integer bound the set of data obeying that bound for
+all $n$ is closed with empty interior by linearity. Baire's theorem
+applied to all bounds and all $j$ gives the assertion. Real and imaginary
+parts permit the same conclusion for real data.
+
+\paragraph{Example of a rate.}
+If $d=2$ and $\eta=1/2$, then $\beta=2$. The estimate is
+$O((1+t)^{-1/2}\log^3(e+t))$ for energy on the unit data ball,
+so every power strictly below $1/2$ works.
+
+\paragraph{Scope.}
+No spatial interior is needed. For example, put a product of scaled
+positive-measure nowhere dense compact sets inside each integer unit cube,
+varying its position independently in each cube. With common positive
+volume this gives thickness at side two and no ball even modulo null
+sets. The argument leaves open the optimal decay rate for the full
+measurable class, in particular whether the integrable energy estimate
+of \cite{VII} extends to it.
+
+\paragraph{Provenance.}
+This eighth paper is self-contained. ChatGPT generated the arguments
+and text under the contributor's direction. The
+\href{https://github.com/long-mathematics/aging-oscillators}{repository}
+records additional checks and comparisons. Numerical checks using Python,
+NumPy and SciPy play no role in the proof. No formal verification or
+external peer review is claimed.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{AL} N. Anantharaman and M. L\'eautaud, with an appendix by
+S. Nonnenmacher, Decay rates for the damped wave equation on the torus,
+\arx{1210.6879}.
+\bibitem{G} W. Green, On the energy decay rate of the fractional wave equation
+on $\R$ with relatively dense damping, \arx{1904.10946}.
+\bibitem{GJM} W. Green, B. Jaye and M. Mitkovski, Uncertainty principles
+associated to sets satisfying the geometric control condition, \arx{1912.05077v3}.
+\bibitem{GK} W. Green and P. Kleinhenz, Observability of Schr\"odinger equations
+in Euclidean space, \arx{2604.11695v1}.
+\bibitem{IS} K. Inami and S. Suzuki, Equivalence between the energy decay of
+fractional damped Klein--Gordon equations and geometric conditions for damping
+coefficients, \arx{2212.01029v4}.
+\bibitem{JS} B. Jaye and R. Sethi, Quantitative uniqueness and rough damping
+on $\mathbb T^2$, \arx{2608.27544}.
+\bibitem{LY} K. Le Balc'h and J. Yu, Application of uncertainty principles for
+decaying densities to the observability of the Schr\"odinger equation,
+\arx{2602.18371}.
+\bibitem{VII} C. D. Long,
+\href{https://github.com/long-mathematics/aging-oscillators/blob/17819224b302b5849b0fc9a0e5c4c1a917980686/papers/VII.pdf}{Moving windows and intermittent observation of the free Schr\"odinger equation},
+Paper VII, preprint (2026).
+\bibitem{Su} S. Suzuki, The uncertainty principle and energy decay estimates
+of the fractional Klein--Gordon equation with space-dependent damping,
+\arx{2212.02481v2}.
+\bibitem{W} J. Wunsch, Periodic damping gives polynomial energy decay,
+\arx{1511.06144}.
+\end{thebibliography}
+\end{document}

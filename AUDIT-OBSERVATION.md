@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Hante, Sigalotti and Tucsnak, Example 3.2, (34) | Corollary 2.2 gives a single positive constant for every time set of given measure. Theorem 4.1 gives exponential stability under persistent excitation. | Nonempty spatial subinterval and free Dirichlet evolution. |
 | Green and Kleinhenz, Question 1 | Corollary 3.3 gives necessity and sufficiency in every dimension, including arbitrary positive observation times and uniformity in the time schedule. | Bounded nonnegative uniformly continuous weights. Constants may depend on the spatial scale and modulus of continuity. |
-| Green and Kleinhenz, Question 2 | Theorem 5.1 gives integrable energy and a uniform inverse-time bound for static damping positive on a network of balls. | Covers the uniformly continuous class of Question 1. The second question itself does not expressly impose this regularity. Arbitrary measurable damping of positive average in each large cube is beyond this proof. |
+| Green and Kleinhenz, Question 2 | Theorem 5.1 gives integrable energy and a uniform inverse-time bound for static damping positive on a network of balls. | Covers the uniformly continuous class of Question 1. The second question itself does not expressly impose this regularity. For arbitrary measurable thick damping see [Paper VIII](papers/VIII.pdf), which proves polynomial decay with a weaker rate. |
 
 ## 1. Moving windows and analytic continuation
 

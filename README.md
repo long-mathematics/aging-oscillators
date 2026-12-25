@@ -167,9 +167,31 @@ $$
 E(t) \le \frac{C}{1+t}\left(\|u_0\|_{H^2}^2+\|v_0\|_{H^1}^2\right).
 $$
 
-This includes zero mass. For each fixed initial state, $tE(t)$ tends to zero. Across all initial states the displayed rate is optimal at zero mass, even for constant damping. The argument leaves open whether a positive volume fraction alone suffices for arbitrary measurable spatial sets in higher dimensions.
+This includes zero mass. For each fixed initial state, $tE(t)$ tends to zero. Across all initial states the displayed rate is optimal at zero mass, even for constant damping.
 
 [Proofs and scope](papers/VII.pdf) · [Audit and prior work](AUDIT-OBSERVATION.md) · [Reproducible checks](check_observation.py)
+
+### Can damping work without a single open ball?
+
+**Yes.** Imagine putting a piece of a fat Cantor set in every unit cell. The damped patches can have positive volume yet contain no open ball, and their positions can vary from cell to cell.
+
+[Paper VIII](papers/VIII.pdf) answers [Green and Kleinhenz’s second question](https://arxiv.org/pdf/2604.11695v1#page=4) for bounded, nonnegative, time-independent damping in every higher dimension. With one extra derivative of data, **uniform polynomial energy decay holds exactly when the average damping has a positive lower bound on all cubes of some fixed size.** This includes massless waves.
+
+Suppose the damping exceeds a fixed positive threshold on at least a fraction $\eta$ of each such cube. The energy estimate holds for every exponent in the range
+
+$$
+E(t) \le C_\gamma (1+t)^{-\gamma}
+\left(\lVert u_0\rVert_{H^2}^2+\lVert v_0\rVert_{H^1}^2\right),
+\qquad 0 < \gamma < \frac{2\eta}{d-1+2\eta}.
+$$
+
+For example, half coverage in the plane gives every exponent below one half. The paper gives a logarithmic correction at the displayed threshold. The best rate for arbitrary measurable damping remains open.
+
+The key is to look at waves with nearly the same frequency. An imaginary translation selects a small patch on the frequency sphere. Real translations then test the actual damped set, however fragmented it is. The cost grows only polynomially with frequency. The argument also answers the [polynomial part of Suzuki’s Problem 2](https://arxiv.org/pdf/2212.02481v2#page=6) for fractional Klein–Gordon equations of every positive order.
+
+The data space matters. An undamped strip can carry high-frequency packets for arbitrarily long times. With only finite energy, some initial states have no polynomial rate at all.
+
+[Proof and counterexample](papers/VIII.pdf) · [Audit and prior work](AUDIT-THICK-WAVES.md) · [Reproducible checks](check_thick_waves.py)
 
 ## Papers and proofs
 
@@ -182,6 +204,7 @@ This includes zero mass. For each fixed initial state, $tE(t)$ tends to zero. Ac
 | [V. When does every solution of a degenerate gradient flow decay?](papers/V.pdf) | Which observation sequences force decay, and which perturbations preserve it. | [TeX](papers/V.tex) · [ZIP](papers/V.zip) | 2612.07728 |
 | [VI. How much decay do interval Gramians determine?](papers/VI.pdf) | What averaged measurements reveal about dissipation, noise and logarithmic decay. | [TeX](papers/VI.tex) · [ZIP](papers/VI.zip) | 2612.07729 |
 | [VII. Moving windows and intermittent observation of the free Schrödinger equation](papers/VII.pdf) | Optimal timing for a detector, observability in all dimensions and decay of massless waves. | [TeX](papers/VII.tex) · [ZIP](papers/VII.zip) | 2612.07742 |
+| [VIII. Polynomial wave decay for measurable thick damping](papers/VIII.pdf) | Why a fixed volume fraction suffices even when the damped set has empty interior. | [TeX](papers/VIII.tex) · [ZIP](papers/VIII.zip) | Repository preprint |
 
 [Proof checks, prior work and limitations](papers/REVIEW.md) · [File checksums](papers/SHA256SUMS)
 
@@ -205,6 +228,7 @@ python check_geometry.py
 python check_excitation.py
 python check_loss.py
 python check_observation.py
+python check_thick_waves.py
 python figures.py
 python reversal_figure.py
 python animations.py

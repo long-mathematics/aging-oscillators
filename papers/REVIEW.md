@@ -68,6 +68,14 @@ Hexagon received **2612.07742** on 25 December 2026 at 11:16 UTC under [CC BY 4.
 
 The single file `main.tex` in [VII.zip](VII.zip) is byte-identical to [VII.tex](VII.tex). The displayed SHA-256 prefixes for the screened source (`5961793d832d366b`) and original archive (`0063ca56f501cd91`) match [the local checksums](SHA256SUMS). Hexagon separately identifies the submission package with SHA-256 `0d828d84b2fc1b75e16641ca1e4b5aaed347660a363b8cbcb37a35113306060f`. The repository PDF is a local build from the same source.
 
+## VIII. Polynomial wave decay for measurable thick damping
+
+[Paper VIII](VIII.pdf) · [Audit and priority comparisons](../AUDIT-THICK-WAVES.md) · [Checks](../check_thick_waves.py)
+
+Theorem 3 gives a polynomial estimate on a thin Fourier shell using the original measurable set. Two cap selection arguments check the simultaneous mass and gradient bounds. Lemma 4 charges the full cost of the shell complement. Lemma 5 handles zero temporal frequency without an inverse wave operator. Theorem 1 and Section 5 distinguish uniform decay from the generator domain and decay for individual finite-energy solutions. Corollary 6 concerns polynomial stability for every fractional order.
+
+Paper VIII is a repository preprint. Its standalone archive contains the source as main.tex. The internal audit found no blocking issue. The arguments have no external referee report or formal verification. The proof of the rough-set result is separate from the submitted Paper VII.
+
 ## Verification record for I–VI
 
 The literature check used publication records, journal and preprint searches, primary PDFs and the prior comparisons linked above. It covered near-threshold scattering and phase matching, Bessel endpoints, resonance statistics, differential Galois theory, matrix oscillation, adiabatic transport, excitation tests, projection products and perturbations. Some comparisons rely on abstracts or secondary reports. In particular the Karnakov–Mur–Popov attribution follows Liverts and Barnea and the Praly attribution follows Barabanov and Ortega. No claim of an exhaustive priority search is made.
