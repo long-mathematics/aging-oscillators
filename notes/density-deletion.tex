@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}\newtheorem*{rem}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\setlength{\emergencystretch}{1.5em}
+\title{Planar Schr\"odinger observation after deletions of small density}
+\author{Working note for the aging-oscillators project}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the plane, a function with Fourier support in $\big||\xi|^2-R^2\big|\le W$ has at most
+$C_W(\kappa\log\log R)^{1/2}$ of its squared norm on any set occupying at most a fraction $\kappa$ of
+every $1\times R$ rectangle. If the set has a summable $L^2$ modulus of continuity on unit squares, the
+double logarithm disappears. Consequently one may delete a small positive fraction of every unit cell from a
+Schr\"odinger detector, with a loss of $(\kappa\log\log\rho)^{1/2}$ at frequencies up to $\rho$, and with
+no frequency loss for regular deletions. This gives observable sets with empty interior that contain no
+line segments and need not be periodic. With a single logarithm the estimate is essentially due to Carbery and
+Seeger. The new point is a choice of weights, one for each frequency level. General thick sets are not reached.
+\end{abstract}
+
+\section{Statements}
+All sets and functions are measurable, $d=2$, and $\widehat f$ is the unitary Fourier transform with phase
+$-ix\cdot\xi$. A \emph{$1\times R$ rectangle} may point in any direction. For $V\in L^2_{\rm loc}(\R^2)$ put
+\[
+ A_R(V)=\sup_{\tau}\Big(\frac1{|\tau|}\int_\tau|V|^2\Big)^{1/2},\qquad \tau\text{ a }1\times R\text{ rectangle}.
+\]
+For $V=\ind_E$ write $\kappa_R(E)=A_R(\ind_E)^2$, the largest fraction of such a rectangle filled by $E$.
+Throughout, $\ell(R)=\log\log(10+R)$.
+\begin{thm}\label{main}
+Let $R,W\ge1$ and $\supp\widehat f\subset\{\,||\xi|^2-R^2|\le W\}$. Then
+\begin{equation}\label{mainest}
+ \int|V||f|^2\le C_W\,\ell(R)^{1/2}A_R(V)\norm f_2^2 .
+\end{equation}
+In particular $\int_E|f|^2\le C_W(\kappa_R(E)\,\ell(R))^{1/2}\norm f_2^2$. Conversely, for $W\ge W_0$
+absolute, some such unit $f$ has $\int_E|f|^2\ge c\,\kappa_R(E)$.
+\end{thm}
+Let $|E\cap Q|\le\kappa$ for every unit square $Q$, and set
+\[
+ \omega_E(h)=\sup_{|y|\le h}\ \sup_Q\norm{\ind_E(\cdot+y)-\ind_E}_{L^2(Q)}\le 2\sqrt\kappa .
+\]
+\begin{thm}\label{dini}
+Under the same spectral hypothesis,
+\[
+ \int_E|f|^2\le C_W\Big(\kappa+\sum_{0\le j\le\log_2(2+R)}\omega_E(2^{-j})\Big)\norm f_2^2 .
+\]
+\end{thm}
+Write $U(t)=e^{it\Delta}$ and $\mathcal O_T(S,f)=\int_0^T\norm{\ind_SU(t)f}_2^2dt$.
+\begin{thm}\label{schr}
+Let $T>0$, and let $E=D\setminus S$ satisfy $|E\cap Q|\le\kappa$ for every unit square. If
+$\supp\widehat f\subset B(0,\rho)$, $\rho\ge1$, then
+\[
+ \mathcal O_T(S,f)\ge\mathcal O_T(D,f)-C_T\,\epsilon(\rho)\norm f_2^2,\quad
+ \epsilon(\rho)=\min\Big\{(\kappa\,\ell(\rho))^{1/2},\ \kappa+\!\!\sum_{0\le j\le \log_2(2+\rho)+C_T}\!\!\omega_E(2^{-j})\Big\}.
+\]
+\end{thm}
+Thus a detector $D$ with bound $b$ at time $T$ leaves $S$ with bound $b/2$ up to frequency $\rho$ once
+$\kappa\le c_Tb^2/\ell(\rho)$. No thickness is assumed. If the full sum of $\omega_E(2^{-j})$ is at most
+$c_Tb$ and $\kappa\le c_Tb$, then $S$ is observable in the same time \emph{at all frequencies}.
+
+\begin{cor}[finite matrices]\label{mat}
+In the notation of Papers IX and X with $d=2$, if $M_N(D)\ge bI$ and $D\setminus S$ has volume at most
+$\kappa$ in each unit cell, then $M_N(S)\ge\big(b-C_T(\kappa\,\ell(N))^{1/2}\big)I$.
+\end{cor}
+\begin{cor}[a new class]\label{ex}
+Fix $0<s<1$ and $T>0$. Place one closed square of side $s$ in each integer unit cell, at arbitrary positions.
+Let $C\subset[0,1]$ be the Cantor set obtained by removing, at stage $n\ge0$, a centred open gap of length
+$\kappa2^{-2n-1}$ from each of the $2^n$ remaining intervals, $0<\kappa\le1/2$, and let $S$ be the union of the
+corresponding scaled copies of $C\times C$. There is $\kappa_0(s,T)>0$ such that $S$ is observable in time
+$T$ whenever $\kappa\le\kappa_0$.
+\end{cor}
+This $S$ is closed with empty interior and contains no nontrivial segment, even up to null subsets of the
+segment. So Paper IX does not apply. The deleted volume grows like $r^2$, so Paper X does not apply with this
+reference. With stationary estimates from $[0,1]$, the argument of Paper VII also gives integrable damped wave
+energy with one extra derivative when static damping is bounded below on such an $S$ with $\kappa\le\kappa_0(s,1)$.
+
+\paragraph{Prior work.}
+Rescaling frequencies to size one turns our rectangles into $\delta^{-1/2}\times\delta^{-1}$ tubes with $\delta=R^{-2}$.
+\begin{itemize}
+\item \emph{Carbery and Seeger} \cite[Theorem 2.1, Proposition 2.2]{CS} prove a weighted $L^2$ inequality for square functions built from
+multipliers supported in $\delta$-annuli. The weight is $\sqrt{\log(1/\delta)}$ times a square function, over the same levels as below, of tube averages of pieces of $V$. Their pointwise bound
+for it, by tube averages of $V^2$, corresponds to \eqref{mainest} with $\log R$ in place of $\ell(R)^{1/2}$. Averaging the levels over a common tube improves this to $(\log R)^{1/2}$.
+An earlier version of this note proved that bound before we found their paper; it should be credited to them. The decomposition in Section~2 is theirs in all essentials.
+\item \emph{Carbery, Iliopoulou and Wang} \cite[Theorem 1.2]{CIW}, with $n=2$, prove \eqref{mainest} with $R^\varepsilon$ and the \emph{smaller} average
+$(|\tau|^{-1}\int_\tau|V|^{3/2})^{2/3}$. For sets this is $R^\varepsilon\kappa^{2/3}$, which is stronger once $\kappa\le R^{-6\varepsilon}$ and gives nothing for fixed small $\kappa$.
+\item \emph{Kim and Ko} \cite[Theorem 1.1]{KK} prove weighted square function estimates for canonical caps, with $R^\varepsilon$ losses. Their weights are averaged over multiscale tubes.
+\item \emph{Orponen} \cite{Orp} shows that the logarithm in a related inequality of Bennett, Carbery, Soria and Vargas \cite{BCSV} is necessary for certain weights on a circle. That inequality uses first-power
+averages over a family of smaller rectangles, so it does not decide whether $\ell(R)$ is needed here.
+\item \emph{Hao, Wang and Zhang} \cite{HWZ} remove a logarithm from the Mizohata--Takeuchi inequality for sets of bounded complexity, with constants depending on the complexity. That inequality fails for general weights by Cairo \cite{Cairo}.
+\end{itemize}
+We found no source with a $\log\log$ loss for general weights in the present setting. The search was not exhaustive. We could not open \cite{BCSV} itself, or Carbery's 2019 lecture slides on
+weighted inequalities for Bochner--Riesz means. A search excerpt of the slides mentions a necessary $\log\log(1/\delta)$ term for \emph{radial} weights, in an inequality we have not been able to compare. Both should be read before any claim of priority.
+
+\section{Decomposition and the bilinear bound}
+Constants may depend on $W$. Fix a large dyadic $K=K(W)$. If $R<32K$ the Fourier support lies in a ball of radius $C_W$, so
+$|f|^2\le C|f|^2*(1+|\cdot|)^{-10}$, and the theorems follow. Let $R\ge32K$. We may assume $V\ge0$ and, by truncation, $V$ bounded.
+
+\paragraph{Arcs.} Split the circle into four quarter-arcs, $f=\sum_{q}f_q$. Since $V\ge0$, $\int V|f|^2\le4\sum_q\int V|f_q|^2$, so we may assume that $f$ has spectrum over one quarter-arc.
+At level $n$ divide it into $2^n$ arcs of width $w_n=\frac\pi2 2^{-n}$, and let $f_I$ be the sharp projection of $f$ to the sector over $I$. Call two level-$n$ arcs \emph{close} if the gap between
+them is less than $16w_n$. At level $4$ all pairs are close. Subdivide close pairs, and set aside a pair $(I,J)$ at the first
+level where it is not close; write $I\sim_nJ$. Stop at $n_1$ with $R2^{-n_1}\in[K,2K)$. Every ordered pair of level-$n_1$ arcs is covered once, so
+\begin{equation}\label{whit}
+ |f|^2=\sum_{n=5}^{n_1}\sum_{I\sim_nJ}f_I\overline{f_J}+\sum_{I,J\text{ close, level }n_1}f_I\overline{f_J},
+\end{equation}
+and every arc has $O(1)$ partners. For $I\sim_nJ$ the gap is between $16w_n$ and $C_0w_n$. The letter $k$ always denotes a level-$n_1$ arc and also its centre direction.
+
+\paragraph{Tiles.} Put $r=2^n$, so $r\le R/K$. For a level-$n$ arc $I$ with centre direction $e$, tile the plane by $1\times r$
+rectangles $T$ with long side along $e$. Fix a Schwartz $\Phi$ with $\widehat\Phi$ supported in the unit ball and
+$|\Phi|\ge c$ on $[-\frac12,\frac12]^2$, and let $\phi_T$ be its translate and dilate adapted to $T$. Write $m_{F}(T)=\norm{\phi_TF}_2^2$.
+\begin{lem}\label{bil}
+For $I\sim_nJ$ and $T$ in the tiling of $I$, $\displaystyle\int_T|f_If_J|^2\le \frac Cr\,m_{f_I}(T)\,m_{f_J}(T).$
+\end{lem}
+\begin{proof}
+$\widehat{\phi_T}$ is supported on $\zeta=ae^\perp+be$, $|a|\le1$, $|b|\le1/r$. For $\xi$ in the spectrum of $f_I$ or $f_J$ we have
+$|\xi\cdot e^\perp|\le CR/r$, so $|2\xi\cdot\zeta|+|\zeta|^2\le CR/r$. Hence the spectra of $\phi_Tf_I$ and
+$\phi_Tf_J$ lie in $||\xi|^2-R^2|\le CR/r$. Directions move by at most $C/R\le Cw_n/K$, so for large $K$ the two spectra
+$\mathcal A,\mathcal B$ still make angles between $c/r$ and $\pi-c$. For fixed $\zeta_0$ the map $\xi\mapsto(|\xi|^2,|\zeta_0-\xi|^2)$ is
+at most two-to-one and on $\mathcal A\cap(\zeta_0-\mathcal B)$ its Jacobian is
+$4|\xi||\zeta_0-\xi||\sin\angle(\xi,\zeta_0-\xi)|\ge cR^2/r$. Its image has area at most $C(R/r)^2$. Therefore
+$|\mathcal A\cap(\zeta_0-\mathcal B)|\le C/r$. Plancherel and Cauchy--Schwarz in the convolution give the claim, first for the
+product and hence for its modulus.
+\end{proof}
+
+\paragraph{Densities.} The spectrum of $f_k$ lies in a $C\times C/R$ rectangle whose short side points along $k$, since the sagitta is $O(K^2/R)$ and the shell has thickness $O(W/R)$. A reproducing kernel and Cauchy--Schwarz give
+\begin{equation}\label{lc}
+ |f_k|^2\le CD_k,\qquad D_k=|f_k|^2*\mathsf w_k,\qquad \mathsf w_k(y)=R^{-1}(1+|y\cdot k^\perp|+|y\cdot k|/R)^{-10}.
+\end{equation}
+For a set $\mathcal I$ of directions let $D_{\mathcal I}=\sum_{k\in\mathcal I}D_k$, and let $D=\sum_kD_k$ be the full incoherent density. Then $\int D\le C\norm f_2^2$, and $D>0$ everywhere unless $f=0$.
+\begin{lem}\label{pt}
+For $I\sim_nJ$, $T$ in the tiling of $I$ and \emph{every} $x\in T$, $\displaystyle\int_T|f_If_J|^2\le C\,r\,D_I(x)D_J(x).$
+\end{lem}
+\begin{proof}
+The functions $\phi_Tf_k$, $k\subset I$, have boundedly overlapping spectra, since the arcs have length at least $K$ and are moved tangentially by at most $1$. So
+$m_{f_I}(T)\le C\sum_{k\subset I}\int|\phi_T|^2D_k$, and likewise for $J$. If $k\subset I$ or $k\subset J$ then $k$ makes an angle at most $C/r$ with $e$, so $\mathsf w_k$, and hence $D_k$, changes by at most a factor
+$C(1+|y\cdot e^\perp|+|y\cdot e|/r)^{10}$ under translation by $y$. Therefore $m_{f_I}(T)\le CrD_I(x)$ and $m_{f_J}(T)\le CrD_J(x)$. Use Lemma~\ref{bil}.
+\end{proof}
+
+\paragraph{Close pairs.} By \eqref{lc} the close terms in \eqref{whit} contribute at most $C\sum_k\int V|f_k|^2\le C\sum_k\int|f_k|^2(\mathsf w_k*V)\le CA_R(V)\norm f_2^2$. For $V=\ind_E$ they contribute at most $C\kappa_R(E)\norm f_2^2$.
+
+\begin{lem}\label{geom}
+Let $I\sim_nJ$, $e$ the centre of $I$, and $m=\xi-\eta$ with $\xi,\eta$ in the shell over $I,J$. Then $9Rw_n\le|m\cdot e^\perp|\le CRw_n$ and $|m\cdot e|\le CRw_n^2$.
+\end{lem}
+\begin{proof}
+Let $\alpha,\beta$ be the angles of $\xi,\eta$ from $e$, so $|\alpha|\le w_n/2$ and $16.5w_n\le|\beta|\le Cw_n$, $|\beta|\le\pi/2$. Up to $O(W/R)$ errors from the radii, $m\cdot e^\perp=R(\sin\alpha-\sin\beta)$ and
+$m\cdot e=R(\cos\alpha-\cos\beta)$. Now use $|\sin\beta|\ge(2/\pi)16.5w_n>10w_n$ and $Rw_n^2\ge cK^2/R$.
+\end{proof}
+Let $p_I$ be a smooth multiplier equal to one on the box of Lemma~\ref{geom} and supported in the box $8Rw_n\le|m\cdot e^\perp|\le CRw_n$, $|m\cdot e|\le CRw_n^2$, and let $P_I$ be the operator. Then
+$\int Vf_I\overline{f_J}=\int(P_IV)f_I\overline{f_J}$ (after replacing $p_I(m)$ by $p_I(-m)$). On the support of $p_I$ we have $|m|\sim Rw_n$, and $m$ makes an angle at most $Cw_n$ with the line $\R e^\perp$. So $|m|$ determines $n$ up to $O(1)$ choices and then the direction determines $I$ up to $O(1)$ choices:
+\begin{equation}\label{overlap}
+\text{the supports of all the multipliers }p_I,\ \text{over all levels and all arcs, overlap boundedly.}
+\end{equation}
+
+\section{Orthogonality on fat rectangles}
+For a direction $k$ and $\sigma\ge1$ let $\Omega_{k,\sigma}(x)=\big(1+|x\cdot k^\perp|^2/\sigma^2+|x\cdot k|^2/R^2\big)^{-2}$, a weight adapted to a $\sigma\times R$ rectangle. Covering that rectangle and its translates by $1\times R$ rectangles,
+\begin{equation}\label{fat}
+ \int\Omega_{k,\sigma}(x-\cdot)V^2\le C\sigma R\,A_R(V)^2 .
+\end{equation}
+\begin{lem}\label{sq}
+Let $\mathcal F$ be any family of arcs $I$ of levels $n\le n_1$ with $\angle(k,I)\le C\sigma w_n$. Then $\int\Omega_{k,\sigma}(x-\cdot)\sum_{I\in\mathcal F}|P_IV|^2\le C\sigma RA_R(V)^2$ for all $x$.
+\end{lem}
+\begin{proof}
+Take $x=0$. For signs $\varepsilon_I$ let $q=\sum_{\mathcal F}\varepsilon_Ip_I$. We claim that $q$ is smooth at the dual scale of the fat rectangle: $|(\sigma^{-1}\partial_{k^\perp})^a(R^{-1}\partial_k)^bq|\le C_{a,b}$. By \eqref{overlap} it is enough to check each $p_I$.
+Derivatives of $p_I$ along $e^\perp$ and $e$ cost $C/(Rw_n)$ and $C/(Rw_n^2)$. With $\theta=\angle(k,e)$, so $\theta\le C\sigma w_n$,
+\[
+ \frac1\sigma\Big(\frac1{Rw_n}+\frac{\theta}{Rw_n^2}\Big)\le\frac C{Rw_n}\le C,\qquad \frac1R\Big(\frac1{Rw_n^2}+\frac1{Rw_n}\Big)\le C ,
+\]
+because $Rw_n\ge cK$. This proves the claim. Multiplying by $x_j$ corresponds to differentiating in frequency, so $q(\mathcal D)$ is bounded on $L^2(\Omega_{k,\sigma}^{-1})$, and by duality on $L^2(\Omega_{k,\sigma})$. Average over signs and use \eqref{fat}.
+\end{proof}
+\begin{lem}\label{conv}
+Let $I$ have level $n$, $r=2^n$, $\theta=\angle(k,I)$ and $\sigma=\max(1,r\theta)$. If $\mathsf E_Ig$ denotes the average of $g\ge0$ over the tile of $I$ containing the point, then
+$\mathsf w_k*\mathsf E_Ig\le C(\sigma R)^{-1}\Omega_{k,\sigma}*g$.
+\end{lem}
+\begin{proof}
+$\mathsf E_Ig\le4\mathsf u_I*g$ with $\mathsf u_I$ the normalized indicator of a $2\times2r$ rectangle along $e$. This rectangle has extent at most $C\sigma$ across $k$ and at most $CR$ along $k$. Since $\theta\le\pi/2$, its projection to $k^\perp$ has density at most $C/\sigma$.
+So $\mathsf w_k*\mathsf u_I(y)\le C(\sigma R)^{-1}(1+|y\cdot k|/R)^{-5}$ when $|y\cdot k^\perp|\le C\sigma$, and beyond that range the decay of $\mathsf w_k$ gives $C(\sigma R)^{-1}(1+|y\cdot k^\perp|/\sigma+|y\cdot k|/R)^{-5}$.
+\end{proof}
+
+\section{Proof of the main estimates}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Put $L=\log(2+R)$. For an arc $I$ of level $n$ let $I^+$ be the set of directions $k$ within $C_1w_n$ of $I$, with $C_1$ so large that $I^+\supset J$ whenever $J\sim_nI$, and that $I^+$ contains every $k'$ within $C_1w_n/2$ of some $k\in I$. For a tile $T$ of $I$ define the weight
+\begin{equation}\label{weight}
+ M_I(T)=\frac1{|T|}\int_T\Big(D_{I^+}+\frac1LD\Big).
+\end{equation}
+Let $\mathcal S=\sum_n\sum_{I\sim_nJ}|\int Vf_I\overline{f_J}|$. By Cauchy--Schwarz on each tile, and then over all $(n,I,J,T)$,
+\[
+ \mathcal S\le\Big(C\sum_{n,I,T}M_I(T)\int_T|P_IV|^2\Big)^{1/2}\Big(\sum_{n,I\sim J,T}\frac1{M_I(T)}\int_T|f_If_J|^2\Big)^{1/2}=:(C\,\mathrm a)^{1/2}\,\mathrm b^{1/2}.
+\]
+
+\emph{The factor $\mathrm b$.} By Jensen's inequality $M_I(T)^{-1}\le|T|^{-1}\int_T(D_{I^+}+D/L)^{-1}$. Apply Lemma~\ref{pt} at the integration point $x$:
+\[
+ \mathrm b\le C\int\sum_n\sum_{I\sim_nJ}\frac{D_ID_J}{D_{I^+}+D/L}\,dx .
+\]
+Fix $x$ and $k$. Let $a_n$ be the sum of $D_{k'}(x)$ over $k'$ at angle between $15w_n$ and $(C_0+2)w_n$ from $k$, and $S_n=\sum_{m\ge n}a_m$. Each $k'$ is counted in $O(1)$ of the $a_n$, so $S_n\le CD_{I^+}(x)$ for the level-$n$ arc $I\ni k$, and $S_n\le CD(x)$. Hence
+\begin{equation}\label{sumlem}
+ \sum_n\frac{a_n}{D_{I^+}+D/L}\le C\sum_n\frac{S_n-S_{n+1}}{S_n+D/L}\le C\int_0^{CD}\frac{ds}{s+D/L}\le C\log(2+L).
+\end{equation}
+Multiply by $D_k$, sum over $k$, and integrate: $\mathrm b\le C\log(2+L)\int D\le C\log(2+L)\norm f_2^2$.
+
+\emph{The factor $\mathrm a$.} By the definition of $\mathsf E_I$, and since $\mathsf w_k$ is even,
+\[
+ \mathrm a=\sum_{n,I}\int\mathsf E_I(|P_IV|^2)\Big(D_{I^+}+\frac DL\Big)=\sum_k\int|f_k|^2\Big(\sum_{I:\,k\in I^+}+\frac1L\sum_I\Big)\mathsf w_k*\mathsf E_I(|P_IV|^2).
+\]
+If $k\in I^+$ then $\angle(k,I)\le Cw_n$. Lemmas~\ref{conv} and \ref{sq} with $\sigma\sim1$ bound the first sum by $CA_R(V)^2$. In the second sum group the arcs $I$, of all levels, by the dyadic size of $\sigma=\max(1,2^n\angle(k,I))$. Each group satisfies the hypothesis of Lemma~\ref{sq},
+so Lemmas~\ref{conv} and \ref{sq} bound it by $CA_R(V)^2$. There are at most $CL$ groups, because $\sigma\le CR$. The factor $1/L$ pays for them. Thus $\mathrm a\le CA_R(V)^2\norm f_2^2$.
+
+Together $\mathcal S\le C(\log(2+L))^{1/2}A_R(V)\norm f_2^2$. Adding the close pairs proves \eqref{mainest}.
+
+For the converse take a rectangle $\tau$ nearly attaining $\kappa_R(E)$, direction $k$. A Schwartz packet adapted to $\tau$, with spectrum in a small fixed multiple of the dual $1\times R^{-1}$ box
+about $Rk$, lies in the shell for $W\ge W_0$, has norm one, and has $|f|^2\ge c/R$ on $\tau$.
+\end{proof}
+\begin{rem}
+Taking $M_I=D_{I^+}$ alone gives $\mathrm a\le CA_R(V)^2\norm f_2^2$ and $\mathrm b\le C\log R\,\norm f_2^2$, which is the single-logarithm bound. Taking $M_I$ to be the average of $D$ alone makes $\mathrm b\le C\norm f_2^2$ and costs a logarithm in $\mathrm a$.
+The weight \eqref{weight} mixes the two. The unfavourable bound is multiplied by $1/L$, and the favourable one degrades only from $1$ to $\log L$.
+\end{rem}
+
+\begin{proof}[Proof of Theorem~\ref{dini}]
+On the support of $p_I$ we have $|m|\sim s$ with $s=Rw_n$. Write $P_I=P_I\Delta_s$ with an isotropic annular multiplier $\Delta_s$ whose kernel $\kappa_s$ has mean zero. Then
+$\norm{\Delta_s\ind_E}_{L^2(Q)}\le\int|\kappa_s(y)|\omega_E(|y|)dy\le C\omega_E(1/s)$, because $\omega_E(|y|)\le(1+s|y|)\omega_E(1/s)$ up to a factor $2$. The kernel of $P_I$ is localized, up to rapid tails, at scale $1/(Rw_n)\le1$ across $e$ and $1/(Rw_n^2)\le Cr/K$ along $e$,
+so $\norm{P_I\ind_E}_{L^2(T)}\le Cr^{1/2}\omega_E(1/s)$. By Lemma~\ref{bil}, level $n$ contributes at most $C\omega_E(1/(Rw_n))\sum_{I\sim_nJ,T}(m_{f_I}(T)m_{f_J}(T))^{1/2}\le C\omega_E(1/(Rw_n))\norm f_2^2$. The numbers $Rw_n$ are dyadic multiples of a constant between $K$ and $R$. Close pairs cost $C\kappa$.
+\end{proof}
+
+\section{Schr\"odinger observation}
+\begin{proof}[Proof of Theorem~\ref{schr}]
+Choose a Schwartz $\chi$ with $|\chi|\ge1$ on $[0,T]$ and $\widehat\chi$ supported in $[-W,W]$, $W=W_T$. Put $f_\lambda=\int\chi(t)e^{i\lambda t}U(t)f\,dt$. Its spectrum lies in
+$||\xi|^2-\lambda|\le W$ and in $B(0,\rho)$, so $f_\lambda=0$ unless $-W\le\lambda\le\rho^2+W$. By Plancherel in time,
+\[
+ \int_0^T\!\!\int_E|U(t)f|^2\le\int|\chi|^2\!\int_E|U(t)f|^2dt=\frac1{2\pi}\int\!\int_E|f_\lambda|^2dx\,d\lambda,\qquad
+ \frac1{2\pi}\int\norm{f_\lambda}_2^2d\lambda=\norm\chi_2^2\norm f_2^2 .
+\]
+For $\lambda\ge1$ apply Theorems~\ref{main} and \ref{dini} with $R=\sqrt\lambda$, using $\kappa_R(E)\le C\kappa$. For $\lambda<1$ the spectrum lies in a ball of radius $C_W$ and the
+bound is $C\kappa$. Finally $\mathcal O_T(S,f)\ge\mathcal O_T(D,f)-\mathcal O_T(E,f)$.
+\end{proof}
+Corollary~\ref{mat} follows by extending the masks periodically and testing torus polynomials times $M^{-1}g(x/M)$ with $\widehat g$ smooth of compact support, exactly as in Papers IX and X. Their frequencies are
+at most $2\pi\sqrt2N+1$, and the norms and observations converge as $M\to\infty$.
+\begin{proof}[Proof of Corollary~\ref{ex}]
+Let $D$ be the union of the squares. It contains a ball of radius $s/2$ in each cell, so Paper VII gives a bound $b(s,T)>0$ at time $T$. Let $G=[0,1]\setminus C$. Its gaps have total length $\kappa$, and
+for $0\le h\le1$
+\[
+ \norm{\ind_G(\cdot+h)-\ind_G}_1\le2\sum_n2^n\min(h,\kappa2^{-2n-1})\le C\sqrt{\kappa h}.
+\]
+On the unit square $1-\ind_C\otimes\ind_C=\ind_G\otimes\ind_{[0,1]}+\ind_{[0,1]}\otimes\ind_G-\ind_G\otimes\ind_G$. Hence $E=D\setminus S$ has cell density at most $C\kappa$ and
+$\omega_E(h)\le C_s(\kappa h)^{1/4}$. Together with $\omega_E\le C\sqrt\kappa$ this gives $\sum_{j\ge0}\omega_E(2^{-j})\le C_s\sqrt\kappa\log(2/\kappa)$. Apply Theorem~\ref{schr} for every $\rho$ and take $\kappa$ small.
+
+A segment meets the open complement of $S$ in a relatively open set. If this were empty, the segment would lie in one copy of $C\times C$, and one coordinate projection would be an interval inside a scaled copy of
+$C$, which is impossible.
+\end{proof}
+
+\section{The remaining double logarithm}
+\paragraph{Where it comes from.} Only \eqref{sumlem} loses, and it is sharp for the choice \eqref{weight}. It is large only when, for most of the mass of $f$, the density $D_{I^+}$ grows slowly as $I$ widens through many levels,
+while staying above $D/L$. If $D_{I^+}$ grows by a fixed factor at each level, as it does for generic or focusing waves, the sum in \eqref{sumlem} is bounded. So a counterexample to the bound without $\ell(R)$ would need waves that are sparse in direction at most points.
+
+\paragraph{A sufficient condition.} Let $B_n=\sum_{I\sim_nJ}f_I\overline{f_J}$, $G=(\sum_n|B_n|^2)^{1/2}$, and let $D$ be the incoherent density.
+\begin{thm}[conditional]\label{cond}
+Let $1<p\le2$ and suppose that, uniformly in $R$ and in $f$ with spectrum over a quarter-arc of the shell,
+\begin{equation}\label{KI}
+ \int G^p D^{1-p}\le D_p\norm f_2^2 .
+\end{equation}
+Then $\int_E|f|^2\le C_p(1+D_p^{1/p})\,\kappa_R(E)^{1-1/p}\norm f_2^2$ for all $f$ with spectrum in the shell.
+\end{thm}
+\begin{proof}
+The spectrum of $B_n$ lies in $\{|m|\sim Rw_n\}$. Let $\Delta_n$ be smooth radial multipliers equal to one there, with bounded overlap, and $SV=(\sum_n|\Delta_nV|^2)^{1/2}$, $V=\ind_E$. Then $\sum_n|\int VB_n|\le\int SV\,G\le(\int(SV)^{p'}D)^{1/p'}(\int G^pD^{1-p})^{1/p}$, where $D>0$.
+The first integral is $\sum_k\int|f_k|^2\,\mathsf w_k*(SV)^{p'}$. The kernels of $\Delta_n$ are localized at scale at most $C/K$, so the vector-valued Littlewood--Paley inequality near a $1\times R$ rectangle gives $\mathsf w_k*(SV)^{p'}\le C_p\kappa_R(E)$. Close pairs cost $C\kappa_R(E)$.
+\end{proof}
+
+\paragraph{Numerical evidence is inconclusive.} Let $Q=\int G^2D^{-1}/\int|f|^2$, computed with $W=2$, $K=2$ on the full circle, with $G$ from radial frequency bands of $|f|^2$ in $|m|\ge2$ and a Gaussian version of $\mathsf w_k$.
+\begin{center}\small
+\begin{tabular}{l|ccc}
+torus side $=R$ & 8 & 16 & 32\\\hline
+focusing & 2.28 & 2.34 & 2.28\\
+four random foci & 2.18 & 2.35 & 2.41\\
+random phases & 1.19 & 1.28 & 1.24
+\end{tabular}\qquad
+\begin{tabular}{l|cccc}
+torus side $24$, $R=$ & 6 & 12 & 24 & 48\\\hline
+focusing & 1.70 & 1.98 & 2.34 & 2.44\\
+six random foci & 2.02 & 2.31 & 2.38 & 2.46\\
+short ascent & 2.26 & 2.13 & 2.36 & 2.44\\
+random phases & 1.07 & 1.19 & 1.22 & 1.24
+\end{tabular}
+\end{center}
+An earlier version said that the ascent never exceeded focusing. That was wrong: it did so for $R=6,12,24$. Several rows also increase with $R$. The increases get smaller, but these data do not exclude slow growth, and \eqref{KI} should be regarded as open.
+
+\section{What this does not prove}
+\begin{enumerate}
+\item \textbf{The double logarithm.} Without regularity, $\kappa$ must shrink like $1/\log\log\rho$. Removing this would show that every measurable planar set of density at least $1-\kappa_0(T)$ in each unit cell is
+observable in time $T$.
+\item \textbf{Low density.} Even a loss-free bound would only treat small deletions from a working detector. It says nothing about an arbitrary thick set of density $\eta$ far from one.
+\item \textbf{Paper X.} The hypotheses are not comparable. Paper X can erase an entire strip, which fills whole $1\times R$ rectangles. The present result can erase volume of order $r^2$, but must leave most of every such rectangle.
+\item \textbf{Dimension.} In dimension $d\ge3$ the overlap in Lemma~\ref{bil} has $d-2$ further free directions of length about $R/r$. The same argument loses a power of $R$.
+\end{enumerate}
+\paragraph{Checks and provenance.} Generated by Claude at the contributor's request. For Theorem~\ref{main} the numerical checks covered the summation \eqref{sumlem} (largest ratio to $\log(1+L)$ below $1$), Lemma~\ref{conv}, the overlap in \eqref{overlap} (constant beyond about six levels), and the factors $\mathrm a$ and $\mathrm b$ for focusing, multi-focus, random and
+directionally sparse waves on tori of side $64$ with separation $2$ in place of $16$. At those sizes only a few levels exist, and both factors still grow with $R$, so the runs test the mechanism and not the asymptotics. They prove nothing. No human verification or external review has taken place.
+
+\begin{thebibliography}{9}\small
+\bibitem{BCSV} J. Bennett, A. Carbery, F. Soria and A. Vargas, A Stein conjecture for the circle, Math. Ann. 336 (2006), 671--695.
+\bibitem{Cairo} H. Cairo, A counterexample to the Mizohata--Takeuchi conjecture, \arx{2502.06137}.
+\bibitem{CIW} A. Carbery, M. Iliopoulou and H. Wang, Some sharp inequalities of Mizohata--Takeuchi-type, \arx{2302.11877}.
+\bibitem{CS} A. Carbery and A. Seeger, Weighted inequalities for Bochner--Riesz means in the plane, Q. J. Math. 51 (2000), 155--167.
+\bibitem{HWZ} J. Hao, R. Wang and R. Zhang, Global Mizohata--Takeuchi for indicator weights of bounded complexity in $\mathbb R^2$, \arx{2610.27659}.
+\bibitem{KK} J. Kim and H. Ko, Weighted wave envelope estimates for the parabola, \arx{2511.04503}.
+\bibitem{Orp} T. Orponen, On Ahlfors--David regular weighted bounds for the extension operator associated to the circle, \arx{1402.4960}.
+\bibitem{P} C. D. Long, Papers VII, IX and X, \href{https://github.com/long-mathematics/aging-oscillators}{long-mathematics/aging-oscillators} (2026).
+\end{thebibliography}
+\end{document}
