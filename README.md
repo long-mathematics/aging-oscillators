@@ -94,6 +94,35 @@ In the middle example, **every fixed projection changes sign infinitely often**.
 
 When the frequencies decay on a common scale, [the matrix connection formula](matrix-connection.pdf) separates the long oscillatory motion from the final transition. The first calculation tracks how modes mix. The second gives the slope and intercept of the line the motion approaches in scaled coordinates. It remains valid when two positive frequencies coincide. In the paper’s example with steadily rotating axes, one transition calculation works for every sufficiently large dilation.
 
+## Which motions survive in higher dimensions?
+
+For a spring with no returns after a fixed starting time, there is a surprisingly short calculation. When the trace integral above diverges, split it into units as in the planar test. On each interval form the matrix
+
+$$
+B_j=\int_{I_j} t K(t)\,dt.
+$$
+
+Start with the identity matrix and multiply on the left by $I-B_j/2$ at each step. **Every velocity tends to zero exactly when this product tends to zero.** The rank of the limiting Gram matrix counts how many independent motions retain speed. The product can keep turning even when its Gram matrix settles.
+
+Why did the planar test use two intervals? In three dimensions a spring can act on one axis at a time, visiting each axis infinitely often. Any two successive steps leave a direction untouched, yet every velocity can die away.
+
+The [higher-dimensional test](excitation.pdf) lets the signal decide when to end a block. Wait until the block product has reduced squared length by at least a quarter on a subspace of codimension one. Start a new block. For each adjacent pair of complete blocks, record the smallest fraction of squared length lost by any unit vector. Every velocity dies away exactly when these losses have infinite sum. A block that never ends leaves only finitely many terms.
+
+## What interval averages can hide
+
+The same calculation tests stability of a gradient estimator. In this setting the state is the estimation error, and the interval matrices measure what the observations reveal about its direction.
+
+For the gradient flow, the half-step product estimates **squared length lost** from the same start within a sharp factor of about 2.09307. Estimating how much of a tiny signal **remains** is harder. Two planar experiments with identical interval matrices give the following results after 201 time units.
+
+| Damping in the middle unit | Largest final length from a unit start |
+| --- | ---: |
+| Along the two coordinate axes in succession | 2.90 × 10⁻⁴⁴ |
+| Half a unit along each of two tilted axes | 0.03352 |
+
+The first and last 100 units are identical in both experiments. Changing the order and directions of damping in the middle lets some of the surviving signal move into the direction protected at the end. [The quantitative paper](loss.pdf) gives the exact example and explains when adjacent losses also control the logarithmic decay rate.
+
+**Which errors matter?** For a bounded regressor, stability survives every perturbation that vanishes at infinity exactly when there is a positive uniform margin to failure. Measurement noise can behave very differently. A unit regressor rotating through angle $\sqrt{1+t}$ tolerates every uniform regressor change of size strictly below one, yet vanishing observation noise can keep the estimation error at unit length forever.
+
 ## Beyond the basic spring
 
 For a class of aging laws with a logarithmic correction, the discrepancy of the sampled phases decays at least as fast as a fixed negative power of the sample size. For power-law tails the frequency of reversals depends on the mean reciprocal of the normalized last-zero time. At one critical decay rate the final zeros instead follow an Airy profile.
@@ -110,6 +139,8 @@ The papers also examine weakly coupled springs, a cubic restoring force, exponen
 | [When does a system of aging springs stop returning?](matrix-springs.pdf) | Which scalar conclusions carry over to coupled motion? How do the final returns disappear? | [Source](matrix-springs.tex) · [Audit](AUDIT-MATRIX.md) |
 | [Speed and direction in systems of aging springs](speed-and-direction.pdf) | When can speed settle while direction keeps turning? How many motions retain speed? | [Source](speed-and-direction.tex) · [Audit](AUDIT-GEOMETRY.md) |
 | [A connection formula for strongly coupled aging springs](matrix-connection.pdf) | How does mode mixing affect the final motion and the last return threshold? | [Source](matrix-connection.tex) · [Audit](AUDIT-GEOMETRY.md) |
+| [When does every solution of a degenerate gradient flow decay?](excitation.pdf) | Which observation sequences force decay? What changes of regressor preserve it? | [Source](excitation.tex) · [Audit](AUDIT-EXCITATION.md) |
+| [How much decay do interval Gramians determine?](loss.pdf) | How accurate are the loss estimates? What survives under noise, nonlinear damping and in Hilbert space? | [Source](loss.tex) · [Audit](AUDIT-EXCITATION.md) |
 
 These are AI-assisted research drafts. The audit notes give proof checks, literature comparisons and limitations. They have not undergone external peer review.
 
@@ -126,6 +157,8 @@ python check_sampling.py
 python check_universality.py
 python check_matrix.py
 python check_geometry.py
+python check_excitation.py
+python check_loss.py
 python figures.py
 python reversal_figure.py
 ~~~
@@ -133,7 +166,7 @@ python reversal_figure.py
 Compile each LaTeX source twice with pdfLaTeX, or run the following from the repository root.
 
 ~~~sh
-latexmk -pdf aging-laws.tex resonance-sampling.tex universality.tex matrix-springs.tex speed-and-direction.tex matrix-connection.tex
+latexmk -pdf aging-laws.tex resonance-sampling.tex universality.tex matrix-springs.tex speed-and-direction.tex matrix-connection.tex excitation.tex loss.tex
 ~~~
 
 </details>

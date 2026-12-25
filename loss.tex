@@ -1,0 +1,399 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\ran}{\mathrm{ran}}
+\newcommand{\gas}{\mathrm{GAS}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{How much decay do interval Gramians determine?\\[5pt]
+\large Sharp loss bounds, product rates and perturbations of gradient flows}
+\author{Long Mathematics $\cdot$ Research draft}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare the loss of squared norm along a dissipative evolution and a product built from integrated coefficients. The best dimension-independent comparison factor for half steps is $2.093069\ldots$ in both directions. In the plane the same interval data can conceal arbitrarily large discrepancies in logarithmic decay. For products with a transverse singular gap we obtain sharp asymptotic constants relating logarithmic decay to the losses of consecutive pairs when those losses are small. We also characterize destruction of stability by vanishing and finite-$p$ perturbations of a bounded regressor, including prescribed numbers of surviving directions.
+\end{abstract}
+
+\section{An exact finite-horizon comparison}
+Work in a real Hilbert space. Let $H\ge0$ be self-adjoint, bounded at almost every time and locally Bochner integrable in operator norm. Write $U$ for the evolution of $x'=-Hx$. Divide a finite horizon into finitely many consecutive intervals $I_j$ with $\int_{I_j}\|H\|\le1$. Define
+\[
+ B_j=\int_{I_j}H,\qquad C_j=I-B_j/2,\qquad T=C_{N-1}\cdots C_0 .
+\]
+Use $L(A)=I-A^*A$. Its form measures the squared norm lost by starting at a given vector. The qualitative finite-dimensional comparison in \cite{E} motivates the following quantitative problem.
+
+\begin{theorem}\label{loss}
+Let $k\in(\pi/2,\pi)$ solve $4k\cot k+3k^2-1=0$. Set
+\[
+ c=k^{-2},\qquad b=(9+c)/8,\qquad
+ K=(\sqrt b+\sqrt{b-1})^2=2.093069\ldots .
+\]
+For the evolution over the same horizon,
+\[
+ \boxed{\quad K^{-1} L(T)\ \le\ L(U)\ \le\ K L(T).\quad}
+\]
+Neither factor can be improved universally. Both are sharp already for rank-one damping of trace one in three dimensions.
+\end{theorem}
+The root is unique because $-\cot k/k$ increases from zero to infinity with derivative $(k+\sin k\cos k)/(k^2\sin^2 k)$, whereas $(3-1/k^2)/4$ has smaller derivative on this interval.
+\clearpage
+\subsection*{Upper bound}
+On one interval write $F=H^{1/2}$ or any operator-norm Bochner measurable factor with $FF^*=H$. Let $x$ evolve continuously while $z$ is the initial discrete state on the interval. On its $L^2$ input space put
+\[
+ y(t)=F(t)^*x(t),\quad w(t)=F(t)^*z,\quad
+ p(t)=\int_{\inf I_j}^t F(s)w(s)\dd s,\quad Vw=F^*p.
+\]
+The terminal value $p_1=B_jz$ gives the discrete update $z_+=z-p_1/2$. The two losses and the decrease in mixed inner product are
+\begin{align*}
+ X_j&=2\|y\|_2^2,\qquad Z_j=\|w\|_2^2-|p_1|^2/4,\\
+ M_j&=\langle x_{\rm start},z\rangle-\langle x_{\rm end},z_+\rangle
+ =\tfrac12\langle y,3w-Vw\rangle_{L^2}.
+\end{align*}
+Indeed $F^*x_{\rm end}=y-V^*y$ as a function on the interval. Expanding the square gives
+\[
+ \|3w-Vw\|_2^2=9\|w\|_2^2-3|p_1|^2+\|Vw\|_2^2.
+\]
+
+In the clock $ds=\|H(t)\|dt$ the path $p$ has squared derivative integral at most $\|w\|_2^2$ by $\|F\|^2=\|H\|$. More explicitly use $Fw/\|H\|$ on positive mass, collapsing flat parts, where $p$ is constant. Extend constantly to $s=1$ if necessary. Then
+\[
+ \|Vw\|_2^2\le\int_0^1|p|^2\dd s
+ \le c\int_0^1|p'|^2\dd s+\tfrac{3-c}4|p_1|^2.
+\]
+The last inequality follows by expanding $c\int_0^1|p'-k\cot(ks)p|^2$. The boundary term at zero vanishes since $|p(s)|^2/s\le\int_0^s|p'|^2$. Equality holds for $p(s)=v\sin(ks)$. Substitution gives $\|3w-Vw\|_2^2\le(9+c)Z_j$, hence $|M_j|\le\sqrt{b X_j Z_j}$.
+
+Start both systems at the same vector $v$. Summing over the horizon and writing $X=\sum X_j$, $Z=\sum Z_j$ yields
+\begin{equation}\label{defect}
+ X+Z+|(U-T)v|^2=2\sum M_j\le 2\sqrt{bXZ}.
+\end{equation}
+Solving the quadratic gives Theorem~\ref{loss}'s bounds, including zero losses. Maximizing in either loss separately gives the useful estimate
+\[
+ |(U-T)v|^2\le(b-1)\min(X,Z).
+\]
+\clearpage
+\subsection*{Sharpness for the same initial state}
+It is insufficient to optimize the two block observations independently since the states start together. We first create a small angle and then prescribe both observations repeatedly while controlling this angle.
+
+Choose either $R=K$ or $R=1/K$. On $[0,1]$ set
+\[
+ p=\sin(ks),\quad w=p',\quad Z_* = \int w^2-p(1)^2/4,\quad
+ y=\lambda(3w-p),\qquad 2\int y^2=R Z_*,
+\]
+with $\lambda>0$. Equality in the scalar calculation gives $\int y(3w-p)=(1+R)Z_*$. Set $a(s)=y(s)+\int_0^s y$.
+
+Take the common unit start $e_1$ in $\R^3$. Use one unit of damping along the constant vector $\delta e_1+\sqrt{1-\delta^2}e_2$ for small $\delta>0$. The two losses are $O(\delta^2)$. The squared state separation is $d_0^2=(1/2-e^{-1})^2\delta^2$, since the respective multiples removed along that vector are $(1-e^{-1})\delta$ and $\delta/2$.
+
+On each of the next $N=\lfloor\delta^{-9/2}\rfloor$ units let $x,z$ now denote the two current starts. Put $\epsilon=\delta^3$. As long as their column matrix has least singular value at least $c_0\delta$ for a sufficiently small fixed $c_0>0$, choose $u(s)$ in their span by
+\[
+ u^Tx=\epsilon a(s),\qquad u^Tz=\epsilon w(s).
+\]
+Thus $\|u\|_\infty=O(\epsilon/\delta)$. Use a unit regressor $F(s)=u(s)+\sqrt{1-|u(s)|^2}\,n$, with $n$ a fixed unit normal on that unit. This defines the signal recursively from starts, with no implicit equation for it. Uniformly $F(s)^TF(t)=1+O((\epsilon/\delta)^2)$. The continuous observation solves $(I+V)y_{\rm actual}=\epsilon a$. Replacing the Volterra kernel by one gives $\epsilon y$, so the error is $O(\epsilon(\epsilon/\delta)^2)$ uniformly by Gronwall. The discrete observation is exactly $\epsilon w$.
+
+Consequently $(X_j,Z_j,2M_j)=\epsilon^2 Z_*(R,1,1+R)+O(\epsilon^4/\delta^2)$, by the block identities. Squared separation changes by $2M_j-X_j-Z_j$ on each unit. Its accumulated error is $O(N\epsilon^4/\delta^2)=o(\delta^2)$, while both squared norms stay within $O(\delta^{3/2})$ of one. Hence $\langle x,x-z\rangle=O(\delta^{3/2})$ and the Gram determinant of $[x,z]$ is $d_0^2+o(\delta^2)$ uniformly. This closes the induction on the singular value by bounded trace. Since $N\epsilon^2\sim\delta^{3/2}\gg\delta^2$, the total loss ratio tends to $R$, completing the proof.
+\clearpage
+\section{Logarithmic decay and the limits of sampling}
+\paragraph{An obstruction.}
+In the plane damp along $e_1$ for $N$ units, insert one middle unit and then damp along $e_2$ for $N$ units. For the middle take $B=\operatorname{diag}(3/4,1/4)$. Using the two axes in succession for durations $3/4,1/4$ gives $\|U\|=e^{-N-1/4}$. Alternatively use the unit vectors $(\sqrt3/2,\pm1/2)$ in that order for half a unit each. This gives the same $B$. With $P_\pm$ their projectors and $a=1-e^{-1/2}$, the $(1,2)$ entry of $(I-aP_-)(I-aP_+)$ is $a^2\sqrt3/8$. The surrounding damping leaves that entry unchanged. Hence $\|U\|$ stays bounded away from zero in the second experiment. No function of these interval matrices can recover $-\log\|U\|$ up to universal multiplicative and additive constants. The bounded loss in Theorem~\ref{loss} is essential.
+
+\paragraph{What adjacent losses do measure.}
+Let $A_0,\ldots,A_{N-1}$ be contractions of a finite-dimensional Euclidean space, $N\ge2$, with second singular values at most $q$, $0<q<1$. Set
+\[
+ d_i=1-\|A_i\|^2,\quad e_i=1-\|A_{i+1}A_i\|^2,\quad
+ S=\sum_{i=0}^{N-2} e_i,\quad \eta=\max_i e_i .
+\]
+\begin{theorem}\label{log}
+With $P=A_{N-1}\cdots A_0$, as $\eta\downarrow0$,
+\[
+ \frac S4\ \le\ -\log\|P\|\ \le\
+ \left(\frac{1+q^2}{2(1-q)^2}+O_q(\eta)\right)S .
+\]
+Both leading constants are optimal for this class, uniformly in chain length. The lower bound needs neither small losses nor a singular gap.
+\end{theorem}
+For example the stopping rule in \cite{E} gives $q=\sqrt{3/4}$ for its elementary block products. The theorem also applies directly to true flow propagators satisfying the same gap. The two need not have identical gaps on identical blocks. The comparison with adjacent products is related to the avalanche principle \cite{DK}. Here the transverse bound can be any fixed $q<1$, and the error in the upper coefficient is uniform as the pair losses go to zero.
+
+\begin{proof}
+For each parity group disjoint pairs and use $-\log(1-e_i)\ge e_i$. Averaging the two resulting bounds gives $S/4$. For the upper bound take $\eta$ small depending on $q$. Each $d_i\le\eta$. Write $\sigma_i=\sqrt{1-d_i}$, take top right and left singular unit vectors $v_i,u_i$ with $A_i v_i=\sigma_i u_i$, and put $R_i=A_i|_{v_i^\perp}$. Write $t_i$ for the sine between $u_i$ and $v_{i+1}$.
+\newpage
+For a unit maximizer $w=\alpha v_i+r$ of the $i$th pair, $r\perp v_i$, put $s=\operatorname{proj}_{v_{i+1}^\perp} A_i w$. The two losses sum to $e_i$, so
+\[
+ e_i\ge d_i+(1-\eta)d_{i+1}
+       +(1-q^2-\eta)(|r|^2+|s|^2).
+\]
+In particular $\sigma_i|\alpha|=1-O_q(\eta)$. Since $\sigma_i|\alpha| t_i\le |s|+q|r|$, we obtain
+\begin{equation}\label{sines}
+ e_i\ge (1-O_q(\eta))\left[d_i+d_{i+1}
+          +\frac{1-q^2}{1+q^2}t_i^2\right].
+\end{equation}
+
+Start at $v_0$ and normalize after each step. Let $r_i$ be the component of the current unit vector orthogonal to $v_i$, and $\ell_i$ the fractional squared loss on this step. Then
+\[
+ \ell_i=d_i(1-|r_i|^2)+|r_i|^2-|R_i r_i|^2,\qquad
+ |r_{i+1}|\le(t_i+|R_i r_i|)/\sqrt{1-\ell_i}.
+\]
+The recurrence is used only through $i=N-2$. Inductively $|r_i|\le C_q\sqrt\eta$, since $t_i\le C'_q\sqrt\eta$ by \eqref{sines} and we can choose $C_q>2C'_q/(1-q)$ and then $\eta$ small. Thus $\ell_i=O_q(\eta)$. Taking sequence norms gives
+\[
+ \|r\|_2\le\big((1-q)^{-1}+O_q(\eta)\big)\|t\|_2
+\]
+because $r_0=0$. Squaring the recurrence, summing and dropping the negative final $-|R_{N-1}r_{N-1}|^2$ yields
+\[
+ \sum_i (|r_i|^2-|R_i r_i|^2)
+ \le \|t\|_2^2+2q\|r\|_2\|t\|_2+O_q(\eta)\|r\|_2^2
+ \le \left(\frac{1+q}{1-q}+O_q(\eta)\right)\|t\|_2^2.
+\]
+Now $-\log\|P\|\le\frac12\sum_i-\log(1-\ell_i)$. Use the last inequality and \eqref{sines}, counting each $d_i$ at least once, to obtain the upper bound.
+
+For the lower constant take identical diagonal matrices with top entry $\sqrt{1-\delta}$ and second entry $q$. Let the length tend to infinity and then $\delta$ tend to zero. For the upper constant take identical $A=R(\theta)\operatorname{diag}(1,q)$, with $R$ a planar rotation. The characteristic polynomial is $x^2-(1+q)\cos\theta\,x+q$ and the squared singular values of $A^2$ have sum $1+q^4-(1-q^2)^2\sin^2\theta$ and product $q^4$. Thus
+\[
+ -\log\rho(A)=\frac{1+q}{2(1-q)}\theta^2+O_q(\theta^4),\qquad
+ 1-\|A^2\|^2=\frac{1-q^2}{1+q^2}\theta^2+O_q(\theta^4).
+\]
+Use the spectral radius formula as $N\to\infty$ and then let $\theta\to0$.
+\end{proof}
+\clearpage
+\subsection*{A rate from the interval matrices alone}
+The upper constant in Theorem~\ref{log} is sharp even for symmetric positive definite contractions. Put $D=\operatorname{diag}(1,q)$ and use $A_i=R(-i\theta)D R(i\theta)$. In rotating coordinates every step becomes $R(\theta)D$, preserving all the single, pair and product norms. Each step is an exact flow under constant rotated rank-one damping with nonzero eigenvalue $-\log q$. This argument does not prescribe an adaptive stopping rule.
+
+Now group elementary intervals of Section 1 into consecutive blocks. Let $A_i$ be the elementary product on block $i$. Assume its second singular value is at most $q<1$. The adaptive partition of \cite{E} guarantees this condition. Compute $S,\eta$ from the $A_i$ as above. In finite dimension at least two, let $U$ denote the continuous propagator across the same complete blocks.
+\begin{cor}\label{sampled}
+Put $Q=\sqrt{1-(1-q^2)/K}$. Then
+\[
+ \frac{S}{4K}\le-\log\|U\|\le
+ K\left(\frac{1+Q^2}{2(1-Q)^2}+O_q(\eta)\right) S
+ \qquad(\eta\to0).
+\]
+The lower estimate holds without the smallness restriction.
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{loss} on each single block and each pair. The second smallest eigenvalue of the continuous loss is at least $(1-q^2)/K$ on single blocks. The least eigenvalue on a pair lies between $e_i/K$ and $K e_i$. Use Theorem~\ref{log} on the continuous maps.
+\end{proof}
+The combined constants in this corollary may be loose. These estimates concern the norm at block boundaries. Elapsed physical times between successive boundaries can be arbitrarily long.
+
+For an infinite sequence with $e_i\to0$ and divergent sum, the same bounds hold for the limiting lower and upper ratios of $-\log\|U\|$ to $S$, dropping the $O_q(\eta)$ term. Indeed discard a fixed prefix, apply the finite statement to the rest, then move the cut out. Invertibility of the prefix changes logarithmic norms by a bounded amount for each fixed cut. For example if $e_i\asymp1/(i+1)$ then the norm lies between two negative powers of the number of complete blocks up to constant factors.
+
+\paragraph{Large pair losses.}
+Even two scalar multiples of the identity can have arbitrarily negative log norm while their pair loss is bounded by one. For sequences with occasional large losses one can use the lower bound on all pairs and the upper bound on each sufficiently mild stretch separately. Lower bounds for the norm of the entire product would additionally have to control the alignment of surviving directions across exceptional stretches.
+\clearpage
+\section{Hilbert space and two meanings of decay}
+Let $H\ge0$ be a locally Bochner integrable field of bounded operators on a real Hilbert space $\mathcal H$. Use intervals going to infinity with $\int_{I_j}\|H\|\le1$, $B_j=\int_{I_j}H$, and $C_j=I-B_j/2$. Write $T_N=C_{N-1}\cdots C_0$ and $U_N=U(t_N,0)$ for the flow of $x'=-Hx$. Strong decay means convergence to zero on each fixed initial vector. Norm decay means convergence to zero uniformly on the unit ball, with initial time fixed.
+
+\begin{theorem}
+The two systems agree on strong decay and separately on norm decay. Their sampled trajectory images have the same closure in $\ell^\infty(\mathcal H)/c_0(\mathcal H)$. For either $S_N=U_N$ or $S_N=T_N$,
+\[
+ G=\mathrm{s}\!\!\lim_N S_N^*S_N,\qquad
+ \lim_N\|S_N\|^2=\max\{\|G\|,\lim_N\|S_N\|_{\rm ess}^2\},
+\]
+where the essential norm is distance to the compact operators.
+\end{theorem}
+\begin{proof}
+Use the error bound following \eqref{defect}. Start either system late at the current value of any trajectory of the other. Its error thereafter is uniformly small by the vanishing remaining squared-norm loss of the original trajectory. Each late start extends backwards by finite-time invertibility. This proves equality of closures, hence equivalence of strong decay. For norm decay, invertible prefixes give decay from every starting index. Thus each start admits a finite window losing at least half the squared norm in all directions. Theorem~\ref{loss} transfers a uniform positive fraction to the other system. Iteration gives norm decay. Contraction fills the gaps between samples.
+
+The positive operators $A_N=S_N^*S_N$ decrease to a strong limit by monotone convergence. Take almost norming unit vectors $x_N$ for $S_N$ and pass to a weakly converging subsequence with limit $x$. For fixed $m$, bound $A_N$ by $A_m$ for $N\ge m$. Compact operators send $x_N-x$ to zero in norm, giving
+\[
+ \lim_N\|S_N\|^2\le\langle A_m x,x\rangle+\|S_m\|_{\rm ess}^2(1-\|x\|^2).
+\]
+Let $m\to\infty$. The opposite inequality is immediate.
+\end{proof}
+
+\paragraph{Two obstructions.}
+In $\ell^2$, apply coordinate projections as $H$ on unit intervals. Visiting every coordinate infinitely often gives strong decay while every finite product has norm one. Visiting coordinate $j\ge1$ exactly $j$ times in succession gives terminal maps $\operatorname{diag}(e^{-j})$ and $\operatorname{diag}(2^{-j})$. Their ranges are dense but different, as witnessed by $(2^{-j}/j)_{j\ge1}$. Thus closure in the theorem is essential. For related observability criteria with intermittent damping see \cite{HST}.
+
+\paragraph{Adaptive windows.}
+The $k=1$ adaptive series of \cite{E} tests norm decay on $\dim\mathcal H\ge2$. End the block when its product $P$ has $s_2(P)\le\sqrt{3/4}$, where $s_2$ is the infimum of restriction norms on closed hyperplanes. An unfinished block precludes norm decay. For infinitely many blocks, the proof by adjacent pairs in \cite{E} applies. Indeed, if pair losses are summable, eventually the norms of each block and adjacent pair exceed $\sqrt{3/4}$, while their $s_2$ do not. Their spectral subspaces for absolute values above that threshold have dimension one, since a two-plane meets every hyperplane. Thus their top singular vectors exist, and the same transverse estimates hold.
+\clearpage
+\section{Nonsymmetric and nonlinear damping}
+Let $F$ map a real Hilbert input space to $\mathcal H$, locally Bochner square integrably, and set $H=FF^*$. Consider
+\[
+ x'=-F f(t,F^*x),\qquad
+ \langle y,f(t,y)\rangle\ge m\|y\|^2,\qquad \|f(t,y)\|\le M\|y\|,
+ \qquad m>0 .
+\]
+Assume strong measurability in time and uniform Lipschitz continuity in $y$. These conditions ensure finite-time well-posedness in both directions. This includes nonsymmetric matrix gains whose symmetric part is bounded below by $mI$ and whose norm is bounded by $M$.
+
+\begin{theorem}
+The nonlinear trajectory image modulo vanishing paths has the same closure as that of $z'=-Hz$. If the linear image has finite dimension, the images themselves agree. Strong decay and decay of the supremum of final-to-initial norm ratios over all nonzero starts are each equivalent to the corresponding linear property.
+\end{theorem}
+\begin{proof}
+For solutions $x,z$ on any interval let $X,Z$ be their respective squared-norm losses. Direct differentiation gives
+\[
+ \int |\langle x,z\rangle'|\le(M+1)\int\|F^*x\|\,\|F^*z\|
+ \le\frac{M+1}{2\sqrt m}\sqrt{XZ}.
+\]
+For equal starts this bounds $X+Z+\|x_{\rm end}-z_{\rm end}\|^2$ by $(M+1)\sqrt{XZ/m}$. The preceding late-start and window arguments apply verbatim in the supremum norm modulo vanishing paths. For the ratio test the supremum covers all amplitudes, and backward propagation through each fixed prefix increases norms by at most a finite factor by Gronwall.
+
+Suppose the linear image has dimension $d>0$ and choose solution columns $V$ with $V(t)^*V(t)\to I_d$ by polarization and orthonormalization at infinity. Every nonlinear class belongs to the closed linear image. To reach any prescribed coefficient $a\ne0$, start the nonlinear system at late $s$ with $x(s)=V(s)b$. Its coefficient is $\Psi_s(b)=\lim_{t\to\infty}V(t)^*x(t)$. The integral estimate applied to each fixed column gives uniform convergence on bounded $b$-sets, hence continuity, and
+\[
+ \|\Psi_s(b)-b\|\le o_{s\to\infty}(1)\|b\|
+\]
+by the vanishing tail losses of the columns. Thus $b\mapsto a+b-\Psi_s(b)$ maps the closed ball of radius $2\|a\|$ into itself for late $s$. Brouwer's theorem gives the desired starting coefficient. The zero class is automatic.
+\end{proof}
+
+\paragraph{Application to conservative motion with feedback.}
+For $x'=K(t)x-F f(t,F^*x)$ with locally integrable skew-adjoint bounded operators $K$, let $R'=KR$, $R(0)=I$. In coordinates $R^*x$ the preceding theorem applies with $R^*F$. Consequently the tests of \cite{E} in finite dimension use the transported masses $\int_{I_j} R^*FF^* R$. All norm conclusions survive the rotation. A vector limit in moving coordinates need not be a vector limit in the laboratory frame.
+\clearpage
+\section{Finite-power perturbations of a bounded regressor}
+In the next sections $F$ is a bounded measurable real $n\times p$ regressor. For any locally square-integrable regressor write $d(F)$ for the limiting Gram rank of $x'=-FF^Tx$ and $U_F$ for its propagator. All matrix norms are operator norms unless marked Frobenius. We use two facts from \cite{E}. An $L^2$ change of regressor preserves $d$, and the uniform distance to rank at least $k$ admits the moving-plane formula recalled below.
+
+Use ordinary time units $L_j=[j,j+1)$ and set $B_j=\int_{L_j} FF^T$. For orthogonal rank-$k$ projections $P_j$, $1\le k\le n$, put
+\[
+ Q_j=I-P_j,\qquad D_j=Q_jP_{j+1},\qquad
+ C_j(\tau)=Q_j(B_j+\tau^2 I)Q_j.
+\]
+The dagger denotes inversion on $\ran Q_j$ and zero on $\ran P_j$ for $\tau>0$. Write $P(t)=P_j$ on $L_j$. The identity $\|P_{j+1}-P_j\|=\|D_j\|$ follows by principal angles, since the ranks agree.
+
+\begin{theorem}\label{robfinite}
+For $2<q<\infty$, some $e\in L^q$ gives $d(F+e)\ge k$ if and only if there exist $P_j$ as above and positive $\tau_j$ with
+\begin{equation}\label{robweights}
+ PF\in L^q,\qquad \sum_j\tau_j^q<\infty,\qquad
+ \sum_j\tr\big(D_j^T C_j(\tau_j)^\dagger D_j\big)<\infty .
+\end{equation}
+Thus the $L^q$ distance to the set $d\ge k$ is zero or infinity. At $q=2$ the rank is invariant.
+\end{theorem}
+\begin{proof}
+For necessity put $G=F+e$ and $M_j=\int_{L_j}GG^T$. The masses $\tr M_j$ are uniformly bounded by H\"older's inequality. Take $k$ solution columns $X$ for $G$ with $X^TX\ge c^2 I$ for a constant $c>0$, possible since the limiting Gram rank is at least $k$. Set $X_j=X(j)$, $P_j=X_j X_j^\dagger$, with $X_j^\dagger$ the left Moore--Penrose inverse. Let $A_j=\int_{L_j}\|G^TX\|_F^2$. By the energy identity and Cauchy--Schwarz,
+\[
+ \sum_j A_j<\infty,\qquad
+ \sup_{L_j}\|X-X_j\|_F^2\le(\tr M_j) A_j .
+\]
+As $\|P_jG\|\le c^{-1}\|G^TX_j\|$, this gives $PG\in L^2$. Now $PF\in L^q$ by $\|PF\|\le\min(\|F\|_\infty,\|PG\|)+\|e\|$.
+
+Take $\tau_j=2^{-j}+\|e\|_{L^2(L_j)}$, so $\sum\tau_j^q<\infty$ and $M_j\le2(B_j+\tau_j^2 I)$. The displacement $Y_j=X_{j+1}-X_j=-\int_{L_j} GG^TX$ satisfies $Y_jY_j^T\le A_j M_j$ by Cauchy--Schwarz. As $D_j=Q_jY_jX_{j+1}^\dagger$, we have $D_jD_j^T\le 2c^{-2}A_j C_j(\tau_j)$. This proves necessity.
+\newpage
+For sufficiency we give a construction valid for any bounded positive sequence $\tau_j$ satisfying the last sum in \eqref{robweights}. Build $G_0=Q_j F+W$ on $L_j$ with
+\begin{equation}\label{robdither}
+ P_j W=0,\qquad \int_{L_j}G_0G_0^T=C_j(\tau_j),\qquad
+ \sup_{L_j}\|W^{(a)}\|\le c_a\tau_j\quad(a=0,1,\ldots).
+\end{equation}
+Indeed, use disjoint subintervals, one for each vector of an orthonormal basis of $\ran Q_j$. For each such vector put a scalar pulse times that vector into the first column of $W$. Use $n+1$ fixed smooth orthonormal bumps supported in the interior of the assigned subinterval, translated from the same templates for every $j$. Choose a unit linear combination orthogonal in $L^2$ to all $n$ entries of the first column of $Q_jF$, then multiply by $\tau_j$. This cancels the cross terms exactly. If $k=n$, take $W=0$.
+
+Start $x'=-G_0G_0^Tx$ at any integer $m$ from a unit vector in $\ran P_m$, and put $x_j=x(j)$. Uniformly in this choice,
+\[
+ \sum_{j\ge m}x_{j+1}^T C_j(\tau_j)x_{j+1}\le C .
+\]
+Indeed, if the trace mass is bounded by $M$, the oscillation from the right endpoint on a unit is at most $\sqrt M\,\|G_0^T x\|_{L^2(L_j)}$. Thus $\|G_0^T x_{j+1}\|_{L^2(L_j)}\le (1+M)\|G_0^T x\|_{L^2(L_j)}$. Now sum the energy losses.
+
+Write $a_j=\|D_j\|$ and $b_j^2=\tr(D_j^TC_j(\tau_j)^\dagger D_j)$. Then $a_j^2\le M b_j^2$. The component $P_j x$ stays constant during the unit. Splitting $y=x_{j+1}$ into $P_jy+Q_jy$ and expanding $|P_{j+1}y|^2$ gives
+\begin{align*}
+ |P_jx_j|^2-|P_{j+1}x_{j+1}|^2
+ &\le a_j^2+2|D_j^Ty|\\
+ &\le a_j^2+2b_j\sqrt{y^TC_j(\tau_j)y}.
+\end{align*}
+Cauchy--Schwarz makes the sum of these upper bounds uniformly small for late $m$. Every such unit start therefore retains squared norm at least $1/2$. Finite-time invertibility gives $d(G_0)\ge k$.
+
+Under \eqref{robweights} the change $G_0-F=-PF+W$ is in $L^q$. Any finite prefix of a regressor may be replaced without changing rank, so we can truncate this perturbation to an arbitrarily small tail. This proves the distance assertion.
+\end{proof}
+\paragraph{Eliminating the auxiliary weights.}
+For each $j$ take an orthonormal eigenbasis of $Q_jB_jQ_j$ on $\ran Q_j$. For each such vector $u$ denote the eigenvalue by $\mu$ and put $b=|D_j^Tu|$. Existence of the weights in \eqref{robweights} is equivalent to summability over all $j,u$ of
+\[
+ \min\{b^2/\mu,\ b^{2q/(q+2)}\},
+\]
+with the first term taken as infinity when $\mu=0$. Indeed, the minimum is bounded by $2b^2/(\mu+\tau_j^2)+\tau_j^q$, by splitting at $\mu=\tau_j^2$ and using Young's inequality. Conversely take $\tau_j$ to be the maximum of $2^{-j}$ and the values $b^{2/(q+2)}$ for which the second term wins. Both sums are then finite.
+\clearpage
+\section{Robustness against all vanishing changes}
+Write $\mathcal V$ for bounded measurable functions whose essential supremum on $[s,\infty)$ tends to zero as $s\to\infty$. Put $\rho_k(F)=\inf_{d(G)\ge k}\|G-F\|_\infty$. The moving-plane formula of \cite{E} identifies $\rho_k$ with the infimum of $r\ge0$ for which some rank-$k$ projections have
+\[
+ \sum_j\|P_{j+1}-P_j\|^2+\int_0^\infty (\|PF\|-r)_+^2<\infty.
+\]
+\begin{theorem}\label{robvanish}
+The following are equivalent.
+\begin{enumerate}
+\item $\rho_k(F)=0$.
+\item Some $e\in\mathcal V$ yields $d(F+e)\ge k$.
+\item Some rank-$k$ projections satisfy $\sum_j\|P_{j+1}-P_j\|^2<\infty$ and $PF\in L^2+\mathcal V$.
+\end{enumerate}
+In particular, GAS survives every vanishing change precisely when $\rho_1>0$.
+\end{theorem}
+\begin{proof}
+Keeping only a late tail of the change proves that the second condition implies the first. For the third implying the second, choose bounded $\tau_j>0$ decreasing to zero slowly enough that $\sum\|D_j\|^2/\tau_j^2<\infty$. For example use $1/l$ on successive stretches starting where the squared tail is at most $2^{-l}$. This gives the last sum in \eqref{robweights}. Construct $G_0$ by \eqref{robdither}. If $PF=R+V$ with $R\in L^2$, $V\in\mathcal V$, then $F+W-V=G_0+R$ retains rank at least $k$ by \cite{E}.
+
+Suppose now $\rho_k=0$. For $l\ge1$ take a sequence $P^{(l)}$ satisfying the formula with $r_l=2^{-l}$, and write $f_l=(\|P^{(l)}F\|-r_l)_+$. Splice sequence $l$ to $l+1$ on disjoint successive stretches $[m_l,m_l+N_l]$ of integer indices, $N_l=4^l$. Choose $m_l$ so late that each sequence has squared motion and squared excess integral on the tail bounded by $2^{-l}/N_l$. Between splices follow the respective sequence.
+
+Take orthonormal column frames $X,Y$ for the old plane at the left endpoint and the new plane at the right endpoint. Align by singular value decomposition so $X^TY\ge0$. At index $m_l+i$ project onto the range of $Z=(1-i/N_l)X+(i/N_l)Y$. Then $Z^TZ\ge I/2$, so adjacent projection differences are $O(1/N_l)$ by the projection formula. The total squared motion is finite.
+\newpage
+Throughout the splice each of the two original projections is within $2^{-l/2}$ of its respective endpoint by Cauchy--Schwarz. Thus at almost every time on the splice the interpolated projection satisfies
+\[
+ \|PF\|\le\sqrt2\,\|Z^TF\|
+ \le\sqrt2\left(r_l+\|F\|_\infty 2^{-l/2}+f_l+f_{l+1}\right).
+\]
+The excess terms on these stretches and the intervening pieces together have finite squared integral by the choice of tails. The remaining bound tends uniformly to zero. Clipping $PF$ to that vanishing bound and keeping the excess in $L^2$ proves the third condition. A finite prefix is immaterial.
+\end{proof}
+The $L^2$ summand allows thin spikes of fixed height. Even in dimension one, such spikes of summable lengths can give zero radius with $F\notin\mathcal V$.
+
+\subsection*{Smooth perturbations}
+\begin{cor}\label{robsmooth}
+Let $F\in C_b^{a+1}$, with bounded continuous derivatives through order $a+1$, $a\ge0$ an integer. If rank at least $k$ is attainable by a vanishing perturbation, it is attainable by $C^a$ perturbations with all derivatives through order $a$ tending to zero and arbitrarily small in supremum norm. The same holds for attainable $L^q$ changes, $2<q<\infty$, with the change also arbitrarily small in $L^q$.
+\end{cor}
+\begin{proof}
+Use the planes from Theorem~\ref{robvanish} or Theorem~\ref{robfinite}. Both have square-summable motion. On each unit replace $P_j$ by a smooth convex interpolation $S(t)$ between $P_j$ and $P_{j+1}$ using a fixed cutoff constant near the endpoints. Then $(S-P)F\in L^2\cap L^\infty$. The function $SF$ has bounded derivatives through order $a+1$ and belongs to $L^2+\mathcal V$ or $L^q$, respectively. Uniform continuity forces $SF\to0$, since otherwise disjoint intervals of fixed length would have norm bounded away from zero. All derivatives through order $a$ then tend to zero by repeated use of the first difference quotient with error bounded by the step size times a bound on the second derivative.
+
+Take $e=W-SF$ from the preceding constructions. All required derivatives of $W$ vanish at infinity by \eqref{robdither}, and $F+e$ differs from $G_0$ by an $L^2$ term. Hence the rank condition holds. Multiply $e$ by a translated smooth cutoff rising from zero to one on a late unit. Only the finite prefix changes, and the stated norms become arbitrarily small.
+\end{proof}
+\clearpage
+\section{Observation errors and applications}
+For measured output noise $w$ consider $x'=-FF^Tx+Fw$. The following duality test separates the effect of a matched input from changes to the homogeneous regressor.
+\begin{cor}\label{robnoise}
+Let $\mathcal X=L^q$ for $1\le q<\infty$, or $\mathcal X=\mathcal V$ with essential supremum norm and $q=\infty$. Every solution tends to zero for every $w\in\mathcal X$ if and only if the homogeneous equation has GAS and, for the conjugate exponent $q'$,
+\[
+ \sup_{t>0,\ |v|=1}\|F(\cdot)^T U_F(t,\cdot)^T v\|_{L^{q'}(0,t)}<\infty .
+\]
+\end{cor}
+\begin{proof}
+The expression is the supremum of the operator norms of the zero-start input-to-state maps at time $t$, by duality. For $\mathcal V$ the maximizing sign vector on $[0,t]$ may be extended by zero. Necessity follows by uniform boundedness since $\mathcal X$ is Banach, and $w=0$ gives GAS. Sufficiency follows from convergence on compactly supported inputs by GAS, then density.
+\end{proof}
+The $q=2$ bound is $1/\sqrt2$ by backward energy. For $q'=1$ the same bound criterion with an unspecified finite constant also characterizes bounded responses to every bounded input, without requiring GAS. Convergence for every bounded input is impossible since $w=F^T v$ maintains $x=v$.
+
+For a particular locally integrable persistent $w$ under GAS, set $t_0=0$ and choose successive $t_{i+1}\ge t_i+1$ with $\|U_F(t_{i+1},t_i)\|\le1/2$. Such times exist by finite dimensionality. Then every solution tends to zero exactly when
+\[
+ \sup_{t_i\le t\le t_{i+1}}\left|\int_{t_i}^t U_F(t,r)F(r)w(r)\dd r\right|\longrightarrow0.
+\]
+Necessity follows by subtracting the homogeneous response on each interval. Sufficiency follows by the scalar recursion $|x(t_{i+1})|\le|x(t_i)|/2+o(1)$ and contraction between endpoints.
+
+\paragraph{A sharp distinction for identification.}
+For $F=(\cos\theta,\sin\theta)^T$, $\theta=\sqrt{1+t}$, the homogeneous radius equals one by \cite{E}. Yet $w=-\theta'$ vanishes and belongs to every $L^q$, $q>2$, while the exact solution $x=(-\sin\theta,\cos\theta)^T$ has constant norm one. Keeping only an arbitrarily late tail of this noise still defeats convergence, since every solution on that tail approaches the displayed solution by GAS. Thus a large homogeneous radius can coexist with extreme sensitivity to small measurement errors.
+\clearpage
+\section{A perturbation threshold for subcritical springs}
+For a continuous $F$ with $\|F\|_\infty<1/2$, consider the matrix spring on $t\ge1$ with
+\[
+ K_F(t)=t^{-2}F(\log t)F(\log t)^T,\qquad x''+K_F x=0.
+\]
+Write $d_{\rm vel}$ for the rank of the limiting velocity Gram form on the space of solutions. The strict norm bound is a convenient condition ensuring the no-return hypothesis under small perturbations.
+\begin{cor}\label{robspring}
+Let $F\in C_b^{a+1}$ as in Corollary~\ref{robsmooth}. Within the displayed class of springs, $d_{\rm vel}\ge k$ can be achieved by arbitrarily small $C^a$ changes of $F$ vanishing with their derivatives through order $a$ precisely when $\rho_k(F)=0$. For $2<q<\infty$, it can be achieved by arbitrarily small $C^a$ changes also arbitrarily small in $L^q$ precisely under \eqref{robweights}.
+\end{cor}
+\begin{proof}
+If a nontrivial solution vanished at two times $s<b$, integration by parts would give
+\[
+ \int_s^b |x'|^2=\int_s^b x^TK_F x
+ \le \|F\|_\infty^2\int_s^b |x|^2/t^2
+ \le 4\|F\|_\infty^2\int_s^b |x'|^2,
+\]
+a contradiction. The last inequality follows by integrating $(|x|^2/t)'$ and applying Cauchy--Schwarz. This also holds for any sufficiently small uniform change of $F$. The spring correspondence recalled in \cite{E} therefore identifies $d_{\rm vel}$ with $d(F)$ for both laws. Necessity follows from Theorems~\ref{robvanish} and~\ref{robfinite}, and sufficiency from Corollary~\ref{robsmooth}.
+\end{proof}
+The perturbations here are measured on the factor in logarithmic time. In physical time the $q$th power cost of changing $F$ to $F+e$ is $\int_1^\infty\|e(\log t)\|^q\dd t/t$. No assertion of a radius in the unweighted stiffness norm is intended.
+
+\paragraph{A simple hierarchy.}
+For scalar $F(u)=c(1+u)^{-\beta}$ with $0<c<1/2$ and $0<\beta\le1/2$, the unperturbed spring has $d_{\rm vel}=0$ by divergence of $\int F^2$. The uniform radius to positive velocity rank is zero since $F$ vanishes. For finite $q>2$, \eqref{robweights} reduces to $F\in L^q$, or $q\beta>1$, because the only rank-one projection is the identity. At equality even an arbitrarily large change of finite $L^q$ norm cannot yield positive velocity rank within this class.
+\clearpage
+\section{Scope and comparisons}
+The elementary product test and the radius formula used in the second half are proved in \cite{E}. Relaxation of rank-one projections was studied earlier by Szwarc and \'Swiderski \cite{SS}. The comparison of a continuous signal with a half step on its integrated coefficient permits arbitrary changes of direction within the interval. Its optimal constant measures squared loss along the same starting vector, with no claim that the two final states coincide.
+
+For the adjacent-product estimate, compare the avalanche principle in \cite[Proposition 4.5]{DK}, which imposes a relation between the singular gap and alignment and gives an additive error proportional to chain length times a gap-dependent quantity. Here we hold the transverse bound fixed and estimate the logarithmic norm on the scale of the sum of pair losses. The gap may be weak, with a correspondingly large upper constant.
+
+For input stability with relaxed excitation compare \cite{EBO}. Our matched-input duality test is an application of uniform boundedness. The finite-$q$ and vanishing-regressor criteria concern changes to the coefficient itself. The smooth constructions impose decay of finitely many derivatives. They impose no strict frequency cutoff. The rotating example separates these questions even with one scalar observation.
+
+\begin{thebibliography}{9}
+\bibitem{E} Long Mathematics. \href{https://github.com/long-mathematics/aging-oscillators/blob/main/excitation.pdf}{When does every solution of a degenerate gradient flow decay?} Research draft (2026).
+\bibitem{SS} R. Szwarc and G. \'Swiderski. \href{https://doi.org/10.4064/sm216-3-3}{Kaczmarz algorithm with relaxation in Hilbert space}. Studia Math. 216 (2013), 237--243.
+\bibitem{DK} P. Duarte and S. Klein. \href{https://arxiv.org/abs/1507.02967}{The avalanche principle and other estimates on Grassmann manifolds}. arXiv:1507.02967.
+\bibitem{HST} F. Hante, M. Sigalotti and M. Tucsnak.
+\href{https://arxiv.org/abs/1108.4327}{On conditions for asymptotic stability of dissipative infinite-dimensional systems with intermittent damping}. arXiv:1108.4327.
+\bibitem{EBO} D. Efimov, N. Barabanov and R. Ortega.
+\href{https://doi.org/10.1002/acs.2997}{Robustness of linear time-varying systems with relaxed excitation}.
+Int. J. Adapt. Control Signal Process. 33 (2019), 1885--1900.
+\end{thebibliography}
+\noindent\small\emph{Status.} AI-assisted draft with internal adversarial review. No exhaustive priority claim or external refereeing is implied. The script \texttt{check\_loss.py} gives finite numerical checks.
+\end{document}

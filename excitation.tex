@@ -1,0 +1,482 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\ran}{\mathrm{ran}}
+\newcommand{\gas}{\mathrm{GAS}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{When does every solution of a degenerate gradient flow decay?\\[4pt]
+\large Interval Gramians, sharp perturbation classes and adaptive spectral tests}
+\author{Long Mathematics \quad $\cdot$ \quad Research draft}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a given locally integrable positive semidefinite matrix field, we characterize decay of every solution by a product of elementary contractions formed from interval integrals. We prove a divergence criterion in every dimension by selecting intervals that contract all but one direction and measuring the loss across adjacent pairs. The test also detects the entire limiting Gram rank. In the plane the intervals have fixed trace mass. In dimension at least three even arbitrarily growing prescribed finite look-ahead cannot suffice for a nonnegative local series. A prescribed additive change of regressor preserves stability for every background exactly when it has finite squared energy. We determine the optimal propagator Lipschitz constants. For each bounded regressor we also compute the exact $L^\infty$ distance to having at least $k$ surviving directions.
+\end{abstract}
+
+\section{A fixed-signal question}
+Let $H(t)=H(t)^T\ge0$ be locally integrable on the half-line. Consider
+\begin{equation}\label{flow}
+ x'=-H(t)x,\qquad H=FF^T .
+\end{equation}
+Here $F$ has size $n\times p$ with $p\ge1$. For a single regressor $F=\phi\in\R^n$ this is the equation in Remark R7 of Barabanov and Ortega \cite{BO}. We ask for nonuniform global asymptotic stability (GAS) of zero for this particular signal. Contraction already gives stability, so the issue is whether all solutions tend to zero. No uniformity in initial time is intended. Write $U(t,s)$ for the propagator. The order limit
+\[
+ G_s=\lim_{t\to\infty}U(t,s)^TU(t,s),\qquad d=\mathrm{rank}\,G_s
+\]
+exists by contraction. Its rank is independent of $s$ by finite-time invertibility. Thus GAS means $d=0$. If $\int_0^\infty\tr H<\infty$, then $d=n$ by the determinant formula.
+
+Otherwise use consecutive finite intervals $I_j=[t_j,t_{j+1}]$, starting at $t_0=0$, of unit trace mass. Such a partition exists by continuity of the indefinite integral. Flat portions cause no problem. Set
+\[
+ B_j=\int_{I_j}H(t)\dd t,\qquad 0\le B_j\le I,\qquad \tr B_j=1.
+\]
+Only these input matrices will be required. The elementary product in Section 2 yields the scalar divergence test in Section 4. Both require only a single forward pass. Sections 7 and 8 give a universal perturbation class and a separate, signal-dependent stability radius.
+\clearpage
+\section{Products of interval matrices}
+\begin{theorem}[Elementary product]\label{prod}
+Take $0<a\le h_j\le b<2$, put $C_j=I-h_jB_j$, and suppose all $C_j$ are invertible. Let $T_{m,N}=C_{N-1}\cdots C_m$. Then
+\[
+ d=\mathrm{rank}\lim_{N\to\infty}T_{0,N}^T T_{0,N},\qquad
+ \gas\quad\Longleftrightarrow\quad \lim_{N\to\infty}\|T_{0,N}\|=0 .
+\]
+In particular $h_j=1/2$ always works. More strongly, the sampled trajectories of \eqref{flow} and the sequences $z_{j+1}=C_j z_j$ coincide modulo sequences tending to zero, allowing a change of initial value. The same proof works with $\tr B_j\le1$ instead of equality for any partition with endpoints going to infinity.
+\end{theorem}
+
+\begin{proof}
+Let $x_j=x(t_j)$, $A_j=\int_{I_j}x^THx$, $D_j=z_j^TB_j z_j$, and $c=a(2-b)>0$. For tails starting at $m$,
+\[
+ 2\sum_{j\ge m}A_j\le |x_m|^2,\qquad
+ c\sum_{j\ge m}D_j\le |z_m|^2
+\]
+by the energy identity and $I-C_j^2\ge cB_j$. Cauchy--Schwarz gives $\sup_{I_j}|x-x_j|\le\sqrt{A_j}$, so $\|B_j^{1/2} x_{j+1}\|\le2\sqrt{A_j}$. Consequently
+\begin{align*}
+ |x_{j+1}^Tz_{j+1}-x_j^Tz_j|
+ &\le \left|\int_{I_j}x^TH z_j\right|+h_j|x_{j+1}^T B_j z_j|\\
+ &\le (1+2b)\sqrt{A_j D_j}.
+\end{align*}
+Every mixed product thus has a limit. Within each family this follows by polarization. On the sum of the two spaces take limiting inner products and quotient out sequences tending to zero. This is a finite dimensional inner product space.
+
+If a continuous trajectory class is orthogonal to the discrete family, start the discrete system at $m$ with a unit vector aligned with $x_m$ (arbitrary if zero). It extends backwards by invertibility. Summing the displayed bound gives
+$|x_m|\le(1+2b)(\sum_{j\ge m}A_j/c)^{1/2}\to0$.
+The converse follows by starting a unit continuous trajectory along $z_m$ and using the tail of $\sum D_j$. Thus the two images in the quotient have the same dimension. To check equality of the images, for each fixed $x$ subtract its orthogonal projection $z$ onto the discrete image. Pair $x-z$ with a late discrete unit start along $x_m-z_m$. The same bound applies to the $x$ term and the discrete--discrete increment is bounded by $2b\sqrt{D_j(z)D_j(\mathrm{test})}$ from $0\le I-C_j^2\le2bB_j$. Both tails tend to zero. Hence $x-z$ is null, proving equality. The quotient dimension is the rank of each limiting Gram form by its kernel.
+\end{proof}
+
+The product also tests vector convergence. All solutions have vector limits if and only if $T_{0,N}$ converges, since the within-interval oscillations vanish. Equal starting data need not yield equal limits.
+\clearpage
+\section{Step sizes and finite-interval costs}
+\begin{cor}[Universal positive step schedules]\label{steps}
+In dimension $n\ge2$, a prescribed sequence $h_j>0$ gives the zero-product test of Theorem~\ref{prod} from index zero for \emph{every} unit-mass signal if and only if
+\[
+ \inf_j h_j>0,\qquad h_j<1\quad\text{for every }j.
+\]
+\end{cor}
+\begin{proof}
+Sufficiency follows with $b=1$. All counterexamples below use diagonal $B_j$. Realize them by successively applying the coordinate unit regressors for durations equal to the diagonal entries in a unit interval. The continuous solution then decays exactly in coordinates with infinite cumulative mass.
+
+If infinitely many $h_i\ge1$, use $n$ of those indices, one per coordinate, placing mass $1/h_i$ on the designated coordinate and any remainder on another one. Use the second axis at every other index. The product becomes zero but the first continuous coordinate survives.
+
+Suppose there are finitely many such indices and at least one. If the remaining steps have finite sum, use nonsingular diagonal factors at exceptional indices (avoid a finite set of entries), and cycle through all axes on the tail. The continuous system decays while each discrete coordinate retains nonzero magnitude. If the remaining sum diverges, kill the first coordinate at one exceptional index as above. Divide the tail into successive finite groups each with sum of steps at least one, assigning each group to a single axis and cycling through axes $2,\ldots,n$. Their discrete factors contract to zero by $1-h\le e^{-h}$. The first continuous coordinate survives.
+
+Finally if every step is less than one but the infimum is zero, choose an infinite subsequence of finite step sum with infinite complement. Assign it to the first axis and cycle the complement through the remaining axes. This gives continuous GAS and a surviving discrete coordinate.
+\end{proof}
+
+\paragraph{A finite-interval check.}
+The following independent identity relates decay to a quadratic minimization. Fix an interval $[s,t]$, prescribe $w(s)=z$ and leave $w(t)$ free. Minimize
+\[
+ \int_s^t (w^THw+|h|^2)\dd r,\qquad w'=H^{1/2}h .
+\]
+If $M=U(t,s)^TU(t,s)$, the minimum is
+\[
+ z^T (I-M)(I+M)^{-1} z.
+\]
+Indeed solve $w'=-Hp$, $p'=-Hw$ with $p(t)=0$. Then $w+p$ evolves by $U$ and $w-p$ by its inverse transpose. Thus $p(s)=(I+M)^{-1}(I-M)z$. The control $h=-H^{1/2}p$ is optimal since the first variation vanishes by integration by parts and the remainder is nonnegative. Its cost follows by integrating $-(w^Tp)'$. No pointwise inverse of $H$ occurs.
+
+On each unit-mass block, prescribing an increment $\Delta$ costs at least $\Delta^TB_j^\dagger\Delta$ in control energy and requires $\Delta\in\ran B_j$. Equality is attained by $h=H^{1/2} B_j^\dagger\Delta$, by orthogonality. Also $\sup_{I_j}|w-w_j|^2\le\int_{I_j}|h|^2$. Thus replacing $w$ in the position cost by its left endpoint and minimizing over increments changes the optimum by at most a factor three in either direction. This connects the identity to the finite minimizations of \cite{speed}.
+\clearpage
+\section{A divergence test in every dimension}
+Use $C_j=I-B_j/2$ below. For a finite nonempty interval of indices $J=[m,N)$ put
+\[
+ T(J)=T_{m,N},\qquad D(J)=I-T(J)^TT(J).
+\]
+Write $\lambda_1\le\cdots\le\lambda_n$ for increasing eigenvalues, and $s_k$ for the sum of the first $k$. Here $D$ measures the loss of squared norm. Its eigenvalues lie in $[0,1]$.
+
+\begin{theorem}[Adaptive overlapping intervals]\label{adaptive}
+Fix $1\le k<n$. Starting at index zero, end a block $J_i$ as soon as
+\[
+ \lambda_{k+1}(D(J_i))\ge 1/4 ,
+\]
+then restart at the next index. If a block never ends, $d\ge k+1$. If infinitely many blocks end, $d\le k$ and
+\[
+ \boxed{\quad d<k\quad\Longleftrightarrow\quad
+ \sum_i s_k\big(D(J_i\cup J_{i+1})\big)=\infty.\quad}
+\]
+In particular for $k=1$ the series diverges precisely for GAS, taking an unfinished partition to give only finitely many terms. A single forward pass stores just the preceding and current block products for this test. Equivalently one may use the matrices of the original continuous flow on these blocks to prove a corresponding criterion, with stopping times and scores both computed from that flow.
+\end{theorem}
+
+The result uses no lower bound on the individual block eigenvalues of $B_j$. Products restart, so a vanishingly small global product need never be accumulated. The threshold $1/4$ can be any number strictly between zero and one, with the planar simplification below using $1/4$.
+
+\begin{lemma}[Loss across successive contractions]\label{pair}
+Let $A_i$ be invertible contractions of a fixed Euclidean space of dimension at least two with second largest singular value at most $\sqrt{1-\gamma}$, $0<\gamma<1$. Then
+\[
+ \|A_{N-1}\cdots A_0\|\longrightarrow0
+ \quad\Longleftrightarrow\quad
+ \sum_{i\ge0}(1-\|A_{i+1}A_i\|^2)=\infty .
+\]
+\end{lemma}
+\begin{proof}
+Write $e_i=1-\|A_{i+1}A_i\|^2$. If their sum diverges, one parity gives disjoint pairs with divergent loss, so submultiplicativity proves decay. Suppose instead the sum is finite. On a tail the top singular value $\sigma_i$ is simple since $\sigma_i^2\ge1-e_i$. Take unit right and left top vectors $v_i,u_i$ with $A_i v_i=\sigma_i u_i$, orienting successive pairs so that $u_i^T v_{i+1}\ge0$.
+
+For a maximizing unit vector $w$ of the pair, the losses in the two steps are nonnegative and sum to $e_i$. The gap therefore gives
+\[
+ |(I-v_i v_i^T)w|\le\sqrt{e_i/\gamma},\qquad
+ |(I-v_{i+1}v_{i+1}^T)A_i w|\le\sqrt{e_i/\gamma}.
+\]
+Since $|\sigma_i v_i^T w|\to1$, projecting $A_iw$ onto the complement of $v_{i+1}$ yields
+$\sin\angle(u_i,v_{i+1})\le 4\sqrt{e_i/\gamma}$ eventually.
+\newpage
+Start at late $m$ with $z_m=v_m$, and write $z_i=a_i v_i+r_i$ with $r_i\perp v_i$, $z_{i+1}=A_i z_i$. The loss inequality gives $\sum_{i\ge m}|r_i|^2\le1/\gamma$. Since $A_i r_i\perp u_i$ and the cosine is nonnegative,
+\[
+ |a_{i+1}-a_i|
+ \le 1-\sigma_i+\sin^2\angle(u_i,v_{i+1})
+       + |r_i|\sin\angle(u_i,v_{i+1}).
+\]
+The sum tends to zero as $m\to\infty$ by Cauchy--Schwarz and $1-\sigma_i\le e_i$. For a sufficiently late start the top coefficient stays above $1/2$. Invertibility extends this trajectory to index zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{adaptive}]
+If a block runs forever, the $(k+1)$st largest singular value of its successive products remains at least $\sqrt{3/4}$. The limiting Gram matrix for that tail has rank at least $k+1$. An invertible prefix preserves the rank by congruence.
+
+Otherwise write $P_i=T(J_i)$. Its $(k+1)$st largest singular value is at most $\sqrt{3/4}$. Therefore the $(k+1)$st exterior power of the product decays geometrically in block count, giving $d\le k$. Apply Lemma~\ref{pair} to $A_i=\bigwedge^k P_i$. Its second singular value is at most $\sqrt{3/4}$ since every singular product other than the leading one uses at least one factor beyond index $k$. The norm of the $k$th exterior power of the total product tends to zero precisely when $d<k$ by Theorem~\ref{prod}. It suffices to test block endpoints by contraction.
+
+For $D=D(J_i\cup J_{i+1})$ the pair loss is
+\[
+ 1-\prod_{l=1}^k(1-\lambda_l(D)),
+\]
+between $s_k(D)/k$ and $s_k(D)$. This proves the series test. The same argument applies directly to finite-time continuous contractions.
+\end{proof}
+
+\paragraph{Planar reduction.}
+For $n=2$, $k=1$, each single $B_j$ has largest eigenvalue at least $1/2$. Thus $\lambda_2(I-C_j^2)\ge7/16$ and each block has length one. For $B=B_j$, $E=B_{j+1}$, $C=I-B/2$, the double loss lies between $3/4$ and $1$ times $B+CEC$ in quadratic form order. For any vector $v$,
+\[
+ \big|\,|E^{1/2}Cv|-|E^{1/2}v|\,\big|\le |B^{1/2}v|/2 .
+\]
+Hence $B+CEC$ and $B+E$ bound each other within a factor two. We recover the planar condition
+\[
+ \gas\quad\Longleftrightarrow\quad
+ \sum_j\lambda_1(B_j+B_{j+1})=\infty .
+\]
+The planar conclusion assumes infinite total trace mass as throughout the interval tests.
+\clearpage
+\section{An alternative with only symmetric updates}
+One can eliminate all long products even inside the blocks. Given $J=[m,N)$ start with $Q=0$ and, reading $j=N-1,\ldots,m$, perform
+\begin{equation}\label{ricc}
+ Q\ \leftarrow\ B_j+Q(I+B_j Q)^{-1}.
+\end{equation}
+Call the final matrix $Q(J)$. The inverse exists even for singular blocks. Indeed the second summand equals
+$Q^{1/2}(I+Q^{1/2}B_j Q^{1/2})^{-1}Q^{1/2}$
+using the old $Q$. This is the discrete minimum in Section 3. Indeed, minimize
+\[
+ z^TB_jz+|h|^2+(z+B_j^{1/2}h)^T Q(z+B_j^{1/2}h)
+\]
+over $h$ by completing the square. The range constraint for singular $B_j$ is automatic.
+
+\begin{cor}\label{sym}
+Theorem~\ref{adaptive} holds with $Q$ in place of $D$ in both the stopping rule and the score, keeping the threshold $1/4$.
+\end{cor}
+\begin{proof}
+For the continuous flow on $J$, write $M=U^TU$ for its endpoint Gram matrix. Section 3 gives
+\[
+ \tfrac13 (I-M)(I+M)^{-1}\le Q(J)\le 3(I-M)(I+M)^{-1}.
+\]
+Thus a completed block has $\lambda_{k+1}(I-M)\ge1/12$. On an unfinished block, $\lambda_{k+1}(Q)<1/4$ implies the $(k+1)$st largest eigenvalue of $M$ exceeds $1/7$ by the left inequality. This ensures rank at least $k+1$ on an infinite unfinished block. For pairs the same comparison bounds $Q$ between $(I-M)/6$ and $3(I-M)$. Apply the exterior-power proof to the continuous maps with gap $1/12$.
+\end{proof}
+In the plane $Q$ for one step is $B$, and for two steps it lies between $B+E/2$ and $B+E$. The symmetric version trades the one-pass product rule for backward minimization over finite windows. Both tests are asymptotic. A long wait for the next completed block does not certify that it will never occur.
+
+\paragraph{Why the second direction must be controlled.}
+Two successive diagonal blocks may each eliminate only one coordinate. In three dimensions their combined smallest loss can remain zero forever while long products die in every direction. The stopping rule waits until a block has at most one direction with small loss for the GAS test. For rank $k$ it waits until the corresponding statement is true on $k$-dimensional volumes. The next theorem gives a limitation on any attempt to assign the windows in advance.
+\clearpage
+\section{The obstruction to predetermined windows}
+\begin{theorem}\label{no}
+Let $1\le k\le n-2$. For any prescribed finite integers $g(j)\ge j$, no sequence of finite nonnegative functions $f_j$ can characterize $d<k$ by
+\[
+ \sum_{j=0}^\infty f_j(B_j,\ldots,B_{g(j)})=\infty
+\]
+on all unit trace sequences. This holds already on diagonal rank-one blocks, and also on the class of positive definite blocks. In particular no such test characterizes GAS for $n\ge3$.
+\end{theorem}
+\begin{proof}
+Use the first $r=n-k+1\ge3$ coordinate projectors as an alphabet. Cycle through them in constant runs $[a_l,a_{l+1})$ where $a_0=0$, $a_1=1$ and
+\[
+ a_{l+2}>\max\{a_{l+1},\ g(j):0\le j<a_{l+1}\}.
+\]
+Every inspected word meets at most two runs. All $r$ axes get infinite mass, so $d=n-r=k-1$. For each of the finitely many pairs of letters, form a comparison sequence by replacing every other letter by the first letter of that pair. Each comparison has $d\ge n-2\ge k$. Its series must converge. At each index the original word agrees with a comparison word at that same index. Hence its summand is bounded by the sum of the corresponding comparison summands. This contradicts divergence. For positive definite blocks replace every letter $P$ at index $j$ in all sequences by $(1-\epsilon_j)P+\epsilon_j I/n$, with $0<\epsilon_j<1$ summable. Local agreement and all ranks are unchanged. Diagonal blocks can be realized with a single unit regressor by time sharing within each interval.
+\end{proof}
+
+\paragraph{Sharp dimension boundary.}
+At $k=n-1$ the stopping rule already fires on single blocks if its threshold is taken below $1/n-1/(4n^2)$, since the largest eigenvalue of $B_j$ is at least $1/n$. The same two-step comparison as in the planar case gives the raw test $\sum_j s_{n-1}(B_j+B_{j+1})=\infty$ for $d<n-1$. The impossibility concerns predetermined finite look-ahead with the start index going to infinity. It does not exclude history-dependent summaries or signed sums with cancellations.
+
+\paragraph{A check against a known example.}
+Barabanov and Ortega \cite[Proposition 7 and Appendix D]{BO} cycle three coordinate axes in runs of lengths $3^l$ for each triple. Every axis is excited infinitely often, so the elementary product goes to zero. Adjacent single steps see at most two axes. Our adaptive test ends each block once two distinct axes have appeared. It detects decay. The general obstruction above lets the run lengths depend on an arbitrary proposed horizon.
+\clearpage
+\section{Which changes of regressor preserve stability?}
+All perturbations here are deterministic. For a regressor $F$ denote its propagator by $U_F$. Say that two families have the same asymptotic classes if every trajectory of either is within $o(1)$ of some trajectory of the other as time tends to infinity. This permits different initial states.
+\begin{theorem}[Sharp universal additive class]\label{rob}
+For locally square-integrable matrix regressors of the same size,
+\[
+ \sup_{t\ge s}\|U_F(t,s)-U_G(t,s)\|
+ \le \sqrt{\mathrm e/2}\left(\int_s^\infty\|F-G\|^2\dd r\right)^{1/2}.
+\]
+The norm is the Euclidean operator norm. The constant is optimal for $n,p\ge2$. Theorem~\ref{single} sharpens it otherwise. Finite squared distance implies equality of the asymptotic classes, hence equal rank and the same GAS verdict.
+
+For any prescribed locally square-integrable $n\times p$ perturbation $e$ ($p\ge1$), the following statements are equivalent.
+\begin{enumerate}
+\item $e\in L^2(0,\infty)$.
+\item For every locally square-integrable $n\times p$ background $\phi$, the regressors $\phi$ and $\phi+e$ have the same GAS verdict.
+\end{enumerate}
+If $e$ is bounded one may restrict the backgrounds to bounded regressors. For each $e\notin L^2$ the verdict can be changed in either direction by a choice of background.
+\end{theorem}
+\begin{proof}
+Fix unit vectors $v,w$, set $x(r)=U_F(r,s)v$, $y(r)=U_G(t,r)^Tw$. Then $|x|,|y|\le1$ and
+\[
+ \int_s^t |F^T x|^2\le\tfrac12,\qquad
+ \int_s^t |G^T y|^2\le\tfrac12,
+\]
+since $x'=-FF^Tx$ and $y'=GG^T y$. Integrate $(y^Tx)'$ using
+$GG^T-FF^T=(G-F)F^T+G(G-F)^T$. This gives the estimate with $\sqrt2$ by Cauchy--Schwarz. We sharpen the constant below.
+
+For finite squared distance, start the second system at time $s$ at the first trajectory's current state. The uniform error on the tail tends to zero as $s\to\infty$. Each such trajectory extends back to zero. In the quotient of bounded continuous paths modulo paths vanishing at infinity the norm is the limsup norm (use continuous cutoffs). The image of the second system is finite dimensional and therefore closed, so the first trajectory's class belongs to it. Reverse roles. Dimension equals the limiting Gram rank by the definition of its kernel.
+
+For necessity take $e\notin L^2$. In dimension one use the backgrounds $0$ and $-e$ by direct integration. For $n\ge2$, pair consecutive intervals of unit $e$-energy (Frobenius norm squared, equivalent for integrability). On infinitely many first halves of pairs a fixed coordinate direction $v$ has $\int |e^Tv|^2\ge1/n$ by pigeonhole. Put $\phi=0$ on each first half. On each second half choose $\phi\perp v$ with Gramian $64n(I-vv^T)$ by time sharing a transverse basis in its first column. If $e$ is bounded, each half has length at least $1/\|\,\|e\|_F\,\|_\infty^2$, giving bounded $\phi$.
+\newpage
+The background fixes $v$. On a selected pair take any unit $z=av+b$ with $b\perp v$. If $|b|\le 1/(4\sqrt n)$, on the first half
+\[
+ \|(\phi+e)^Tz\|_2\ge |a|/\sqrt n-|b|\ge1/(2\sqrt n).
+\]
+Otherwise on the second half the norm is at least $8\sqrt n|b|-1>1$. Thus each selected pair has Gramian at least $I/(4n)$ and uniformly bounded trace. This forces GAS. On any interval of trace mass $M$ a solution starting at $z$ obeys
+\[
+ \left\|H^{1/2}z\right\|_{L^2}\le(1+M)\left\|H^{1/2}x\right\|_{L^2}
+\]
+by the oscillation estimate with factor $\sqrt M$. Hence each selected pair contracts by a uniform factor. For the reverse change use $-(\phi+e)$ as background.
+\end{proof}
+
+\paragraph{Arbitrarily small changes.}
+Take $n=2$, $\phi=e_1$ and let $G$ point at angles $\pm\theta_j$ to $e_1$ for equal halves of unit $j$, with $\theta_j=\eta/\sqrt{j+1}$ and $0<\eta<1/2$. Both signals have norm one. The interval Gramians of $G$ are diagonal with entries $\cos^2\theta_j,\sin^2\theta_j$. Both series diverge, so $G$ gives GAS while $\phi$ does not. The perturbation tends to zero and has arbitrarily small $L^p$ norm for each $p>2$, including infinity, as $\eta\downarrow0$. The theorem concerns universal preservation. For an individual pair even a pointwise sign flip can be harmless.
+
+\paragraph{Blockwise version.}
+For uniformly bounded trace masses $B_j,\widetilde B_j$ on a common partition tending to infinity, the same asymptotic classes result if
+\[
+ \sum_j\min_{O^TO=I}\|B_j^{1/2}-\widetilde B_j^{1/2}O\|_F^2<\infty .
+\]
+Here $\|\cdot\|_F$ is Frobenius norm. Indeed replace each coefficient by its constant average on the interval. To justify replacement, the discrete finite-energy argument of \cite[Theorem 3]{speed} identifies the classes from the masses alone. Equivalently, pair one trajectory of each system as in Theorem~\ref{prod}. Their endpoint mixed product increments are bounded by $C\sqrt{A_j\widetilde A_j}$ by writing the changes one at a time and estimating endpoint position costs with the common mass. The same orthogonal projection argument gives equality, and within-block oscillations vanish. For the averaged flows use the displayed square roots divided by the square root of interval length, choosing the minimizing orthogonal factor independently on each block. Theorem~\ref{rob} now applies.
+\clearpage
+\subsection*{The optimal matrix constant}
+Write $\mathrm e=\exp(1)$. Here we prove the constant in Theorem~\ref{rob} and its optimality for matrix regressors. Use the forward and backward unit-start solutions $x,y$ from its proof. The scalar multiplying $\|F-G\|$ in the pointwise estimate of $|(y^Tx)'|$ is
+\[
+ K=|y|\,|F^T x|+|x|\,|G^T y|.
+\]
+We show $\int_s^t K^2\le\mathrm e/2$. Put $u=-\log|x|^2$, $v=-\log|y|^2$, $h=u+v$, $w=u-v$. These are absolutely continuous on the finite interval by invertibility. We have $u'\ge0$, $v'\le0$, $h\ge|w|$ and
+\[
+ K^2=\tfrac12 e^{-h}\left(w'+\sqrt{(w')^2-(h')^2}\right).
+\]
+Define $L(w)=\frac12\sinh q$ where $w=q-\tanh(q/2)$. The latter is an increasing bijection with derivative $\cosh q/(1+\cosh q)$. Hence
+\[
+ L'(w)=\tfrac12+\sqrt{\tfrac14+L(w)^2},\qquad
+ |L(w)|\le\tfrac14\exp(1+|w|).
+\]
+As $w'\ge |h'|$, Cauchy--Schwarz applied to $(h',\sqrt{(w')^2-(h')^2})$ and $(L,1/2)$ gives
+\[
+ \frac{d}{dr}\left(e^{-h}L(w)\right)
+ = e^{-h}(L'(w)w'-L(w)h')\ \ge\ K^2 .
+\]
+The primitive on the left has absolute value at most $\mathrm e/4$. Integration followed by Cauchy--Schwarz proves the asserted bound.
+
+For sharpness take $[-R,R]$ (translate time if needed), $p(r)=(1+e^{-r})^{-1}$ and $F=2^{-1/2}\operatorname{diag}(p,1-p)$. Use $G=F$ initially, with forward start $e_1$ and backward terminal vector $e_2$. Then $K=|x||y|/\sqrt2$. Since a primitive of $p^2$ is $\log(1+e^r)-p(r)$,
+\[
+ |x(r)|^2|y(r)|^2=\mathrm e\,p'(r)\exp\!\big(2[\log(1+e^{-R})-p(-R)]\big).
+\]
+Thus $\int_{-R}^R K^2\to\mathrm e/2$. Let $S$ swap the two coordinates and change $G$ to $F+\delta K S$, with $K$ fixed from the unperturbed paths. The derivative at zero of the $(2,1)$ entry of $U_G(R,-R)$ is
+\[
+ -\int_{-R}^R y^T K(SF^T+FS^T)x\dd r=-\int_{-R}^R K^2\dd r
+\]
+by variation of constants. The $L^2$ size of the change is $|\delta|\|K\|_2$. First send $\delta\to0$, then $R\to\infty$, extending both regressors by zero. This attains the bound in the limit. Padding by zeros covers all $n,p\ge2$. The next theorem treats a single column.
+\clearpage
+\subsection*{The optimal single-regressor constant}
+\begin{theorem}\label{single}
+For $p=1$, $n\ge2$ the best constant in Theorem~\ref{rob} is $\sqrt{\max_{0<z<1} J(z)}\simeq1.0081624$, where
+\[
+ D=\frac{1+z+\sqrt{(1-z)^2+z}}2,\qquad
+ J(z)=D(1-z)+\frac z4\log\frac{D-z}{D-1}.
+\]
+For $n=1$ and any $p$ the best constant is $\sqrt{2/\mathrm e}$.
+\end{theorem}
+\begin{proof}
+In dimension one differentiate $\exp(-\|F\|_{L^2(s,t)}^2)$ and maximize $2r\exp(-r^2)$. Otherwise, for a single column take the derivative at $F$ in a direction $E$. On a finite interval this follows by variation of constants, since the coefficient is polynomial in the perturbation parameter in $L^1$. A uniform derivative bound gives the global Lipschitz bound by integration along the segment between the two signals.
+
+Take unit endpoint vectors and forward and backward paths $x,y$ for this same $F$. The derivative paired with those endpoints is $-\int E^T V$, where $V=(F^T x)y+(F^T y)x$. Put $a=|x|^2$, $b=|y|^2$, $c=x^T y$ (constant), $z=c^2$, $A=-a'$, $B=b'$. Then $A,B\ge0$, $ab\ge z$ and
+\[
+ |V|^2\le (bA+aB)/2+\sqrt{zAB}.
+\]
+Extend the path $(a,b)$ to start at $(1,z)$ and end at $(z,1)$ by vertical and horizontal segments. These add nonnegative cost. On the extended path the first term integrates to $\int aB$ since the endpoint products coincide. For $0<z<1$,
+\[
+ \sqrt{zAB}\le (D-a)B+\frac{zA}{4(D-a)}.
+\]
+Integration gives $\int |V|^2\le J(z)$. At $z=0$ use $\int aB\le1$, and $z=1$ forces zero loss. The continuous endpoint values are $1,0$. The identity $(D-1)(D-z)=z/4$ gives $J'=1-2D+\frac14\log((D-z)/(D-1))$. Since $D$ increases strictly and the ratio decreases, the unique zero gives the maximum.
+
+To attain the bound in the limit take $a=1-r$, $b=D-z/(4(D-a))$, $0<r<1-z$. This gives equality in the last inequality and joins the stated endpoints. Strict concavity puts $b$ above the chord $1+z-a\ge z/a$ in the interior. On a compact interior subinterval prescribe the Gram matrix of $X=[x\ y]$ with diagonal $a,b$ and off-diagonal $\sqrt z$. Start with this Gram matrix in the plane. Solve
+\[
+ f=\sqrt{A/2},\quad g=\sqrt{B/2},\qquad
+ F=X^{-T}(f,g)^T,\qquad X'=F(-f,g).
+\]
+Differentiation preserves the prescribed Gram evolution. Its uniform positive lower bound ensures continuation on the subinterval. Thus $x,y$ obey the required equations with positive scalar projections $f,g$, giving equality also in the first bound. Normalize their starting and terminal vectors respectively to unit length, keeping $F$ fixed. These two scale factors tend to one as the subinterval exhausts the interior. Taking $E$ proportional to the resulting $V$ proves sharpness by differentiation. Embed the plane in higher dimensions.
+\end{proof}
+\clearpage
+\section{The exact uniform perturbation radius}
+For a bounded measurable $n\times p$ regressor $F$ let $d(F)$ denote the limiting Gram rank. In the next result the intervals are ordinary time units $L_j=[j,j+1)$, with no rescaling. All matrix norms without a subscript are operator norms. Define
+\[
+ \rho_k(F)=\inf\{\|F-G\|_{L^\infty}: d(G)\ge k\},\qquad 1\le k\le n.
+\]
+In particular $\rho_1$ is the distance to failure of GAS under arbitrary measurable changes of the regressor of the same size.
+\begin{theorem}[Moving subspace formula]\label{radius}
+The value $\rho_k(F)$ is the infimum of $r\ge0$ for which there exist orthogonal rank-$k$ projections $P_j$ satisfying
+\begin{equation}\label{tube}
+ \sum_{j\ge0}\left(\|P_{j+1}-P_j\|^2+
+ \int_{L_j} (\|P_jF(t)\|-r)_+^2\dd t\right)<\infty .
+\end{equation}
+Here $a_+=\max(a,0)$. In particular this characterizes open balls about $F$ throughout which every signal gives GAS. The formula makes no assertion about attainment.
+\end{theorem}
+\begin{proof}
+First take $G$ at distance at most $r$ with $d(G)\ge k$. Choose $k$ solution columns $X$ whose limiting Gram matrix is positive definite. Their least singular value is bounded below by some $c>0$ throughout. With $X_j=X(j)$, let $P_j$ project onto its range. Then
+\[
+ \sum_j \sup_{t\in L_j}\|X(t)-X_j\|_F^2
+ \le \|G\|_\infty^2\int_0^\infty\|G^T X\|_F^2<\infty
+\]
+by the differential equation and energy identity. It follows that $\sum_j\int_{L_j}\|G^TX_j\|^2<\infty$. We have
+$\|P_jG\|\le c^{-1}\|G^TX_j\|$ and
+$\|(I-P_{j+1})P_j\|\le c^{-1}\|X_{j+1}-X_j\|$.
+The same bound holds with the indices interchanged. Decomposing the difference of projections into these two cross terms and using $(\|P_j F\|-r)_+\le\|P_jG\|$ proves \eqref{tube}.
+
+Conversely suppose \eqref{tube} holds. On $L_j$ put $R=P_j F$, $A=(I-P_j)F$. Fix $\epsilon>0$. We first build a regressor $G_0=A+W$ with $\|W\|_\infty\le\epsilon$, valued columnwise in the transverse space, and
+\[
+ \int_{L_j}G_0G_0^T\dd t\ \ge\ \beta(I-P_j)
+\]
+with $\beta>0$ independent of $j$. If $k=n$, take $W=0$. Otherwise split $L_j$ into $n-k$ equal parts. In the first column of $W$ use $\epsilon$ times a different transverse orthonormal basis vector on each part, alternating its sign rapidly on equal subintervals. The other columns are zero.
+\newpage
+Then $\int WW^T=\epsilon^2(I-P_j)/(n-k)$ on the unit. The cross integral against $A$ tends to zero as the alternation frequency increases, by approximation of its entries by step functions in $L^1$. All terms are transverse. Choose the frequency separately on each unit to obtain $\beta=\epsilon^2/(2(n-k))$.
+
+We claim $d(G_0)\ge k$. For a solution $x$ started at a late integer $m$ from any unit vector in $\ran P_m$, put $x_j=x(j)$. The projection $P_j x$ is constant on $L_j$. The interval estimate in the proof of Theorem~\ref{rob} and the uniform mass bound give
+\[
+ \sum_{j\ge m}|(I-P_j)x_j|^2\le C,\qquad
+ \sum_{j\ge m}|(I-P_j)x_{j+1}|^2\le C,
+\]
+with $C$ independent of $m$ and the start. The second inequality also follows from contraction on the transverse space. Write $a_j=\|P_{j+1}-P_j\|$. Since $|x_{j+1}|\le1$,
+\begin{align*}
+ |P_j x_j|^2-|P_{j+1}x_{j+1}|^2
+ &= |(I-P_{j+1})x_{j+1}|^2-|(I-P_j)x_{j+1}|^2\\
+ &\le 2a_j |(I-P_j)x_{j+1}|+a_j^2 .
+\end{align*}
+The sum of the upper bounds is at most $2\sqrt{C\sum_{j\ge m}a_j^2}+\sum_{j\ge m}a_j^2$, which tends to zero. Thus all unit starts in the same $k$-plane retain squared norm at least $1/2$ for large enough $m$. This proves the rank claim by finite-time invertibility.
+
+Finally restore the excess
+\[
+ G=G_0+\left(1-\frac{r}{\|R\|}\right)_+ R,
+\]
+with zero added where $R=0$. This correction has finite squared energy by \eqref{tube}, so Theorem~\ref{rob} preserves $d(G_0)$. Since $\|G-F\|_\infty\le r+\epsilon$, taking the infimum proves the formula.
+\end{proof}
+
+\paragraph{Why the small transverse perturbation matters.}
+A regressor orthogonal to a moving plane need not transport a solution along it. The added oscillation ensures enough contraction transverse to that plane on every unit. Its amplitude can be arbitrarily small since only a positive lower bound depending on $\epsilon$ is required. The formula uses no bandwidth or smoothness constraint on perturbations.
+\clearpage
+\section{Two regimes of uniform robustness}
+\begin{cor}[A rotating unit regressor]\label{rotation}
+Let $F=(\cos\theta,\sin\theta)^T$ with $\theta(t)=(1+t)^\alpha$, $0<\alpha<1$. Then
+\[
+ \rho_1(F)=
+ \begin{cases}0&0<\alpha<1/2,\\1&1/2\le\alpha<1.\end{cases}
+\]
+In the first case the original flow already fails GAS. In the second every perturbation of essential supremum strictly below one preserves GAS. Neither regime has persistent excitation on a fixed time horizon.
+\end{cor}
+\begin{proof}
+For $\alpha<1/2$, $\int_0^\infty |\theta'|^2<\infty$. Freeze the angle at the left endpoint of each unit. The change is in $L^2$ by Cauchy--Schwarz. For the frozen signal the planar summands are $1-|\cos(\theta(j+1)-\theta(j))|$, with finite sum. Apply Theorem~\ref{rob}.
+
+Take $\alpha\ge1/2$. Suppose \eqref{tube} holds with $k=1$, $r<1$. Divide time into successive full turns $[b_l,b_{l+1})$ with $\theta(b_l)=2\pi l$ for $l\ge1$. Write $N_l=b_{l+1}-b_l\asymp l^{1/\alpha-1}$. The angular speed is comparable to $1/N_l$ throughout each turn. Put $m_l=\lfloor b_l\rfloor$ and $\delta=(1-r)/4$. For any fixed line, the projection of $F$ onto it has norm above $r+2\delta$ on a set of length at least $c_r N_l$ in that turn. Use the line of $P_{m_l}$. If every $P_j$ on units meeting the turn differs from it by at most $\delta$, the excess integral there is at least $c_r\delta^2 N_l$. This is impossible on sufficiently late turns. Hence
+\[
+ \sum_{j=m_l}^{m_{l+1}-1}\|P_{j+1}-P_j\|^2
+ \ge \delta^2/(m_{l+1}-m_l).
+\]
+The lower bounds sum to infinity, with logarithmic divergence at $\alpha=1/2$. Thus $\rho_1\ge1$, and $G=0$ gives equality. The angular variation on every fixed-length interval tends to zero, precluding a uniform positive Gramian lower bound.
+\end{proof}
+\paragraph{Zero radius with GAS.}
+The alternating small-angle signal in Section 7 has GAS and radius zero. Replacing any sufficiently late tail by the constant first coordinate gives a non-GAS signal with arbitrarily small uniform change. These examples separate ordinary GAS, positive uniform regressor radius and persistent excitation.
+\clearpage
+\section{Disturbances and the spring application}
+\begin{cor}[Matched and direct inputs]
+Suppose \eqref{flow} has GAS. Every solution of
+\[
+ x'=-FF^T x+Fw+f+Ex
+\]
+tends to zero when $w\in L^2$, $f\in L^1$ and $\|E\|\in L^1$. The matched input has sharp universal zero-state gain $1/\sqrt2$ from $L^2$ to $L^\infty$ for $f=E=0$. These energy and absolute-integrability conditions are sharp as universal envelope guarantees.
+\end{cor}
+\begin{proof}
+By the backward energy estimate in Theorem~\ref{rob},
+\[
+ \left|\int_s^t U_F(t,r)F(r)w(r)\dd r\right|
+ \le 2^{-1/2}\|w\|_{L^2(s,t)}.
+\]
+In fact the integral operator at fixed $t$ times its adjoint equals $(I-U_F(t,s)U_F(t,s)^T)/2$ by differentiation. The scalar $F=1$ attains the limiting gain as $t-s\to\infty$. The direct term is bounded by $\|f\|_{L^1(s,t)}$. Variation of constants and Gronwall now bound $x$ uniformly, making $Ex$ integrable. Split the representation at a late $s$. The state at $s$ decays under the nominal flow, and the input tails are uniformly small.
+
+For every scalar locally square-integrable $w\notin L^2$, take $F=w$. The nominal flow has GAS while the matched input maintains $x=1$. For any locally integrable nonnegative $g$ of infinite integral, $F=\sqrt g$ gives GAS, yet either $f=g$ or $E=g$ alone maintains $x=1$.
+\end{proof}
+In an estimator using a measured regressor $G=F+e$ and output $F^T\theta+w$, the error $\hat\theta-\theta$ for the gradient update has nominal coefficient $-GG^T$ and matched input $w-e^T\theta$ for constant $\theta$. Hence nominal GAS for $F$ and $e,w\in L^2$ suffice for convergence. A positive uniform radius controls the homogeneous part. A bounded measurement error can still induce bias.
+
+\paragraph{Transfer to aging springs.}
+For continuous symmetric $K(t)\ge0$ on $[s,\infty)$, $s>0$, assume no nonzero solution of $x''+Kx=0$ with $x(s)=0$ has a subsequent vector zero. By \cite[Theorem 3]{speed}, velocities in logarithmic time share their asymptotic classes with the flow for $H(u)=t^2 K(t)$, $u=\log t$. For divergent trace first moment use $B_j=\int_{I_j}t K(t)\dd t$ in physical time with trace one to test the entire velocity rank. For finite trace first moment the rank is full. For two such springs,
+$\int_s^\infty t\|K^{1/2}-\widetilde K^{1/2}\|^2\dd t<\infty$
+preserves those classes by Theorem~\ref{rob}. Both springs must satisfy the no-return assumption. The unrestricted radius of Section 8 permits changes that need not preserve this assumption.
+\clearpage
+\section{Scope and prior work}
+Barabanov and Ortega \cite[Remark R7]{BO} asked for necessary and sufficient conditions for GAS, with particular interest in robustness for identification. The elementary product and the adaptive divergence test answer the fixed-signal question for locally square-integrable regressors. The results give mathematical tests on an infinite input. A finite initial segment cannot certify an unrestricted tail. Indeed it can always be followed by zero excitation or by periodic cycling through all coordinate axes.
+
+Theorem 1.5 of the preprint by Chitour, Mason and Prandi \cite{CMP} gives a sharp guarantee for a class satisfying generalized persistent excitation bounds. The authors explicitly distinguish the question for one signal. Efimov, Barabanov and Ortega \cite{EBO} study input stability under relaxed excitation. Here Theorems~\ref{rob} and~\ref{radius} concern changes of the regressor itself. They do not provide uniform rates, robustness to arbitrary bounded observation errors or a result for general feedback interconnections.
+
+Praly's report \cite{P} is an important precursor as described by \cite[footnote 4]{BO}. In particular, the positive-radius side of Corollary~\ref{rotation} also follows from the earlier sufficient excitation test. On each full turn a perturbation of size $r<1$ leaves every direction with integrated squared projection at least $c_r N_l$, by the same angular fraction estimate. Total mass is $O(N_l)$, and $\sum_l 1/N_l$ diverges. We use this example to illustrate the radius.
+
+For rank-one projectors, relaxation independence under nonsingular steps separated from zero and two already follows from Szwarc and \'Swiderski \cite[Corollary 3.4]{SS}. Their counterexample also treats relaxation approaching zero. Theorem~\ref{prod} allows mixing of arbitrary directions inside each interval and identifies entire asymptotic classes. The pair argument has a geometric antecedent in the avalanche principle \cite{DK}. Here summable pair losses suffice with any fixed transverse gap.
+
+Stability radii for time-varying linear systems have a substantial literature, including \cite{HIP}. Theorem~\ref{radius} uses structured changes to a factor $F$, with a rank condition for nonuniform decay. The square-root alignment in Section 7 is the standard Bures--Wasserstein formula \cite{BJL}.
+
+The companion draft \cite{speed} already gives a finite-energy characterization, the planar series and a finite-interval minimization test in general dimension. The present proofs derive an elementary product and the higher-dimensional series independently of the spring correspondence. The obstruction concerns nonnegative scores of prescribed finite windows only. Our sharpness claims concern the step schedules, perturbation classes and radii stated above. The propagator constant depends on the number of rows and columns.
+
+\paragraph{Reproducibility.}
+The accompanying \texttt{check\_excitation.py} compares the continuous minimum with a backward Riccati integration, checks singular and noncommuting blocks and reconstructs the near-extremizers for both sharp matrix and single-column bounds. Centered differences of the original propagators give ratios about $1.1658219$ and $1.0081468$ respectively on truncated intervals. These are finite checks. The proofs establish the limiting assertions.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{BO} N. Barabanov and R. Ortega.
+\href{https://doi.org/10.1016/j.sysconle.2017.09.005}{On global asymptotic stability of $\dot x=-\phi(t)\phi^\top(t)x$ with $\phi$ not persistently exciting}.
+\emph{Systems \& Control Letters} 109 (2017), 24--29.
+\bibitem{CMP} Y. Chitour, P. Mason and D. Prandi.
+\href{https://arxiv.org/abs/2006.02935}{Worst exponential decay rate for degenerate gradient flows subject to persistent excitation}.
+arXiv:2006.02935v1. Published in \emph{SIAM J. Control Optim.} (2021). \href{https://doi.org/10.1137/20M1343427}{doi:10.1137/20M1343427}.
+\bibitem{EBO} D. Efimov, N. Barabanov and R. Ortega.
+\href{https://doi.org/10.1002/acs.2997}{Robustness of linear time-varying systems with relaxed excitation}.
+\emph{Int. J. Adapt. Control Signal Process.} 33 (2019), 1885--1900.
+\bibitem{speed} Long Mathematics.
+\href{https://github.com/long-mathematics/aging-oscillators/blob/f98f82881eea9b5da9d5ad686555510fa91f43ea/speed-and-direction.pdf}{Speed and direction in systems of aging springs}.
+Research draft, 2026.
+\bibitem{P} L. Praly. \href{https://hal.science/hal-01423048}{Convergence of the gradient algorithm for linear regression models in the continuous and discrete-time cases}. HAL-01423048. Cited via the discussion in \cite{BO}.
+\bibitem{SS} R. Szwarc and G. \'Swiderski. \href{https://doi.org/10.4064/sm216-3-3}{Kaczmarz algorithm with relaxation in Hilbert space}. Studia Math. 216 (2013), 237--243.
+\bibitem{DK} P. Duarte and S. Klein. \href{https://arxiv.org/abs/1507.02967}{The avalanche principle and other estimates on Grassmann manifolds}. arXiv:1507.02967.
+\bibitem{HIP} D. Hinrichsen, A. Ilchmann and A. J. Pritchard.
+\href{https://doi.org/10.1016/0022-0396(89)90132-0}{Robustness of stability of time-varying linear systems}. J. Differential Equations 82 (1989), 219--250.
+\bibitem{BJL} R. Bhatia, T. Jain and Y. Lim.
+\href{https://arxiv.org/abs/1712.01504}{On the Bures--Wasserstein distance between positive definite matrices}. arXiv:1712.01504.
+\end{thebibliography}
+\smallskip
+\noindent\small\emph{Status.} AI-assisted research draft, internally checked. No external refereeing or exhaustive priority claim is implied.
+\end{document}
