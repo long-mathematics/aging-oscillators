@@ -10,9 +10,19 @@ $$
 
 The stiffness $\omega(t)^2$ decreases with time. When it decays fast enough, oscillations end and the mass approaches rest or drifts away. The surprising part is what happens just before the motion settles into that final behavior.
 
+Give two springs the same launch from equilibrium at unit velocity, with stiffness $(1+t/Z)^{-4}$. A smaller $Z$ means faster aging. Watch the dashed equilibrium line and the two highlighted crossing times.
+
+![Two spring masses and their displacement curves on the same clock. The slower-aging spring crosses three times, ending at 52.23. The faster-aging spring crosses twice, ending at 70.29.](figures/last-crossings.svg)
+
+The orange mass crosses **more often**. The teal mass crosses **later**. The pale curves show the full paths, and the dots move with the masses. Both paths come from the exact solution
+
+$$
+x(t)=(1+t/Z)\sin\left(\frac{t}{1+t/Z}\right).
+$$
+
 ## A tiny change with a large effect
 
-Start two springs at equilibrium with unit velocity. Give each the stiffness profile $(1+t/Z)^{-4}$. Set the first time scale to $Z_0=2\lambda$. The second spring weakens much more slowly, on a scale proportional to $\lambda^2$.
+How large can the delay get? Keep the same stiffness profile and launch, but now set the first time scale to $Z_0=2\lambda$. The second spring weakens much more slowly, on a scale proportional to $\lambda^2$.
 
 ![Last-zero time ratio just above resonance. The unlocked pair crosses the equal-time line, while the locked pair stays near 0.083.](figures/reversal.svg)
 
@@ -88,6 +98,10 @@ Imagine three pairs of coupled springs. At every instant all three pairs have ex
 
 In the middle example, **every fixed projection changes sign infinitely often**. An observer following one coordinate sees endless crossings even as the system moves steadily farther away.
 
+![A turning velocity vector approaches the unit circle. Its speed approaches one while its horizontal component crosses zero four times.](figures/turning-velocity.svg)
+
+The teal arrow is **velocity**. Its length settles near one while its tip circles the origin. The gold shadow on the horizontal axis gives the signed component plotted on the right. This is an exact solution of the middle system. To fit two turns on screen, the animation advances the angle $\theta=\log\log\log t$ uniformly, starting at $\theta=2$.
+
 [Speed and direction](speed-and-direction.pdf) gives a test for how many independent motions retain speed. For a planar system with positive definite stiffness and no late returns, there is a simple test when the integral above diverges. Divide the remaining time into intervals that each contribute one unit to that integral. Integrate the time-weighted stiffness matrix over each overlapping pair of intervals. If the smaller eigenvalues of those matrices have finite sum, one independent motion retains speed. If the sum diverges, every speed tends to zero.
 
 ### Following strongly coupled motion
@@ -123,6 +137,10 @@ The first and last 100 units are identical in both experiments. Changing the ord
 
 **Which errors matter?** For a bounded regressor, stability survives every perturbation that vanishes at infinity exactly when there is a positive uniform margin to failure. Measurement noise can behave very differently. A unit regressor rotating through angle $\sqrt{1+t}$ tolerates every uniform regressor change of size strictly below one, yet vanishing observation noise can keep the estimation error at unit length forever.
 
+![Estimation errors under the same rotating measurement. The clean error spirals inward. With fading noise the error keeps circling at unit length.](figures/fading-noise.svg)
+
+Both errors start at the same point. The dashed line shows the rotating measurement direction. On the right the noise $w(t)=-1/(2\sqrt{1+t})$ keeps the error perpendicular to that line. The bars show magnitudes on a common scale from zero to one. The animation covers two turns at a constant angular pace. [Exact solution and noise criterion](loss.pdf)
+
 ## Beyond the basic spring
 
 For a class of aging laws with a logarithmic correction, the discrepancy of the sampled phases decays at least as fast as a fixed negative power of the sample size. For power-law tails the frequency of reversals depends on the mean reciprocal of the normalized last-zero time. At one critical decay rate the final zeros instead follow an Airy profile.
@@ -147,6 +165,8 @@ These are AI-assisted research drafts. The audit notes give proof checks, litera
 <details>
 <summary>Reproduce the calculations and figures</summary>
 
+The [animation generator](animations.py) writes self-contained SVGs with a static view for reduced-motion preferences. It checks the spring paths and the noise-driven trajectory against direct integration. The spring illustrations were inspired by [Arnaldo González-Rodríguez](https://x.com/Arnaldo_AGITF/status/1250543477558894592) and [Steven Strogatz](https://x.com/stevenstrogatz/status/2136309230173061578). See also [Strogatz’s lecture on the aging spring](https://www.youtube.com/watch?v=0aOGndPFnEU).
+
 Use Python 3.10 or newer with NumPy, SciPy, mpmath, SymPy and Matplotlib. Run without optimization so assertions remain active. The first command uses only the standard library.
 
 ~~~sh
@@ -161,6 +181,7 @@ python check_excitation.py
 python check_loss.py
 python figures.py
 python reversal_figure.py
+python animations.py
 ~~~
 
 Compile each LaTeX source twice with pdfLaTeX, or run the following from the repository root.
