@@ -69,7 +69,7 @@ A coupled system can move steadily away from the origin while one of its coordin
 For a continuous symmetric positive definite stiffness matrix $K(t)$, the following condition is exact.
 
 $$
-\int_0^\infty t\,\operatorname{tr}K(t)\,dt<\infty.
+\int_0^\infty t \mathrm{tr}(K(t)) \mathrm{d}t < \infty.
 $$
 
 It guarantees that every sufficiently late launch from the origin with nonzero velocity moves strictly farther away and approaches a nonzero velocity. Conversely, that escape property forces the integral to be finite. The same condition lets us prescribe any final resting position. The springs can be strongly coupled, and their normal modes can rotate over time.
