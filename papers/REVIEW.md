@@ -84,6 +84,14 @@ Theorem 1 gives observability for thick sets of disk centers with spanning norma
 
 Paper IX is a repository preprint. The internal audit found no blocking issue in the stated partial results. No human verification, formal proof or external peer review is claimed.
 
+## X. Schrödinger observation after deletions of linear volume growth
+
+[Paper X](X.pdf) · [Adversarial audit and prior work](../AUDIT-DELETIONS.md) · [Checks](../check_deletions.py)
+
+The comparison is uniform in matrix size when the volume removed from a working detector grows at most linearly with cube side. The proof extracts a frequency ball using bilinear restriction, chooses a Gaussian separately on each spatial box and controls overlap after translation. Time filtering preserves the observation interval. A periodic extension needs the deletion bound only at the selected scale. The unrestricted matrix minimum has a polynomial lower bound. A size-independent lower bound for arbitrary admissible masks remains open.
+
+Paper X is a repository preprint. The internal checks passed for the stated results. No human verification, formal proof or external review is claimed.
+
 ## Verification record for I–VI
 
 The literature check used publication records, journal and preprint searches, primary PDFs and the prior comparisons linked above. It covered near-threshold scattering and phase matching, Bessel endpoints, resonance statistics, differential Galois theory, matrix oscillation, adiabatic transport, excitation tests, projection products and perturbations. Some comparisons rely on abstracts or secondary reports. In particular the Karnakov–Mur–Popov attribution follows Liverts and Barnea and the Praly attribution follows Barabanov and Ortega. No claim of an exhaustive priority search is made.

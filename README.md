@@ -203,6 +203,22 @@ The theorem requires a fixed segment length and a positive fraction of eligible 
 
 [Proofs and reductions](papers/IX.pdf) · [Audit and prior work](AUDIT-SLICES.md) · [Matrix and Fourier checks](check_slices.py)
 
+### How much of a detector can disappear?
+
+Imagine a working detector spread across the plane. Erase an entire strip of fixed width, stretching to infinity. You can also punch a dense collection of tiny holes of finite total area through what remains. **Every observation time that worked before still works.** The cost can increase.
+
+[Paper X](papers/X.pdf) proves this in every dimension $d\ge2$ whenever the volume erased in each cube of side $r\ge1$ is at most $Ar$, for a fixed $A$. The comparison even works for an individual wave. A wave that becomes invisible to a thick detector cannot be hiding most of its mass in a single tube of fixed width.
+
+For the finite matrices, suppose the original least eigenvalue is at least $b>0$ and the replacement keeps the required fraction of each unit cell. If the same deletion bound holds up to the side $N$ of the torus, the new least eigenvalue is at least
+
+$$
+c(1+A)^{-C}.
+$$
+
+The constants are independent of $N$. With only the cell condition, the proof gives a lower bound that **decreases** as a power of $N$. The remaining challenge is a wave spread over many spatial regions and many frequencies at once.
+
+[Comparison theorem](papers/X.pdf) · [Audit and prior work](AUDIT-DELETIONS.md) · [Checks](check_deletions.py)
+
 ## Papers and proofs
 
 | Paper | What it explains | Files | Hexagon ID |
@@ -216,6 +232,7 @@ The theorem requires a fixed segment length and a positive fraction of eligible 
 | [VII. Moving windows and intermittent observation of the free Schrödinger equation](papers/VII.pdf) | Optimal timing for a detector, observability in all dimensions and decay of massless waves. | [TeX](papers/VII.tex) · [ZIP](papers/VII.zip) | 2612.07742 |
 | [VIII. Polynomial wave decay for measurable thick damping](papers/VIII.pdf) | Why a fixed volume fraction suffices even when the damped set has empty interior. | [TeX](papers/VIII.tex) · [ZIP](papers/VIII.zip) | Repository preprint |
 | [IX. Observing free Schrödinger waves through hyperplane slices](papers/IX.pdf) | When rough detectors give frequency-independent observation, and an exact finite test for general thickness. | [TeX](papers/IX.tex) · [ZIP](papers/IX.zip) | Repository preprint |
+| [X. Schrödinger observation after deletions of linear volume growth](papers/X.pdf) | How much of a detector can be removed while preserving observation at the same time. | [TeX](papers/X.tex) · [ZIP](papers/X.zip) | Repository preprint |
 
 [Proof checks, prior work and limitations](papers/REVIEW.md) · [File checksums](papers/SHA256SUMS)
 
@@ -241,6 +258,7 @@ python check_loss.py
 python check_observation.py
 python check_thick_waves.py
 python check_slices.py
+python check_deletions.py
 python figures.py
 python reversal_figure.py
 python animations.py

@@ -1,0 +1,595 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Schrodinger observation after deletions of linear volume growth},pdfauthor={Christopher D. Long}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Schr\"odinger observation after deletions\\of linear volume growth}
+\author{Christopher D. Long}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a uniform comparison for the least eigenvalues of finite
+free Schr\"odinger observation matrices. Suppose a reference detector
+has a fixed positive lower bound. A second detector retains a positive
+bound if it is thick and the part it misses of the reference has volume
+at most $Ar$ in every cube of side $1\le r\le N$ on the torus of side
+$N$, at frequencies up to a constant times $N$. The cost is polynomial
+in $1+A$. On Euclidean space the corresponding deletions at all scales
+preserve the set of observation times, without a separate thickness
+assumption. The proof combines bilinear restriction with a Gaussian
+frequency selection made separately in each spatial box.
+We also give a polynomial bound for unrestricted matrices and a
+necessary dispersion property of any sequence witnessing failure of
+uniformity. Positivity of the unrestricted infimum remains open.
+\end{abstract}
+\noindent\small\textbf{MSC 2020.} 35Q41, 93B07, 42B10.\par\normalsize
+
+\section{A comparison uniform in matrix size}
+Fix $d\ge2$ and $T>0$. Write $U(t)=e^{it\Delta}$ and
+$\OO_I(S,f)=\int_I\norm{\ind_S U(t)f}_2^2\,dt$.
+For Lebesgue measure on the flat torus of integer side $N$, use
+$p_j=2\pi j/N$, $|j|_\infty\le N^2$, and write
+\[
+ M_N(S)_{jk}=N^{-d}\int_S e^{i(p_k-p_j)\cdot x}dx
+       \int_0^T e^{-it(|p_k|^2-|p_j|^2)}dt .
+\]
+All sets are measurable. Call $S$ admissible if in every integer
+unit cell it has volume at least $\eta$, where $0<\eta\le1$.
+Use periodic extensions when testing cubes, always axis parallel.
+In Paper IX \cite[Theorem 5]{IX} the minimum $m_N$ over masks selecting
+$\lceil\eta N^d\rceil$ pixels of side $1/N$ per cell converges to the
+worst Euclidean observation bound for admissible sets.
+
+\begin{thm}\label{result}
+Fix $0<b\le T$. If $M_N(D)\ge bI$, $S$ is admissible and
+\begin{equation}\label{linear}
+ |(D\setminus S)\cap Q_r|\le Ar \qquad(1\le r\le N)
+\end{equation}
+for every cube $Q_r$ of side $r$, then
+\[
+ M_N(S)\ge c(1+A)^{-C} I .
+\]
+Here $c,C>0$ depend only on $d,T,\eta,b$.
+Without a reference detector, every admissible $S$ satisfies
+$M_N(S)\ge c'(1+N)^{-C'}I$ with constants depending only on $d,T,\eta$.
+\end{thm}
+
+For example, start with the same small cube in each cell, or any
+reference with one ball of fixed radius per cell \cite{VII}.
+The Euclidean bound transfers to its torus by the envelope argument
+below. Arbitrarily rearrange pixels in cells along one row, retaining
+admissibility. One can additionally delete pixels throughout the other
+cells as long as \eqref{linear} and admissibility hold. At side $N$ the
+budget permits order $N^{d+1}$ deleted pixels. The intermediate scales
+are essential to the hypothesis. With half coverage, one can start
+with the first half of each cell in coordinate one on even grids, then
+exchange the two halves on that row. Exchanging them everywhere instead
+gives $N^d/2$ deleted volume in a period, far outside the fixed budget.
+Both the original and fully exchanged stripes have a uniform bound.
+
+\begin{thm}\label{euclid}
+On $\R^d$ assume $\OO_{[0,T]}(D,f)\ge b\norm f_2^2$ for all $f$
+and \eqref{linear} for every $r\ge1$. Then $S$ is observable in the
+same time. If $S$ is $(L,\gamma)$-thick, meaning that
+$|S\cap Q_L|\ge\gamma L^d$ in every such cube, the lower bound is
+$c(1+A)^{-C}$ with $c,C$ depending only on $d,T,b,L,\gamma$.
+In particular changes of linear volume growth in symmetric difference
+preserve the entire set of positive observation times.
+\end{thm}
+
+Thickness in the qualitative statement follows automatically.
+Indeed a unit Gaussian and its translates have uniformly small
+integrated tails outside sufficiently large cubes centered at the
+launch point, and bounded space-time amplitude on $[0,T]$.
+Hence $D$ has a fixed positive fraction in every such cube of one
+fixed size, as in the necessity argument of \cite{MP}. Tiling gives
+a lower fraction on all sufficiently large cubes. The deleted fraction
+is at most $Ar^{1-d}$. This gives thickness of $S$, possibly with
+parameters depending on $A$.
+
+Taking $D=\R^d$ permits an infinite cylinder of fixed cross section
+together with a dense open deletion of finite volume. One can even
+ensure that $S$ has no disks in any orientation as in \cite{IX}:
+include in the deletion, in each unit cell, open dense coordinate
+slabs in every coordinate with summable total volume over the cells,
+and include all cell boundaries. Every hyperplane disk either lies
+in the boundaries or has a piece in a cell on which one coordinate
+varies over an interval. An open subpiece is lost in either case.
+
+\paragraph{Precedents.}
+Compare the finite-complement result of Wang, Wang and Zhang
+\cite{WWZ}, periodic measurable observation in the plane
+\cite{LM}, shrinking-scale thickness \cite{LY}, the geometric control
+results of \cite{GJM} and \cite{GK}, and rough observability on fixed
+tori \cite{BZ}. These impose different conditions. In particular
+\cite[p.~4, Question 1]{GK} concerns uniformly continuous weights.
+We use the bilinear restriction theory of \cite{Tao} in the precise
+local graph form of \cite[Theorem A.1]{FLS}. Weighted extension
+estimates related to tube concentration are studied for instance in
+\cite{CIW}. The question here is whether a large mass on the deleted
+set forces a detectable part of the wave to survive.
+
+\section{Concentration in a set of volume comparable to the radius}
+The following estimate is on $\R^d$ with unitary Fourier transform
+of phase $-ix\cdot\xi$. Put $n=d-1$. Fix
+\[
+ \frac{n+3}{n+1}<q<\frac{n+2}{n},\qquad
+ a=(n+2)/q-n>0.
+\]
+For functions $g$ write $m(g)=\sup_k\norm{\widehat g}_{L^2(B(k,1))}$.
+\begin{lem}\label{inverse}
+Fix $W>0$. Let $R$ be sufficiently large in terms of $d,W$, and
+$\supp\widehat g\subset\{\,\big||\xi|^2-R^2\big|\le W\,\}$.
+If $|E|\le AR$, $A\ge1$, then for $1\le H\le R$,
+\begin{equation}\label{inversebound}
+ \int_E|g|^2\le C_W\left(
+ A^{1-1/q}H^{-a}\norm g_2^2+
+ A^{1/2}H^n m(g)\norm g_2\right).
+\end{equation}
+Constants may depend on $d,q$. For fixed $\delta>0$, a unit $g$
+with mass at least $\delta$ on $E$ thus has $m(g)\ge c(1+A)^{-C}$.
+\end{lem}
+\begin{proof}
+Partition into a bounded number of small rotated charts and use
+Cauchy--Schwarz over charts. On a chart write $\xi=(z,\xi_d)$,
+$\xi_d=\sqrt{R^2-|z|^2}+v$ with $|z|<\epsilon R$ and
+$|v|\le C W/R$. Write $g_Q$ for the part over a tangential dyadic
+cube $Q$ of side $\ell$ on the grid scaled by $R$.
+
+For nonadjacent cubes with adjacent parents (closures define adjacency),
+the bilinear graph estimate gives
+\begin{equation}\label{bil}
+ \norm{g_Q g_{Q'}}_q
+ \le C_W R^{1/q-1}\ell^{-a}\norm{g_Q}_2\norm{g_{Q'}}_2 .
+\end{equation}
+Indeed at radius one the graph estimate has factor
+$(\ell/R)^{n-(n+2)/q}$ by \cite[Theorem A.1]{FLS}, with graph phase
+$1-\sqrt{1-|z|^2}$ in normalized coordinates. The statement for two
+inputs follows by putting their disjoint Fourier pieces into one
+function. Scaling tangential frequency by $R$ and all physical
+variables inversely costs $R^{n-d/q}$ for the product with $L^2$
+inputs. The result is $R^{1/q}\ell^{-a}$ for graph slices.
+The independent vertical offsets only modulate each slice. Minkowski
+and Cauchy--Schwarz in the two offsets cost $C W/R$ by Plancherel,
+giving \eqref{bil}.
+
+Expand the \emph{square} $g^2$ on the chart. Starting with a coarse
+grid where all occupied cubes touch, subdivide touching pairs until
+the side is in $[H,2H)$, setting aside each pair as soon as it ceases
+to touch. For the separated pairs integrate the absolute products
+on $E$ by H\"older and \eqref{bil}. At each scale each cube has
+boundedly many partners, so summing costs at most
+$C_W A^{1-1/q}\norm g_2^2\sum_{\ell\ge H}\ell^{-a}$ on the dyadic grid.
+
+For the remaining touching pairs, the Fourier supports of
+$g_Qg_{Q'}$ have bounded overlap since their tangential projections
+lie in $Q+Q'$ with $Q,Q'$ neighbors. Also
+\[
+ \norm{g_Q}_\infty\le C_W (H^n/R)^{1/2}\norm{g_Q}_2,
+ \qquad \norm{g_Q}_2\le C_W H^{n/2}m(g).
+\]
+The first uses Fourier volume, the second a covering by unit balls
+of a bounded-slope graph with bounded vertical thickness.
+By Plancherel the $L^2$ norm of the sum of the remaining products
+is at most $C_W R^{-1/2}H^n m(g)\norm g_2$. Multiply by $|E|^{1/2}$.
+This proves \eqref{inversebound} since $|g^2|=|g|^2$.
+Using conjugated products would invalidate the overlap argument.
+
+Choose $H$ a sufficiently large fixed power of $1+A$ times a constant
+so the first term costs at most $\delta/2$. If $H>R$ use a cover
+of the shell by $O_W((1+R)^n)$ unit balls instead. This proves the
+last assertion.
+\end{proof}
+
+\paragraph{Why the endpoint matters.}
+The linear Stein--Tomas estimate and H\"older alone give a bound
+of order $(|E|/R)^{2/(d+1)}$ on unit data for fixed $W$.
+This need not be small. Modulate a fixed normalized Schwartz profile
+$\varphi(x',x_d/R)/\sqrt R$ by $e^{iR x_d}$, taking the Fourier
+support of $\varphi$ in a sufficiently small ball. It lies in the
+shell and has fixed positive mass in a box of volume comparable to $R$.
+The lemma extracts a frequency ball instead of discarding this mass.
+
+\section{A separate frequency center in each spatial box}
+Fix a thick set $S$ with parameters $L,\gamma$, a time $\rho>0$,
+and a constant $B\ge1$. Work on $\R^d$. Let $f$ be Schwartz of
+norm one with
+\begin{equation}\label{quasi}
+ \norm{(-\Delta-\lambda)f}_2\le B,\qquad
+ R=\sqrt{\max(1,\lambda)},\qquad
+ e=\OO_{[-\rho,\rho]}(S,f) .
+\end{equation}
+We will use two bounds.
+\begin{lem}\label{box}
+There are $c,C>0$ depending only on the fixed parameters and dimension
+such that $e\ge c(1+R)^{-C}$. Suppose further that, for fixed
+$\delta>0$,
+\begin{equation}\label{capture}
+ \int_E|f|^2\ge\delta,\qquad
+ |E\cap Q_R|\le AR\quad\text{for every cube of side }R .
+\end{equation}
+Then $e\ge c_\delta(1+A)^{-C_\delta}$ independently of $R$.
+Only the single scale $R$ enters \eqref{capture}.
+\end{lem}
+
+\begin{proof}
+Fix $h>0$ sufficiently small that $dLh/2\le\gamma/2$.
+Let $G_k$ have symbol $\exp(-|\xi-k|^2/h^2)$. For any nonzero $v$
+the maximum of $\norm{G_k v}_2^2$ over $k$ is positive and attained,
+by continuity and decay. At a maximizing $k$ the Laplacian in $k$
+is nonpositive. Differentiation under the integral gives
+\[
+ \norm{(\nabla-ik)G_k v}_2^2
+ \le (dh^2/4)\norm{G_k v}_2^2.
+\]
+Consequently for any translate $S'$ of $S$,
+\begin{equation}\label{sampling}
+ \norm{\ind_{S'}G_k v}_2^2\ge(\gamma/2)\norm{G_k v}_2^2.
+\end{equation}
+Indeed average the squared modulus of $e^{-ik\cdot x}G_k v$
+over translations by the centered cube of side $L$.
+Thickness gives at least fraction $\gamma$, and the fundamental
+theorem of calculus and Cauchy--Schwarz bound the change in the
+integral by $\sqrt d L\norm{G_k v}_2\norm{(\nabla-ik)G_k v}_2$.
+This is the frequency selection in \cite{VIII} for a pure Gaussian.
+
+\paragraph{Transport inequality.}
+Take smooth real windows $\phi_j(x)=\phi(x/R-j)$, $j\in\Z^d$,
+with $\phi$ compactly supported and $\sum_j\phi_j^2=1$
+(normalize translates of a smooth bump positive on the unit cube).
+Select a subfamily $J$, with one carrier $k_j$, $|k_j|\le 2R$, for
+each member. Write $H_j=\phi_jG_{k_j}f$. Suppose that for every
+$|s|\le\rho$,
+\begin{equation}\label{sampled}
+ \sum_{j\in J}\int\ind_S(x+2sk_j)|H_j(x)|^2\,dx\ge u,\qquad 0<u\le1 .
+\end{equation}
+Then $e\ge c u^C$ provided the left side is at least a fixed positive
+fraction of $D_*=\sum_J\norm{H_j}_2^2$, uniformly in $s$.
+The constants may depend on that fraction. The same holds for one
+window identically one and any carrier.
+
+To prove this, write $\tau=h^{-2}$ and
+$P(s)=\tau/(\pi(\tau^2+s^2))$. For each $j,x$ use the bounded
+holomorphic function in the lower half-plane
+\[
+ F_j(z,x)=\phi_j(x)\left(\frac{-2i\tau}{z-i\tau}\right)^{d+1}
+ (2\pi)^{-d/2}\int e^{ix\cdot\xi-iz|\xi-k_j|^2}\widehat f(\xi)\,d\xi .
+\]
+At $-i\tau$ this is $H_j$. On the real line the Fourier integral
+including its normalization has modulus $|U(s)f(x+2sk_j)|$.
+Let $w_j(s,x)=\ind_{[-\rho,\rho]}(s)\ind_S(x+2sk_j)$ and
+$p_j(x)=\int w_j(s,x)P(s)\,ds$ (local notation).
+For $K>1$, the logarithmic submean inequality gives
+\[
+ |H_j(x)|^2 K^{p_j(x)}
+ \le\int |F_j(s,x)|^2 K^{w_j(s,x)}P(s)\,ds .
+\]
+Indeed apply the disk submean inequality to $\log(|F_j|^2+\epsilon)$
+after $z=-i\tau(1+\zeta)/(1-\zeta)$, pass to the boundary by
+bounded convergence, add $p_j\log K$, exponentiate using Jensen
+and let $\epsilon$ decrease to zero.
+
+The translated supports at fixed $s$ overlap at most
+$C(1+|s|)^d$ times since their original centers are $Rj$ and the
+displacements are at most $4R|s|$. The rational factor absorbs this
+growth even on the unobserved boundary. Integrate and sum, using
+Jensen with weights $|H_j|^2dx/D_*$ on the left. The mean of $p_j$
+is at least a fixed $\alpha>0$ by the fraction hypothesis and the
+Poisson mass of the interval. On the right change variables to
+$x+2sk_j$ before bounding overlap. Thus
+\[
+ u K^\alpha\le D_* K^\alpha\le C_0(1+K e).
+\]
+Taking $K=(2C_0/u)^{1/\alpha}$ with $C_0\ge1$ proves the assertion.
+For a single constant window the overlap is one.
+
+\paragraph{One carrier.}
+By \eqref{quasi}, at least three quarters of the Fourier mass lies in
+$\big||\xi|^2-\lambda\big|\le 2B$. This region is covered by
+$C_{B,h}(1+R)^{d-1}$ balls of radius $h$, by volume comparison after
+enlargement by $h$. Thus $\max_k\norm{G_k f}_2^2\ge c(1+R)^{1-d}$.
+Use \eqref{sampling} and the constant window. This proves the first bound.
+
+\paragraph{Extracting many local maxima.}
+Assume \eqref{capture}, enlarge $A$ to at least one, and put
+$v_j=\phi_j f$. The product rule and finite overlap give
+\[
+ \sum_j\norm{(-\Delta-\lambda)v_j}_2^2\le C_B
+\]
+since $\norm{\nabla f}_2^2\le R^2+B$ and the window derivatives of
+orders one and two cost $O(R^{-1})$ and $O(R^{-2})$.
+Choose fixed $B_1$ so the indices with residual larger than
+$B_1\norm{v_j}_2$ have total squared norm at most $\delta/4$.
+Also discard zeros and indices with $\int_E|v_j|^2<
+(\delta/2)\norm{v_j}_2^2$. The remaining indices have total squared
+norm at least $\delta/4$. We may assume $R$ exceeds an arbitrarily
+large fixed constant by the one-carrier bound.
+
+Normalize each remaining $v_j$ and truncate its Fourier transform
+to $\big||\xi|^2-R^2\big|\le W$, where $W$ is a sufficiently large
+constant depending on $B_1,\delta$. The discarded norm is at most
+$B_1/W$. Thus the truncation still has mass at least $\delta/8$
+on $E\cap\supp\phi_j$, a set of volume at most $C AR$.
+Lemma~\ref{inverse} gives for the truncated function a unit frequency ball
+with squared mass at least $c(1+A)^{-C}$. Restoring the discarded Fourier part cannot
+decrease this ball mass. For a maximizing $k_j$ it follows that
+\[
+ \norm{G_{k_j}v_j}_2^2\ge \mu\norm{v_j}_2^2,\qquad
+ \mu=c(1+A)^{-C},
+\]
+using the positive minimum Gaussian weight on the unit ball.
+For $|k|>2R$ the ratio is at most
+$C B_1^2 R^{-4}+\exp(-c_h R^2)$ by splitting at $|\xi|=3R/2$.
+Thus $|k_j|\le2R$ if $R$ exceeds a sufficiently large polynomial
+in $1+A$. Below that threshold the one-carrier bound suffices.
+
+\paragraph{Commuting the windows.}
+Use the retained indices as $J$. The convolution kernels of all
+$G_k$ are bounded in modulus by the same Gaussian $K_h$. Hence
+\[
+ \left(\sum_J\norm{\phi_jG_{k_j}f-G_{k_j}v_j}_2^2\right)^{1/2}
+ \le \int K_h(y)\sup_x
+ \left(\sum_j|\phi_j(x)-\phi_j(x-y)|^2\right)^{1/2}dy
+ \le C_h/R .
+\]
+The final bound follows by integrating the vector of gradients along
+the segment. By \eqref{sampling}, the vector $(G_{k_j}v_j)_J$ has
+norm at least $\sqrt{\mu\delta/4}$ and retains at least
+$\sqrt{\gamma/2}$ times its norm under the translated restrictions in
+\eqref{sampled}. If $C_h/R$ is at most half this last lower bound,
+the triangle inequality gives \eqref{sampled} with $u=c_\gamma\mu\delta$
+and a fixed fraction of $D_*$. Otherwise $R$ is again polynomially
+bounded in $1+A$. The transport inequality finishes the proof.
+\end{proof}
+
+\section{Filtering the original wave}
+We prove a stronger comparison, in which $D$ need only see the
+particular input under consideration. Write $\OO_T=\OO_{[0,T]}$.
+
+\begin{thm}\label{state}
+In either setting of Theorems~\ref{result} and \ref{euclid}, assume
+fixed thickness of $S$ (use $L=2,\gamma=\eta/2^d$ for admissibility)
+and the respective deletion bound. For any unit input $v$ in the
+specified space,
+\[
+ \OO_T(D,v)\ge b\quad\Longrightarrow\quad
+ \OO_T(S,v)\ge c(1+A)^{-C}.
+\]
+Constants have the same dependencies as before.
+\end{thm}
+
+\begin{proof}
+It suffices to use Schwartz data on $\R^d$ by density, using $b/2$
+in the approximation. Put $\epsilon=\OO_T(S,v)$ and suppose
+$\epsilon<b/4$. Then $E=D\setminus S$ captures at least $3b/4$.
+Take $\rho=b/32$, $I=[2\rho,T-2\rho]$, and a smooth function
+$\chi$ supported in $(-\rho,\rho)$ with $\norm\chi_2=1$. Form
+\[
+ v_\lambda=(2\pi)^{-1/2}\int \chi(t)e^{i\lambda t}U(t)v\,dt .
+\]
+In the matrix problem this stays inside the given frequency cutoff.
+Time Plancherel gives
+\begin{align*}
+ \int\norm{v_\lambda}_2^2d\lambda&=1,\qquad
+ \int\norm{(-\Delta-\lambda)v_\lambda}_2^2d\lambda=\norm{\chi'}_2^2,\\
+ \int\OO_J(F,v_\lambda)d\lambda
+ &=\int|\chi(t)|^2\OO_{J+t}(F,v)\,dt
+\end{align*}
+for any finite interval $J$ and set $F$. In particular with $J=I$,
+$F=E$ the result is at least $b/2$ since the loss in time is at most
+$4\rho$. With $J=[\rho,T-\rho]$, $F=S$ it is at most $\epsilon$.
+
+Under probability measure $\norm{v_\lambda}_2^2d\lambda$, normalize
+$v_\lambda$ to $w_\lambda$. The variable $\OO_I(E,w_\lambda)$
+lies in $[0,T]$ and is at least $b/4$ with probability at least
+$b/(4T)$. By Markov's inequality we can choose such a $\lambda$
+with residual norm at most a fixed $B=B(T,b)\ge1$ and
+$\OO_{[\rho,T-\rho]}(S,w_\lambda)\le C(T,b)\epsilon$:
+choose each exceptional probability below $b/(12T)$.
+The zero expectation case holds almost surely.
+Choose $s\in I$ with $\norm{\ind_E U(s)w_\lambda}_2^2\ge b/(4T)$.
+For $f=U(s)w_\lambda$ the residual is unchanged and the observation
+on $[-\rho,\rho]$ is at most $C(T,b)\epsilon$.
+In Euclidean space apply Lemma~\ref{box} immediately.
+
+\paragraph{Finite matrices.}
+The torus residual forces $\lambda\le 4\pi^2d N^2+B$, hence $R\le C N$.
+For $R>N$ cover a cube of side $R$ by boundedly many cubes of side $N$.
+Thus the periodic extension of $E$ satisfies \eqref{capture}'s
+volume bound with $C A$ at the required scale. We now transfer only
+the selected state, keeping $N,\lambda$ fixed.
+
+Write $f$ as its periodic polynomial, rescaled to have mean squared
+modulus one. Multiply by $g_M(x)=M^{-d/2}g(x/M)$ with $g$ Schwartz
+of norm one on $\R^d$. Against $|g_M|^2$ every bounded periodic
+function averages to its mean by tiling and Riemann sums. Thus
+$\norm{g_M f}_2\to1$ and its squared mass on the lifted $E$ tends
+to the original torus mass. The residual norm converges to the
+torus residual norm by the product rule since derivatives on the
+envelope cost $O_f(M^{-1})$. On mode $p$ the evolved envelope is
+$(U(t)g_M)(x-2tp)$ and differs in norm from $g_M$ by at most
+$|t|(M^{-2}\norm{\Delta g}_2+2|p|M^{-1}\norm{\nabla g}_2)$.
+Hence the integrated observation converges too, by the finite sum
+and periodic averaging. Apply Lemma~\ref{box} to normalized products
+with $B+1$ and mass threshold $b/(8T)$ and pass to the limit.
+This proves the comparison.
+
+For the unrestricted polynomial bound one can simply use $D$ the
+entire torus, $b=T$ and $A=N^{d-1}$. Alternatively the first bound
+in Lemma~\ref{box} suffices after filtering, without requiring
+anything of $E$. The matrix statements follow by testing unit
+coefficient vectors in the orthonormal mode basis.
+\end{proof}
+
+\section{What a counterexample would require}
+\begin{cor}\label{escape}
+Suppose a sequence of admissible masks $S_N$ and unit vectors $v_N$
+in the matrix spaces has $\OO_T(S_N,v_N)\to0$, possibly on a subsequence.
+Then, for each fixed $A<\infty$,
+\[
+ \sup_{\substack{F:\ |F\cap Q_r|\le Ar\\
+                \text{every }Q_r,\ 1\le r\le N}}
+ \OO_T(F,v_N)\ \longrightarrow\ 0 .
+\]
+The supremum allows the sets to depend on the vectors. The same
+conclusion holds for a sequence with common thickness in Euclidean
+space, testing all scales $r\ge1$.
+\end{cor}
+\begin{proof}
+Otherwise take $D=F$ along a subsequence with observation bounded
+below and apply Theorem~\ref{state}.
+\end{proof}
+
+There is a more localized obstruction. Filter a putative bad sequence
+as in the proof with $D$ the whole space, $b=T$. After the envelope
+transfer if needed, we have Euclidean unit states satisfying
+\eqref{quasi} with $e\to0$, common $B,\rho$ and common thickness.
+The first bound forces $R\to\infty$. The second gives, for each
+fixed $A$, vanishing mass at that instant on \emph{any} set occupying
+at most $AR$ in each $R$-cube. Even the sum
+$\sum_j m(\phi_j f)^2$ must tend to zero. Indeed if bounded below,
+the corresponding Gaussian maxima have sum bounded below.
+The sum over maximizers outside $2R$ tends to zero by the same
+Fourier tail estimate with the summed squared residual bound.
+On the remaining indices the commutator error tends to zero, so
+\eqref{sampled} and the transport inequality contradict $e\to0$.
+
+\paragraph{The gap.}
+A detector satisfying only the cell constraint can miss volume
+comparable to $R^d$ in every large box. In \eqref{inversebound} the
+factor $A^{1-1/q}$ then grows with $R$, forcing the separation
+threshold to grow as well. No fixed positive cap mass follows.
+The conclusion of Corollary~\ref{escape} alone holds even for
+constant waves on growing tori, which give good observation. A proof
+excluding simultaneous dispersion and small observation, or a
+construction achieving both, is still needed.
+
+\section{A test of the remaining dispersion scenario}
+One might hope that sufficiently spread Fourier mass forces the
+answer by itself. We give an exact transfer that limits such an
+argument. In this section a frequency ball is measured in the physical
+frequencies $p_j$, and its mass is the sum of squared orthonormal
+coefficients inside it.
+
+\begin{thm}\label{lift}
+Any side-$N$ matrix test in $d$ dimensions with a unit input lifts
+with identical observation in either of the following ways.
+\begin{enumerate}
+\item In $d+1$ dimensions, at side $M=N^6$, all frequencies have
+length at least $\pi M$, every unit frequency ball has mass at most
+$2/M$, and every set of volume at most $AM$ has mass at most
+$3^d A M^{1-2d/3}$ at every time.
+\item In $d+2$ dimensions, at side $M=N^2$, one can additionally
+require a common shift of all squared frequencies from the input.
+With $m=\lfloor\log_5 M\rfloor$, the lifted state has all frequencies
+of length at least $2\pi M/5$, mass at most $1/(2m+1)$ in every
+unit frequency ball, and at every time has mass at most
+$3^d(2m+1)A/M$ on \emph{every} set of volume at most $AM$.
+\end{enumerate}
+For exact pixel counts one can instead obtain observation no larger
+than the original.
+\end{thm}
+\begin{proof}
+Repeat the original state and mask periodically to side $M$,
+multiplying the state by $(N/M)^{d/2}$ for unit norm. Its original
+indices are multiplied by $M/N$, within the new cutoff. The evolution
+is unchanged apart from repetition and normalization. At every time
+Cauchy--Schwarz in the original mode basis bounds the new squared
+amplitude by $(2N^2+1)^d/M^d$.
+
+In the first case tensor with the normalized sum of the modes
+$e^{2\pi i j y}$ for $\lceil M/2\rceil\le j\le M$. Their physical
+frequencies are $2\pi$ apart and indices at most $M^2$.
+Each carries at most $2/M$ of the mass. Their joint squared
+amplitude at any time is at most one by Cauchy--Schwarz since
+there are at most $M$ modes on length $M$. The first factor has
+squared amplitude at most $3^d M^{-2d/3}$. Integrate over the
+exceptional set for the volume bound. The cylindrical detector gives
+the same observation by unitarity in the new variable.
+
+For the second case the first factor has squared amplitude at most
+$3^d$.
+
+Identify Gaussian integers with vectors in $\Z^2$. Take
+$z_j=(2+i)^j(2-i)^{2m-j}$ for $0\le j\le2m$.
+These have length $5^m$ and are distinct by unique factorization,
+since the two Gaussian primes are nonassociate.
+On the last two coordinates take the unit eigenfunction
+\[
+ P(y)=\frac{1}{M\sqrt{2m+1}}\sum_{j=0}^{2m}e^{2\pi i z_j\cdot y}.
+\]
+Its indices $Mz_j$ obey the cutoff. Distinct physical frequencies
+are separated by at least $2\pi$. The product of the initial state
+with $P$ has the asserted frequency properties. The time evolution
+of $P$ changes only its phase, so a cylindrical detector gives exactly
+the original integral. The squared amplitude of the product is bounded
+by $3^d(2m+1)/M^2$, proving the volume assertion.
+In both cases all old pixels align with the finer grid. Their product with the
+added directions covers at least fraction $\eta$ in each cell.
+Trimming surplus pixels gives the last assertion.
+\end{proof}
+
+Thus failure would persist one dimension higher even with the three
+restrictions in the first construction.
+Conversely, a proof uniform in matrix size for this restricted class
+in dimension $d+1$ would suffice in dimension $d$. This tests global
+frequency balls. The localized assertion after Corollary~\ref{escape}
+uses an additional spatial partition.
+
+\paragraph{Provenance.}
+This research preprint was generated by ChatGPT under the contributor's
+direction. The
+\href{https://github.com/long-mathematics/aging-oscillators}{repository}
+contains an internal audit and numerical checks. No human verification,
+external peer review or formal proof is claimed.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{BZ} N. Burq and H. Zhu, Observability of Schr\"odinger propagators
+on tori in rough settings, \arx{2509.23965}.
+\bibitem{CIW} A. Carbery, M. Iliopoulou and H. Wang, Some sharp inequalities
+of Mizohata--Takeuchi-type, \arx{2302.11877}.
+\bibitem{FLS} R. L. Frank, E. H. Lieb and J. Sabin, Maximizers for the
+Stein--Tomas inequality, \arx{1603.07658}.
+\bibitem{GJM} W. Green, B. Jaye and M. Mitkovski, Uncertainty principles
+associated to sets satisfying the geometric control condition,
+\arx{1912.05077}.
+\bibitem{GK} W. Green and P. Kleinhenz, Observability of Schr\"odinger
+equations in Euclidean space, \arx{2604.11695}.
+\bibitem{LM} K. Le Balc'h and J. Martin, Observability estimates for the
+Schr\"odinger equation in the plane with periodic bounded potentials
+from measurable sets, \arx{2304.08050}.
+\bibitem{LY} K. Le Balc'h and J. Yu, Application of uncertainty principles
+for decaying densities to the observability of the Schr\"odinger equation,
+\arx{2602.18371}.
+\bibitem{VII} C. D. Long,
+\href{https://github.com/long-mathematics/aging-oscillators/blob/main/papers/VII.pdf}{Moving windows and intermittent observation of the free Schr\"odinger equation},
+Paper VII (2026).
+\bibitem{VIII} C. D. Long,
+\href{https://github.com/long-mathematics/aging-oscillators/blob/main/papers/VIII.pdf}{Polynomial wave decay for measurable thick damping},
+Paper VIII (2026).
+\bibitem{IX} C. D. Long,
+\href{https://github.com/long-mathematics/aging-oscillators/blob/main/papers/IX.pdf}{Observing free Schr\"odinger waves through hyperplane slices},
+Paper IX (2026).
+\bibitem{MP} J. Martin and K. Pravda-Starov, Geometric conditions for the
+exact controllability of fractional free and harmonic Schr\"odinger
+equations, \arx{2007.04096}.
+\bibitem{Tao} T. Tao, A sharp bilinear restriction estimate for
+paraboloids, \arx{math/0210084}.
+\bibitem{WWZ} G. Wang, M. Wang and Y. Zhang, Observability and unique
+continuation inequalities for the Schr\"odinger equation, \arx{1606.05861}.
+\end{thebibliography}
+\end{document}
