@@ -1,10 +1,10 @@
-# Six papers on aging oscillators and dissipation
+# Aging oscillators, dissipation and observation
 
 Internal mathematical review · 25 December 2026 · [Overview](../README.md) · [Checksums](SHA256SUMS)
 
-These six preprints consolidate eight working manuscripts. The theorem numbers below refer to the consolidated papers. The linked calculation notes retain the numbering of their original drafts.
+Papers I–VI consolidate eight working manuscripts. The theorem numbers below refer to the consolidated papers. The linked calculation notes retain the numbering of their original drafts.
 
-**Assessment.** All six passed the internal checks described below. These are primarily AI-generated papers. The contributor reports that no part has been checked and understood by a human. The checks give neither formal verification nor external peer review. The priority search identifies close antecedents and leaves open the possibility of earlier results.
+**Assessment of I–VI.** These six papers passed the internal checks described below. These are primarily AI-generated papers. The contributor reports that no part has been checked and understood by a human. The checks give neither formal verification nor external peer review. The priority search identifies close antecedents and leaves open the possibility of earlier results.
 
 ## I. Scalar connection
 
@@ -56,7 +56,15 @@ The Robin boundary term in the scalar square determines the factor 2.093069066. 
 
 [Duarte and Klein, Proposition 4.5](https://arxiv.org/abs/1507.02967) is an antecedent for the adjacent-product comparison. [Hante, Sigalotti and Tucsnak](https://arxiv.org/abs/1108.4327) treat intermittent damping. The Hilbert space argument identifies closures, and strong decay must be distinguished from norm decay. Changes of the regressor and additive errors in observations are separate questions. The pulse construction uses finitely many moment constraints and imposes no bandwidth cutoff.
 
-## Verification record
+## VII. Moving windows and intermittent observation
+
+[Paper VII](VII.pdf) · [Adversarial audit and priority comparisons](../AUDIT-OBSERVATION.md) · [Checks](../check_observation.py)
+
+Two Plancherel calculations give the same Euclidean lower bound. The second uses a heat-smoothed window for the interior analytic value. The real-time estimate still uses a compactly supported window. For waves the time Fourier transform of a cut-off velocity lies in the operator domain, even when the velocity at each instant has only one spatial derivative. Integrating both dissipations proves integrability of the full energy. A family of low-frequency shells tests sharpness at zero mass.
+
+Paper VII is a repository preprint. Its source archive contains the same TeX as VII.tex. The audit is an internal mathematical review with computational checks. No external review or human verification is claimed.
+
+## Verification record for I–VI
 
 The literature check used publication records, journal and preprint searches, primary PDFs and the prior comparisons linked above. It covered near-threshold scattering and phase matching, Bessel endpoints, resonance statistics, differential Galois theory, matrix oscillation, adiabatic transport, excitation tests, projection products and perturbations. Some comparisons rely on abstracts or secondary reports. In particular the Karnakov–Mur–Popov attribution follows Liverts and Barnea and the Praly attribution follows Barabanov and Ortega. No claim of an exhaustive priority search is made.
 

@@ -147,6 +147,28 @@ For a class of aging laws with a logarithmic correction, the discrepancy of the 
 
 The papers also examine weakly coupled springs, a cubic restoring force, exponentially small spectral shifts and the arithmetic of Bessel zeros. One arithmetic result concerns the distribution of the final crossing. At a fixed positive rational Bessel order $\nu$ with $2\nu$ nonintegral, at most one of its centered quantiles at rational probability levels can be algebraic. In the exponential model the first positive zero $j_{0,1}$ of $J_0$ is transcendental. Whether the logarithmic gap $\log(j_{0,1}/2)$ is transcendental remains open here.
 
+## When should you switch on a detector?
+
+Consider a free quantum particle on the unit interval with zero boundary values. A detector watches only part of the segment and can run for half a period. Should it stay on for one continuous stretch?
+
+[Paper VII](papers/VII.pdf) gives an exact answer. **Watch the first and third quarters.** This schedule maximizes the minimum signal over all unit-norm initial states for every observation subinterval. For a detector covering the segment from 1/24 to 1/4, it beats every continuous half period. The reason comes from arithmetic. Differences of integer squares are odd or divisible by four. The two observation windows cancel the interference terms in both cases.
+
+Even a badly timed schedule works if the total active time is positive. For the free Schrödinger equation on a standard torus in any dimension, a fixed nonempty open region and a fixed time horizon, the cost of recovering the initial squared norm grows at most like $\exp(C/\mu)$ as the active time $\mu$ shrinks. The bound holds however that time is split up.
+
+### From observation to damping
+
+In Euclidean space, a bounded, nonnegative, uniformly continuous detector works exactly when its average signal weight has a positive lower bound on every cube of some fixed size. The proof moves a small window at the velocity of each Fourier mode. This cancels the linear part of the phase and brings Jensen’s inequality into play.
+
+The same geometry controls a damped wave. Suppose every cube of some fixed size contains a ball of a common positive radius where the damping stays above a fixed positive threshold. The balls may be irregularly spaced. With one extra derivative of initial regularity, the wave energy is integrable over time and satisfies
+
+$$
+E(t) \le \frac{C}{1+t}\left(\|u_0\|_{H^2}^2+\|v_0\|_{H^1}^2\right).
+$$
+
+This includes zero mass. For each fixed initial state, $tE(t)$ tends to zero. Across all initial states the displayed rate is optimal at zero mass, even for constant damping. The argument leaves open whether a positive volume fraction alone suffices for arbitrary measurable spatial sets in higher dimensions.
+
+[Proofs and scope](papers/VII.pdf) · [Audit and prior work](AUDIT-OBSERVATION.md) · [Reproducible checks](check_observation.py)
+
 ## Papers and proofs
 
 | Paper | What it explains | Files | Hexagon ID |
@@ -157,10 +179,11 @@ The papers also examine weakly coupled springs, a cubic restoring force, exponen
 | [IV. A connection formula for strongly coupled aging springs](papers/IV.pdf) | How to track mode mixing through frequency crossings. | [TeX](papers/IV.tex) · [ZIP](papers/IV.zip) | 2612.07727 |
 | [V. When does every solution of a degenerate gradient flow decay?](papers/V.pdf) | Which observation sequences force decay, and which perturbations preserve it. | [TeX](papers/V.tex) · [ZIP](papers/V.zip) | 2612.07728 |
 | [VI. How much decay do interval Gramians determine?](papers/VI.pdf) | What averaged measurements reveal about dissipation, noise and logarithmic decay. | [TeX](papers/VI.tex) · [ZIP](papers/VI.zip) | 2612.07729 |
+| [VII. Moving windows and intermittent observation of the free Schrödinger equation](papers/VII.pdf) | How scattered observation times control a wave, and why damping can work without periodicity. | [TeX](papers/VII.tex) · [ZIP](papers/VII.zip) | Repository preprint |
 
 [Proof checks, prior work and limitations](papers/REVIEW.md) · [File checksums](papers/SHA256SUMS)
 
-All six preprints were submitted to [Hexagon](https://hexagonmath.org/) on 25 December 2026 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The identifiers are submission receipts. Public availability on Hexagon depends on moderation. The papers were primarily AI-generated. No human verification or external peer review is claimed. The six papers above consolidate the earlier drafts retained at the repository root.
+Papers I–VI were submitted to [Hexagon](https://hexagonmath.org/) on 25 December 2026 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The identifiers are submission receipts. Public availability on Hexagon depends on moderation. The papers were primarily AI-generated. No human verification or external peer review is claimed. Papers I–VI consolidate the earlier drafts retained at the repository root.
 
 <details>
 <summary>Reproduce the calculations and figures</summary>
@@ -179,6 +202,7 @@ python check_matrix.py
 python check_geometry.py
 python check_excitation.py
 python check_loss.py
+python check_observation.py
 python figures.py
 python reversal_figure.py
 python animations.py

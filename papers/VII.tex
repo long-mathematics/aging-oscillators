@@ -1,0 +1,607 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Obs}{\mathcal O}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Moving windows and intermittent observation\\of the free Schr\"odinger equation}
+\author{Christopher D. Long}
+\date{25 December 2026 \quad $\cdot$ \quad Paper VII}
+\begin{document}
+\maketitle
+\begin{abstract}
+A spatial window moving at the group velocity of a Fourier mode turns the
+relative Schr\"odinger phases into boundary values of an analytic function.
+Averaging Jensen's inequality with a suitable probability measure gives a uniform
+observation bound over arbitrary measurable time sets of mass $\mu$. On the
+standard torus any fixed open region works. On Euclidean space the region may
+contain a nonperiodic network of balls. The cost for fixed geometry is at most
+$\exp(C/\mu)$ for small $\mu$ in a bounded time interval. We apply the estimates
+to intermittent damping and prove time integrability of the energy
+for damped waves with $H^2\times H^1$ data. The resulting uniform energy
+bound of order $(1+t)^{-1}$ is optimal in time at zero mass.
+\end{abstract}
+
+\section{Questions and scope}
+Hante, Sigalotti and Tucsnak \cite[Example 3.2, (34)]{HST} asked for a
+uniform lower bound for observing a Dirichlet Schr\"odinger solution on a
+subinterval during an arbitrary time set of prescribed measure. Corollary
+\ref{dir} gives such a bound. A theorem for each fixed measurable set with
+a set-dependent constant has a different quantifier. Burq and Zhu
+\cite[Theorem 1.2]{BZ} cover, in particular, the product of a fixed
+measurable time set and an open box in every dimension, with more general
+potentials. See also \cite[Theorem 1]{BZ2} for a resolvent criterion.
+For quantitative bounds compare Miller \cite{Miller} on fast controls,
+Tao \cite{Tao} for small balls on the two-torus and the iterated exponential
+bound for boxes in \cite[Theorem 1.1]{LY}. We focus on the time dependence
+for fixed geometry and allow measurable motion of the observing box.
+
+Green and Kleinhenz \cite[p.~4, Questions 1 and 2]{GK} ask about observation
+on $\R^d$ under relative density and about polynomial decay for waves.
+Corollary \ref{uc} answers the first question for the stated bounded
+uniformly continuous weights. Theorem \ref{wave} gives the wave conclusion
+in the same class and for bounded measurable damping with a uniform network
+of balls. Positive volume fraction alone in each large cube for an arbitrary
+measurable spatial set is outside our argument. We treat the free Laplacian
+throughout.
+
+Relative density as a necessary condition and the one-dimensional
+characterization have precedents in \cite{MP,HWW}. In dimension one,
+Su, Sun and Yuan \cite{SSY} allow general thick measurable sets and
+bounded continuous potentials for observation on intervals of time.
+In higher dimensions compare T\"aufer \cite[Theorem 2]{Tau} on periodic
+open sets, Green and Kleinhenz \cite{GK} on the comb geometric control
+condition and Le Balc'h and Yu \cite{DU} on thickness at shrinking scales.
+The present sufficiency argument uses a fixed spatial scale in all dimensions,
+without a periodicity hypothesis.
+
+The starting point from the gradient stability papers \cite{LV,LVI} is to
+remove the unitary motion and ask how much loss is visible on one block.
+The new step is a lower bound for that block's observation form on \emph{all}
+unit vectors. The geometry of the phase supplies this bound. Neither an
+abstract comparison of losses nor diagonal estimates on single waves suffice.
+
+\subsection*{A logarithmic estimate}
+For $K\ge1$ and $0<q\le1$ put
+\[
+ \Phi_K(q)=\frac q e K^{-1/q}.
+\]
+This is increasing in $q$. We always use squared norms for the observation cost.
+\begin{lem}\label{j}
+On a probability space suppose $R\ge0$, $\int R\le K$,
+$\int\log R\ge0$ and $0\le w\le1$ with $p=\int w>0$. Then
+\[
+ K^{-1}\int wR\ \ge\ p(1-p)^{(1-p)/p}K^{-1/p}\ \ge\ \Phi_K(p).
+\]
+The middle expression is interpreted by continuity at $p=1$.
+\end{lem}
+\begin{proof}
+Apply concavity of the logarithm with the two densities $w/p$ and
+$(1-w)/(1-p)$. Then
+\[
+ 0\le p\log\frac{\int wR}{p}+(1-p)\log\frac K{1-p}.
+\]
+Rearrange and use $(1-p)\log(1-p)\ge-p$. For $p=1$ use Jensen directly.
+\end{proof}
+
+\section{The standard torus}
+On $\T^d=(\R/2\pi\mathbb Z)^d$ write $dx,dy$ for normalized Haar measure.
+On a period $[0,2\pi]$ write $d\nu=dt/(2\pi)$. Let $0\le\alpha\le1$,
+$m=\int\alpha\,d\nu>0$. All space-time sets and weights below are measurable.
+Let $b\ge0$ have integral one, $B=\int b^2<\infty$. Suppose that at almost
+every active time there are centers $A_t$ of measure at least $\rho>0$ with
+\[
+ A_t+\operatorname{supp}b\subset\Omega_t.
+\]
+Inclusions may ignore null sets in each translated window. For example, if
+$\Omega_t$ contains a measurably translated box, take $A_t$ to be its concentric
+box of half the side lengths and $b$ the normalized indicator of the same
+half box centered at zero. Then $\rho=B^{-1}$ is the normalized half-box volume.
+
+\begin{thm}\label{tor}
+For $u(t)=e^{it\Delta}f$ on $\T^d$,
+\[
+ \Obs=\int\alpha(t)\int_{\Omega_t}|u(t,x)|^2\,dx\,d\nu(t)
+ \ \ge\ \Phi_B(\rho m)\norm{f}_2^2 .
+\]
+\end{thm}
+\begin{proof}
+Take a finite Fourier sum with coefficients $c_n$ and $\sum|c_n|^2=1$.
+For $k\in\mathbb Z^d$ define
+\begin{align}
+ F(t,k,y)&=e^{i|k|^2t}\int u(t,x)e^{-ik\cdot x}b(x-y-2tk)\,dx \notag\\
+ &=\sum_{\ell}c_{k+\ell}\widehat b(-\ell)e^{i\ell\cdot y}
+                 e^{-i|\ell|^2t}. \label{window}
+\end{align}
+The shift cancels the linear term $2k\cdot\ell$. Thus $F$ is a polynomial
+in $e^{-it}$ with constant coefficient $c_k$, for every $y$.
+Set $w=\alpha(t)\ind_{A_t}(y+2tk)$. For fixed $t$, changing variables
+$z=y+2tk$ \emph{before} summing over $k$ gives by Parseval
+\begin{align}
+ \sum_k\int |F|^2\,dy&=B,\notag\\
+ \sum_k\int w |F|^2\,dy
+ &=\alpha(t)\int |u(t,x)|^2\int_{A_t}|b(x-z)|^2\,dz\,dx
+ \le B\alpha(t)\int_{\Omega_t}|u(t,x)|^2\,dx .\label{parse}
+\end{align}
+On the probability measure $|c_k|^2\,dy\,d\nu(t)$ summed over $c_k\ne0$,
+take $R=|F/c_k|^2$. Jensen's formula in the disk gives a nonnegative
+average of $\log R$ for every such $k,y$. Its positive part is integrable
+by \eqref{parse}, so averaging is legitimate. We have $\int R\le B$,
+$\int wR\le B\Obs$ and $\int w\ge\rho m$. Omitting the zero coefficients
+only decreases the two upper bounds. Apply Lemma \ref{j} and pass to $L^2$
+by unitarity and density.
+\end{proof}
+
+An arbitrary interval can be cut into $N$ pieces of length at most $2\pi$.
+Select a piece carrying at least $1/N$ of the weight, translate its start to
+zero and extend the weight by zero. No periodicity of the observation is needed.
+
+\begin{cor}\label{dir}
+Let $u$ solve the free Dirichlet problem on $(0,1)$ with initial value $f$.
+For $0<a<b<1$, $\alpha:[0,T]\to[0,1]$ of integral $\mu>0$, put
+$N=\lceil\pi T/2\rceil$ and $\rho=(b-a)/4$. Then
+\[
+ \int_0^T\alpha(t)\int_a^b |u(t,x)|^2\,dx\,dt
+ \ \ge\ \frac4\pi\Phi_{1/\rho}\left(\frac{\rho\pi\mu}{2N}\right)\norm{f}_2^2 .
+\]
+\end{cor}
+\begin{proof}
+Extend $u(\tau/\pi^2,x/\pi)$ oddly to the circle. The norm is preserved,
+while observation on $(\pi a,\pi b)$ has half the spatial mass of the original
+observation. Normalized time is $d\tau/(2\pi)=(\pi/2)dt$. Split into $N$
+pieces as above and use the half-interval window. Complex conjugation covers
+the other sign convention for the evolution.
+\end{proof}
+
+\subsection*{Which half-period schedule is best?}
+The sentence following (34) in \cite{HST} suggests an interval extremum.
+For clarity we optimize the \emph{lower} observation constant in (34) over
+time sets. Our examples concern this spatially observed problem only. We do
+not attribute the same statement to Seidman's scalar problem \cite{Sei}.
+
+\begin{thm}\label{schedule}
+Write $P=2/\pi$ and use the time coordinate $s=t/P$ in $[0,1]$.
+For a spatial subinterval $\omega$ and a time set $E\subset[0,1]$, let
+\[
+ c_\omega(E)=\inf_{\norm f_2=1}P\int_E\int_\omega |u(Ps,x)|^2\,dx\,ds,
+ \qquad d_n=\int_\omega 2\sin^2(n\pi x)\,dx.
+\]
+For every $\omega$ the set $E_*=[0,1/4]\cup[1/2,3/4]$ attains
+\[
+ \max_{|E|=1/2}c_\omega(E)=\frac P2\inf_{n\ge1}d_n.
+\]
+For $\omega=(1/24,1/4)$ every contiguous half period gives a strictly
+smaller value. For $\omega=(1/4,3/4)$ every contiguous half period is
+maximizing and some disconnected schedules give strictly smaller values.
+\end{thm}
+\begin{proof}
+One mode gives the upper bound. For $E_*$ the Fourier coefficient at every
+odd frequency vanishes by half-period repetition, and that at every nonzero
+multiple of four vanishes by integration over one quarter. Every nonzero
+difference $n^2-j^2$ is of one of these types. Thus the integrated observation
+form is diagonal, first on finite sums and then by density.
+
+For $\omega=(1/24,1/4)$,
+\[
+ d_n=|\omega|-\frac{\sin(n\pi/2)-\sin(n\pi/12)}{2n\pi}.
+\]
+The minimum occurs at $n=1$ since $1-\sin(\pi/12)>2/3$, the numerator
+at $n=2$ is negative, and for $n\ge3$ the numerator divided by $n$ is at most
+$2/3$. Modes 1 and 2 have positive spatial cross integral. Their frequency
+difference is three, so their time cross integral on any half interval is
+nonzero. A Hermitian two-by-two matrix with a nonzero off-diagonal entry
+has least eigenvalue strictly below either diagonal entry.
+
+For $\omega=(1/4,3/4)$ the even modes have $d_n=1/2$ and the odd ones have
+$d_n=1/2+\sin(n\pi/2)/(n\pi)$, minimized at $n=3$. Opposite parities are
+spatially orthogonal by reflection. Distinct modes of equal parity are
+orthogonal in time on a half period, so the upper bound is attained there.
+In contrast, take $E=\bigcup_{j=0}^7[j/8,j/8+1/16]$. Its coefficient at
+frequency eight is nonzero and the spatial cross integral of normalized
+modes 1 and 3 is $-1/\pi$. The same two-mode argument gives strict inequality.
+\end{proof}
+
+\section{Euclidean space}
+Use Lebesgue measure in space and time, Fourier transform
+$\widehat f(k)=\int f(x)e^{-ik\cdot x}\,dx$ and $d\kappa(k)=dk/(2\pi)^d$.
+Let $J=[-T/2,T/2]$ and $\alpha$ have integral $\mu>0$ on $J$, with values in
+$[0,1]$ and zero outside. Fix $b\ge0$ smooth of compact support with
+$\int b=1$, $B=\int b^2$. At almost every active time require
+\begin{equation}\label{thick}
+ A_t+\operatorname{supp}b\subset\Omega_t,\qquad
+ |A_t\cap Q|\ge\rho |Q|\quad\text{for every axis-parallel cube of side }L .
+\end{equation}
+Here $L>0$ and $0<\rho\le1$ are independent of $t$. For example, if every
+cube of a fixed size contains a ball of a fixed positive radius in the region,
+use concentric half balls as admissible centers and a window supported in a
+smaller ball. More precisely, for a prescribed ball radius $r$ use
+$\operatorname{supp} b\subset B(0,r/2)$ and take all centers $z$ with
+$|B(z,r/2)\setminus\Omega_t|=0$. This is jointly measurable by integration,
+contains half balls, and allows the inclusions in \eqref{thick} up to
+null sets in each window. In general we assume jointly measurable centers.
+
+\begin{lem}\label{poin}
+For a set $A$ with the density in \eqref{thick} and $v\in H^1(\R^d)$,
+\[
+ \int_A|v|^2\ge \frac\rho2\norm{v}_2^2
+       -(1+\rho/2) C_d L^2\norm{\nabla v}_2^2 .
+\]
+\end{lem}
+\begin{proof}
+Tile by cubes $Q$ of side $L$. For the mean $v_Q$,
+$\rho|Q||v_Q|^2\le 2\int_{A\cap Q}|v|^2+2\int_Q|v-v_Q|^2$.
+Use orthogonality of the mean and the cube Poincar\'e inequality and sum.
+\end{proof}
+
+Define for $j=0,1$
+\[
+ D_j(\tau)=\int |\ell|^{2j}|\widehat b(-\ell)|^2
+                     e^{-2\tau|\ell|^2}\,d\kappa(\ell).
+\]
+Fix $\tau>0$ so large that $(1+\rho/2) C_d L^2 D_1\le\rho D_0/4$.
+In fact one can take $\tau=(1+\rho/2)C_d L^2d/\rho$.
+Indeed $D_0'=-2D_1$ and the heat kernel identity
+\[
+ D_0(\tau)=(8\pi\tau)^{-d/2}
+ \iint b(x)b(z)e^{-|x-z|^2/(8\tau)}\,dx\,dz
+\]
+shows that $\tau^{d/2}D_0(\tau)$ is nondecreasing since $b\ge0$.
+Thus $D_1/D_0\le d/(4\tau)$. Put $D=D_0(\tau)\in(0,B]$.
+
+\begin{thm}\label{eu}
+For $u=e^{it\Delta}f$ in $\R^d$ under \eqref{thick},
+\[
+ \Obs=\int_J\alpha(t)\int_{\Omega_t}|u(t,x)|^2\,dx\,dt
+ \ \ge\ \pi\tau\Phi_{B/D}\left(\frac{\rho\mu\tau}
+          {4\pi(\tau^2+T^2/4)}\right)\norm{f}_2^2 .
+\]
+\end{thm}
+\begin{proof}
+Start with a unit Schwartz function. Use the first line of \eqref{window}
+with the Euclidean conventions. For real $t$ this equals
+\[
+ F(t,k,y)=\int\widehat f(k+\ell)\widehat b(-\ell)e^{i\ell\cdot y}
+                         e^{-i|\ell|^2t}\,d\kappa(\ell).
+\]
+For each $k,y$ the latter integral extends continuously to the closed lower
+half-plane and is bounded and holomorphic in its interior. Take
+$h(k,y)=F(-i\tau,k,y)$. With $d\sigma=d\kappa(k)\,dy$, Plancherel first in
+$y$ and then integration in $k$ yield
+\[
+ \int |h|^2\,d\sigma=D,\qquad
+ \int |\nabla_y h|^2\,d\sigma=D_1(\tau).
+\]
+Indeed the inner integral of $|\widehat f(k+\ell)|^2$ over $k$ is one.
+For each $k$ and active $t$ the translate $A_t-2tk$ has exactly the same
+density guarantee. Applying Lemma \ref{poin} and integrating in $k$ yields
+\begin{equation}\label{hweight}
+ \int\ind_{A_t}(y+2tk)|h(k,y)|^2\,d\sigma\ge\rho D/4.
+\end{equation}
+
+Use the probability measure $D^{-1}|h|^2\,d\sigma\,P_\tau(t)\,dt$,
+where $P_\tau(t)=\tau/[\pi(\tau^2+t^2)]$. Put $R=|F/h|^2$ on $h\ne0$,
+and $w=\alpha(t)\ind_{A_t}(y+2tk)$. For fixed $k,y$ with $h\ne0$,
+\[
+ \int_\R P_\tau(t)\log R(t,k,y)\,dt\ge0 .
+\]
+Indeed use the map $\zeta\mapsto-i\tau(1+\zeta)/(1-\zeta)$,
+which sends normalized boundary measure to $P_\tau(t)\,dt$.
+Apply Jensen on interior circles to the analytic quotient and use reverse
+Fatou for its log squared modulus, bounded above for each fixed $k,y$.
+The possible exceptional boundary point at infinity has zero measure.
+The Euclidean version of \eqref{parse}, with $\int d\kappa(k)$ in place of
+the sum, gives
+\[
+ \int R\le B/D,\qquad
+ \int wR\le B\Obs/(\pi\tau D)
+\]
+under our probability measure. Again $\log^+ R$ is integrable, hence
+the pointwise logarithmic inequality controls the negative part as well.
+By \eqref{hweight}, $\int w\ge(\rho/4)\mu\inf_J P_\tau$.
+Lemma \ref{j} proves the estimate. Density finishes the proof.
+\end{proof}
+
+\paragraph{A second derivation of \eqref{hweight}.}
+Let $b_t=e^{(\tau-it)\Delta}b$, so that
+$\norm{b_t}_2^2=D$ and $\norm{\nabla b_t}_2^2=D_1$ for all real $t$.
+In the moving-window identity replace $b$ by $b_t$.
+The factor $e^{it|\ell|^2}$ in $\widehat b_t(-\ell)$ cancels the temporal
+phase. For every fixed real $t$ this gives
+\[
+ h(k,z-2tk)=e^{it|k|^2}
+       \int u(t,x)e^{-ik\cdot x} b_t(x-z)\,dx .
+\]
+Integrate its squared modulus first in $k$ and then over $z\in A_t$.
+The result is $\int |u(t,x)|^2\int_{A_t}|b_t(x-z)|^2\,dz\,dx$.
+For each $x$ the inner integral is at least $\rho D/4$ by Lemma \ref{poin}.
+Only the real-time window $b$ in the estimate of $\int wR$ needs compact
+support. Using $b_t$ there instead would introduce unobserved mass.
+
+\begin{cor}\label{uc}
+For bounded uniformly continuous $a:\R^d\to[0,1]$ the following are equivalent.
+\begin{enumerate}
+\item There are $L,\eta>0$ with $\int_Q a\ge\eta |Q|$ for every cube of side $L$.
+\item For some $T>0$, $\int_0^T\norm{a e^{it\Delta}f}_2^2\,dt\ge c\norm f_2^2$
+with $c>0$ for every $f$.
+\item For every $T>0$ and every $0<\mu\le T$ the preceding bound holds with
+a time weight $0\le\alpha\le1$ of integral at least $\mu$, uniformly in the weight.
+\end{enumerate}
+These remain equivalent if $a$ in the observation norm is replaced by $\sqrt a$.
+\end{cor}
+\begin{proof}
+The set $A=\{a\ge\eta/2\}$ occupies at least fraction $\eta/2$ of each cube.
+Uniform continuity supplies a fixed radius about every point of $A$ on which
+$a\ge\eta/4$. Apply Theorem \ref{eu} with a window inside that radius and
+$\Omega=\{a\ge\eta/4\}$, translating time by unitarity. This proves the third
+assertion, which implies the second. If the first fails, choose cubes of side
+$n$ with $\int_{Q_n}a\le1/n$. Translate a fixed unit Schwartz function to
+their centers. Its free evolution has uniformly bounded supremum norm and
+uniformly small $L^2$ tails outside those cubes as $n\to\infty$ on any fixed
+compact time interval. Thus even the $\sqrt a$ observation tends to zero.
+\end{proof}
+
+\paragraph{Order of the cost.}
+For fixed geometry and bounded $T$ the inverse lower bounds are at most
+$\exp(C/\mu)$ as $\mu\downarrow0$. When a fixed observation region misses
+a ball, a bound of this exponential order is necessary in the worst case.
+Translate the time interval to $[0,T]$ by unitarity.
+Take the active set $[0,\mu]$ and center a heat kernel in the missing ball at
+$x_0$. Choose its complex time to be $z=\mu/2+i(t-\mu/2)$, which gives a free
+solution. On the active interval $\operatorname{Re}(1/z)\ge1/\mu$.
+The kernel $(4\pi z)^{-d/2}\exp(-|x-x_0|^2/(4z))$ has squared norm a constant
+times $\mu^{-d/2}$ by Plancherel and exponentially small relative mass outside
+the ball by Gaussian integration. On the torus periodize the kernel and multiply
+by $(2\pi)^d$ for normalized Haar measure. Its constant coefficient is one.
+On the observed region the sum is bounded by $C\mu^{-d/2}e^{-c/\mu}$, by
+extracting half the Gaussian exponent using the missing radius and summing
+the remainder over lattice translates. Normalization then proves the assertion
+on either space. Compare Miller \cite{Miller}. This tests order in time only.
+It leaves the worst small-time schedule and the best exponent constant undetermined.
+
+\section{From observation to dissipation}
+Let $S(t)$ be the free unitary group. Let $C(t)$ be a contraction such as
+multiplication by $\sqrt{\alpha(t)}\ind_{\Omega_t}$ or $\sqrt{\alpha(t)}a$.
+Assume strong measurability on each vector of the operators and adjoints on
+separable Hilbert spaces. In the frame $y(t)=S(-t)u(t)$ put
+$F(t)=S(-t)C(t)^*$. Linear damping by $C^*C$ becomes $y'=-FF^*y$. In
+particular the positive operator
+\[
+ B_I=\int_I F(t)F(t)^*\,dt
+\]
+has exactly the free observation form as its quadratic form.
+The integral here is taken on vectors. Norm measurability of a conjugated
+multiplier is unnecessary.
+
+\begin{thm}\label{damp}
+Suppose on $I=[s,s+T]$ that $B_I\ge c_I I_{\rm id}$ with $c_I\ge0$, where $I_{\rm id}$ is
+the identity. For $y'=-F(t)g(t,F(t)^*y)$ assume $g$ is measurable in time,
+globally uniformly Lipschitz in the second argument, and
+\[
+ \operatorname{Re}\langle z,g(t,z)\rangle\ge m_0\norm z^2,\qquad
+ \norm{g(t,z)}\le M\norm z,\qquad m_0>0.
+\]
+Then
+\[
+ \norm{y(s+T)}^2\le
+ \left(1-\frac{2m_0c_I}{(1+MT)^2}\right)\norm{y(s)}^2.
+\]
+\end{thm}
+\begin{proof}
+The integral equation is well posed by Picard iteration on short intervals.
+Write $r(t)=F(t)^*y(t)$. Integration gives
+$\norm{y(t)-y(s)}\le M\sqrt T\norm r_{L^2(I)}$.
+Hence $\sqrt{c_I}\norm{y(s)}\le\norm{F(\cdot)^*y(s)}_{L^2(I)}
+\le(1+MT)\norm r_{L^2(I)}$. The squared norm drops by at least
+$2m_0\norm r_{L^2(I)}^2$.
+\end{proof}
+
+The preceding observation bounds apply after any time translation. Thus,
+under the same uniform spatial hypotheses, $\int_s^{s+T}\alpha\ge\mu>0$
+for every $s\ge0$ gives uniform exponential stability. In particular this
+applies to the localized Dirichlet damping in \cite{HST}. Conversely for
+linear damping with $\norm{C(t)}^2\le\alpha(t)$, uniform exponential stability
+over all starting times forces such a bound. Choose $T$ giving at least half
+the initial squared norm lost on every block. The loss is at most
+$2\norm{y(s)}^2\int_s^{s+T}\alpha$. This necessity concerns uniform stability.
+For successive blocks $I_j$ covering the half-line, divergence of
+$\sum_j c_{I_j}/(1+M|I_j|)^2$ still suffices for norm decay.
+
+\paragraph{Connection to the sharp product bound.}
+For linear damping partition any finite interval into steps of length at
+most one. Let $P$ be the chronological product of $I_{\rm id}-B_{I_j}/2$
+and $U$ the interaction evolution. The comparison in \cite[Theorem 1]{LVI}
+yields, writing $\mathcal L(D)=I_{\rm id}-D^*D$,
+\[
+ K^{-1}\mathcal L(P)\le\mathcal L(U)\le K\mathcal L(P),
+ \qquad K=2.093069\ldots .
+\]
+To apply that theorem take realifications and finite-rank orthogonal
+projections $P_n\to I_{\rm id}$ strongly. The coefficients
+$H_n=P_nFF^*P_n$ are norm measurable and contractive. Their integrated
+steps converge strongly on each vector by dominated convergence. For the
+evolutions on a fixed vector the error is bounded by
+$\int_I\norm{(H_n-FF^*)y(t)}\,dt$ by contraction and variation of constants.
+Both losses therefore converge as quadratic forms. On a single step the
+observed mass controls the product loss since $B_I-B_I^2/4\ge3B_I/4$.
+The proof of Theorem \ref{damp} is independent of the sharp comparison.
+It is the uniform lower bound on $B_I$ that requires the moving windows.
+
+\section{Polynomial wave energy decay}\label{wsec}
+
+Anantharaman and L\'eautaud \cite[Theorem 2.3]{AL} obtained the implication
+from Schr\"odinger observation to $t^{-1/2}$ decay of the energy norm in a
+compact-resolvent setting. Wunsch \cite[Theorem 1]{W} proved this rate for
+positive mass under a periodic open lower bound on the damping. For a network
+of balls and more general metrics compare the logarithmic rate of Burq and Joly
+\cite[Theorem 1.3]{BJ}. Joly and Royer \cite{JR} analyze the low-frequency
+diffusion phenomenon in the asymptotically periodic case. Here we work with
+the flat Laplacian, require no periodicity, and estimate the integral of the
+energy directly. Zero is allowed in the continuous spectrum.
+
+\begin{thm}\label{wave}
+Let $A=-\Delta+m$ on $\R^d$, $m\ge0$, and $0\le a\le1$ measurable and
+independent of time. Suppose there are $a_0,r,L>0$ such that every
+axis-parallel cube of side $L$ contains a ball of radius $r$ on which
+$a\ge a_0$ almost everywhere. This includes the relatively dense weights
+of Corollary \ref{uc}, by enlarging the cubes. For
+$u_{tt}+Au+a u_t=0$ with data $(u_0,v_0)\in H^2\times H^1$, put
+\[
+ E(t)=\norm{\nabla u(t)}_2^2+m\norm{u(t)}_2^2+\norm{u_t(t)}_2^2,\qquad
+ \N^2=\norm{u_0}_{H^2}^2+\norm{v_0}_{H^1}^2 .
+\]
+Then, with a constant depending only on $d,m,a_0,r,L$,
+\[
+ \int_0^\infty E(t)\,dt+\sup_{t\ge0}(1+t)E(t)\le C\N^2 .
+\]
+In particular $t E(t)\to0$ for each fixed datum.
+\end{thm}
+\begin{proof}
+Write $v=u_t$. Unmarked spatial norms below are $L^2$ norms. Bounded
+perturbation of the wave group on $H^1\times L^2$ gives the strong solution
+with $(u,v)\in C(H^2\times H^1)\cap C^1(H^1\times L^2)$ on finite time
+intervals. Its energy satisfies $E'=-2\norm{\sqrt a\, v}^2$. The
+time derivative is the energy solution with data $(v_0,-Au_0-av_0)$.
+Approximation by strong solutions gives the integrated energy identity
+also for that datum. Thus
+\begin{equation}\label{both}
+ \sup_{t\ge0}\big(E(t)+\norm{v_t(t)}^2+\norm{A^{1/2}v(t)}^2\big)
+ +\int_0^\infty\big(\norm{\sqrt a\,v}^2+\norm{\sqrt a\,v_t}^2\big)dt
+ \le C\N^2.
+\end{equation}
+No spatial derivative of $a$ occurs.
+
+\paragraph{A uniform stationary estimate.}
+Observation for $e^{-itA}$ with multiplier $\sqrt a$ on $[0,1]$ follows
+from Theorem \ref{eu} on the level region $\{a\ge a_0\}$, since the mass
+contributes only a phase. For $w\in H^2$ and real $s$ the difference
+between $e^{-itA}w$ and $e^{-its^2}w$ has norm at most
+$t\norm{(A-s^2)w}$ on that interval by Duhamel's formula. Consequently
+\begin{equation}\label{helm}
+ \norm w^2\le C\big(\norm{(A-s^2)w}^2+\norm{\sqrt a\,w}^2\big).
+\end{equation}
+The constant is uniform down to $s=0$.
+
+\paragraph{Integrating the kinetic energy.}
+For $R>2$ let $\chi_R$ be a smooth function supported in $(0,R+1)$
+equal to one on $[1,R]$, between zero and one, with uniformly bounded first
+and second derivatives supported in the two unit end intervals. Extend
+$V=\chi_R v$ by zero to negative times. In distributions,
+\[
+ (\partial_t^2+A)V=G_R,\qquad
+ G_R=-\chi_R a v_t+2\chi_R'v_t+\chi_R''v .
+\]
+By \eqref{both} and $a^2\le a$,
+$\int_{\R}(\norm{G_R}^2+\norm{\sqrt a\,V}^2)\,dt\le C\N^2$ uniformly in $R$.
+Taking the time Fourier transform gives
+$(A-s^2)\widehat V(s)=\widehat G_R(s)$.
+To check the domain, both transforms have values in $L^2_x$. Testing
+against smooth spatial test functions gives the equality in distributions
+in space for each $s$ by compact time support. Hence
+$A\widehat V(s)=\widehat G_R(s)+s^2\widehat V(s)\in L^2_x$ and
+$\widehat V(s)\in H^2_x$ by the spatial Fourier transform. This avoids
+assuming $v(t)\in H^2$. Apply \eqref{helm} and Plancherel in time to obtain
+\[
+ \int_1^R\norm{v(t)}^2\,dt
+ \le \int_{\R}\norm V^2\,dt
+ \le C\int_{\R}\big(\norm{G_R}^2+\norm{\sqrt a\,V}^2\big)\,dt\le C\N^2.
+\]
+Use \eqref{both} on $[0,1]$ and let $R\to\infty$.
+
+\paragraph{Potential energy without a mass gap.}
+The balls give positive volume fraction for the level set, so
+Lemma \ref{poin} yields, with $C_0$ fixed,
+\[
+ \norm u^2\le C_0\big(\norm{A^{1/2}u}^2+\norm{\sqrt a\,u}^2\big).
+\]
+Define $J(t)=\operatorname{Re}\langle v,u\rangle+\norm{\sqrt a\,u}^2/2$.
+Differentiation using the equation gives
+$J'=\norm v^2-\norm{A^{1/2}u}^2$. Young's inequality gives
+\[
+ J(t)\ge -C_0\norm v^2-\frac14\norm{A^{1/2}u}^2
+                   +\frac14\norm{\sqrt a\,u}^2\ge -C\N^2 .
+\]
+In particular there is no need to bound $\norm u$ by homogeneous energy.
+Since $|J(0)|\le C\N^2$, integration to arbitrary $R$ gives
+$\int_0^R\norm{A^{1/2}u}^2dt\le C\N^2$. This proves integrability of $E$.
+Monotonicity gives $tE(t)\le2\int_{t/2}^t E(s)\,ds$, proving both remaining
+statements.
+\end{proof}
+
+\paragraph{Sharpness at zero mass.}
+No estimate $E(t)\le o(t^{-1})\N^2$ uniform over the data holds even for
+$a=1$, $m=0$. For each large $T$, take $\norm{u_0}_2=1$ with Fourier support
+in $T^{-1}\le|\xi|^2\le2T^{-1}$, and set
+$\widehat v_0=\lambda(\xi)\widehat u_0$, where
+$\lambda=(-1+\sqrt{1-4|\xi|^2})/2$ on this shell. Then $\N$ is bounded
+independently of $T$. The exact solution is
+$\widehat u(t,\xi)=e^{t\lambda(\xi)}\widehat u_0(\xi)$ there.
+Since $-2|\xi|^2\le\lambda\le-|\xi|^2$, we get
+$E(T)\ge e^{-8}/T$. The data here vary with $T$. This is consistent with
+the strictly faster decay for each fixed datum.
+\paragraph{Limits and verification status.}
+For $m=0$ the estimate concerns homogeneous energy. No uniform decay of
+$\norm{u(t)}_2$ is asserted. The estimate uses one extra derivative.
+The arguments do not address arbitrary rough thick sets in higher dimensions,
+general potentials or an optimal spatial cost. The arguments and text
+were primarily generated by ChatGPT under the contributor's direction.
+Checks included separate derivations and numerical tests. No human
+verification, formal proof, external peer review or exhaustive priority
+determination is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{AL} N. Anantharaman and M. L\'eautaud, with an appendix by
+S. Nonnenmacher, Decay rates for the damped wave equation on the torus,
+\arx{1210.6879}.
+\bibitem{BZ} N. Burq and H. Zhu, Observability of Schr\"odinger propagators on
+tori in rough settings, \arx{2509.23965}.
+\bibitem{BZ2} N. Burq and H. Zhu, Resolvent bounds imply observability from
+measurable time sets for Schr\"odinger equations, \arx{2510.24517}.
+\bibitem{BJ} N. Burq and R. Joly, Exponential decay for the damped wave
+equation in unbounded domains, \arx{1408.6054}.
+\bibitem{GK} W. Green and P. Kleinhenz, Observability of Schr\"odinger equations
+in Euclidean space, \arx{2604.11695v1}.
+\bibitem{HST} F. M. Hante, M. Sigalotti and M. Tucsnak, On conditions for
+asymptotic stability of dissipative infinite-dimensional systems with
+intermittent damping, \arx{1108.4327v2}.
+\bibitem{HWW} S. Huang, G. Wang and M. Wang, Observable sets, potentials
+and Schr\"odinger equations, \arx{2003.11263}.
+\bibitem{JR} R. Joly and J. Royer, Energy decay and diffusion phenomenon
+for the asymptotically periodic damped wave equation, \arx{1703.05112}.
+\bibitem{DU} K. Le Balc'h and J. Yu, Application of uncertainty principles for
+decaying densities to the observability of the Schr\"odinger equation,
+\arx{2602.18371}.
+\bibitem{LY} K. Le Balc'h and J. Yu, Quantitative observability of the
+Schr\"odinger equation in the torus from open sets, \arx{2605.02480v3}.
+\bibitem{LV} C. D. Long,
+\href{https://github.com/long-mathematics/aging-oscillators/blob/main/papers/V.pdf}{When does every solution of a degenerate gradient flow decay?}
+Paper V, preprint (2026).
+\bibitem{LVI} C. D. Long,
+\href{https://github.com/long-mathematics/aging-oscillators/blob/main/papers/VI.pdf}{How much decay do interval Gramians determine?}
+Paper VI, preprint (2026).
+\bibitem{MP} J. Martin and K. Pravda-Starov, Geometric conditions for the exact
+controllability of fractional free and harmonic Schr\"odinger equations,
+\arx{2007.04096}.
+\bibitem{Miller} L. Miller, How violent are fast controls for Schr\"odinger and
+plate vibrations?, \arx{math/0309040}.
+\bibitem{Sei} T. I. Seidman, The coefficient map for certain exponential
+sums, Indagationes Mathematicae (Proceedings) 89 (1986), 463--478,
+\href{https://doi.org/10.1016/1385-7258(86)90031-4}{doi:10.1016/1385-7258(86)90031-4}.
+\bibitem{SSY} P. Su, C. Sun and X. Yuan, Quantitative observability for
+one-dimensional Schr\"odinger equations with potentials, \arx{2309.00963}.
+\bibitem{Tao} Z. Tao, Exact control for Schr\"odinger equation on torus,
+\arx{2001.00690}.
+\bibitem{Tau} M. T\"aufer, Controllability of the Schr\"odinger equation on
+unbounded domains without geometric control condition, \arx{2206.10204}.
+\bibitem{W} J. Wunsch, Periodic damping gives polynomial energy decay,
+\arx{1511.06144}.
+\end{thebibliography}
+\end{document}
