@@ -62,7 +62,11 @@ The Robin boundary term in the scalar square determines the factor 2.093069066. 
 
 Two Plancherel calculations give the same Euclidean lower bound. The second uses a heat-smoothed window for the interior analytic value. The real-time estimate still uses a compactly supported window. For waves the time Fourier transform of a cut-off velocity lies in the operator domain, even when the velocity at each instant has only one spatial derivative. Integrating both dissipations proves integrability of the full energy. A family of low-frequency shells tests sharpness at zero mass.
 
-Paper VII is a repository preprint. Its source archive contains the same TeX as VII.tex. The audit is an internal mathematical review with computational checks. No external review or human verification is claimed.
+Paper VII passed the internal audit. The contributor declared primarily AI-generated text and no parts checked and understood by a human. The checks include direct numerical integration of the time cutoff identity at zero and five nonzero frequencies. No external review or formal verification is claimed.
+
+Hexagon received **2612.07742** on 25 December 2026 at 11:16 UTC under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Both the private preview and the submitted PDF compiled successfully. The receipt showed the paper awaiting moderator review. This records submission only.
+
+The single file `main.tex` in [VII.zip](VII.zip) is byte-identical to [VII.tex](VII.tex). The displayed SHA-256 prefixes for the screened source (`5961793d832d366b`) and original archive (`0063ca56f501cd91`) match [the local checksums](SHA256SUMS). Hexagon separately identifies the submission package with SHA-256 `0d828d84b2fc1b75e16641ca1e4b5aaed347660a363b8cbcb37a35113306060f`. The repository PDF is a local build from the same source.
 
 ## Verification record for I–VI
 

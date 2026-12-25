@@ -100,9 +100,39 @@ def waves():
     print("Both dissipations, mixed energy identity and slow root passed")
 
 
+def cutoff_identity():
+    """Direct time integration of both sides of the velocity resolvent equation."""
+    A = np.diag([0., 0.01, 1., 9.])
+    a = np.eye(4) - 0.25*np.ones((4, 4))
+    M = np.block([[np.zeros_like(A), np.eye(4)], [-A, -a]])
+    y = np.array([2., 0., 0., 1., -1., 2., -2., 3.])
+    # C^2 transition. The value and first two derivatives match at both ends.
+    def step(t):
+        if t >= 1:
+            return 1., 0., 0.
+        return (t**3*(10-15*t+6*t*t), 30*t*t*(1-t)**2, 60*t*(1-t)*(1-2*t))
+    # Include zero, small frequencies, resonant frequencies, and both signs.
+    freq = np.array([0., 1e-5, 0.1, -1., 3., -4.7])
+    for R in (3., 13.):
+        def transformed(t):
+            u, v = np.split(expm(t*M) @ y, 2)
+            vt = -A@u - a@v
+            c, d, dd = step(min(t, R+1-t))
+            if t > R:
+                d = -d
+            G = -c*(a@vt) + 2*d*vt + dd*v
+            return np.exp(-1j*t*freq[:, None]) * np.r_[c*v, G][None, :]
+        z = quad_vec(transformed, 0., R+1, points=[1., R], epsabs=1e-11,
+                     epsrel=1e-11)[0]
+        V, G = np.hsplit(z, 2)
+        close(V@A - freq[:, None]**2*V, G, atol=2e-11, rtol=1e-10)
+    print("Cutoff resolvent equation at zero and five nonzero frequencies passed")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O")
     schedules()
     windows()
     waves()
+    cutoff_identity()

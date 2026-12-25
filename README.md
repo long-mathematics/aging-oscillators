@@ -153,13 +153,15 @@ Consider a free quantum particle on the unit interval with zero boundary values.
 
 [Paper VII](papers/VII.pdf) gives an exact answer. **Watch the first and third quarters.** This schedule maximizes the minimum signal over all unit-norm initial states for every observation subinterval. For a detector covering the segment from 1/24 to 1/4, it beats every continuous half period. The reason comes from arithmetic. Differences of integer squares are odd or divisible by four. The two observation windows cancel the interference terms in both cases.
 
-Even a badly timed schedule works if the total active time is positive. For the free Schrödinger equation on a standard torus in any dimension, a fixed nonempty open region and a fixed time horizon, the cost of recovering the initial squared norm grows at most like $\exp(C/\mu)$ as the active time $\mu$ shrinks. The bound holds however that time is split up.
+Even a badly timed schedule works if the total active time is positive. For the free Schrödinger equation on a standard torus in any dimension, a fixed nonempty open region and a fixed time horizon, the cost of recovering the initial squared norm grows at most like $\exp(C/\mu)$ as the active time $\mu$ shrinks. The bound holds however that time is split up. On the Dirichlet interval, this uniformity answers [the question following equation (34) of Hante, Sigalotti and Tucsnak](https://arxiv.org/pdf/1108.4327v2#page=10).
+
+The exponential dependence has a physical explanation. If the detector misses a ball, put a narrow Gaussian packet inside it and switch the detector on for one short interval. Only an exponentially small tail reaches the detector during that time. This gives the matching order for the worst schedule on the torus and in Euclidean space.
 
 ### From observation to damping
 
-In Euclidean space, a bounded, nonnegative, uniformly continuous detector works exactly when its average signal weight has a positive lower bound on every cube of some fixed size. The proof moves a small window at the velocity of each Fourier mode. This cancels the linear part of the phase and brings Jensen’s inequality into play.
+In Euclidean space, a bounded, nonnegative, uniformly continuous detector works exactly when its average signal weight has a positive lower bound on every cube of some fixed size. This answers [Green and Kleinhenz’s first question](https://arxiv.org/pdf/2604.11695v1#page=4) in every dimension, with the same bound on cost for intermittent observation. The proof moves a small window at the velocity of each Fourier mode. This cancels the linear part of the phase and brings Jensen’s inequality into play.
 
-The same geometry controls a damped wave. Suppose every cube of some fixed size contains a ball of a common positive radius where the damping stays above a fixed positive threshold. The balls may be irregularly spaced. With one extra derivative of initial regularity, the wave energy is integrable over time and satisfies
+Their second question asks about wave decay. Paper VII gives a result for **time-independent damping**. Suppose every cube of some fixed size contains a ball of a common positive radius where the bounded nonnegative damping stays above a fixed positive threshold. The balls may be irregularly spaced. With one extra derivative of initial regularity, the wave energy is integrable over time and satisfies
 
 $$
 E(t) \le \frac{C}{1+t}\left(\|u_0\|_{H^2}^2+\|v_0\|_{H^1}^2\right).
@@ -179,11 +181,11 @@ This includes zero mass. For each fixed initial state, $tE(t)$ tends to zero. Ac
 | [IV. A connection formula for strongly coupled aging springs](papers/IV.pdf) | How to track mode mixing through frequency crossings. | [TeX](papers/IV.tex) · [ZIP](papers/IV.zip) | 2612.07727 |
 | [V. When does every solution of a degenerate gradient flow decay?](papers/V.pdf) | Which observation sequences force decay, and which perturbations preserve it. | [TeX](papers/V.tex) · [ZIP](papers/V.zip) | 2612.07728 |
 | [VI. How much decay do interval Gramians determine?](papers/VI.pdf) | What averaged measurements reveal about dissipation, noise and logarithmic decay. | [TeX](papers/VI.tex) · [ZIP](papers/VI.zip) | 2612.07729 |
-| [VII. Moving windows and intermittent observation of the free Schrödinger equation](papers/VII.pdf) | How scattered observation times control a wave, and why damping can work without periodicity. | [TeX](papers/VII.tex) · [ZIP](papers/VII.zip) | Repository preprint |
+| [VII. Moving windows and intermittent observation of the free Schrödinger equation](papers/VII.pdf) | Optimal timing for a detector, observability in all dimensions and decay of massless waves. | [TeX](papers/VII.tex) · [ZIP](papers/VII.zip) | 2612.07742 |
 
 [Proof checks, prior work and limitations](papers/REVIEW.md) · [File checksums](papers/SHA256SUMS)
 
-Papers I–VI were submitted to [Hexagon](https://hexagonmath.org/) on 25 December 2026 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The identifiers are submission receipts. Public availability on Hexagon depends on moderation. The papers were primarily AI-generated. No human verification or external peer review is claimed. Papers I–VI consolidate the earlier drafts retained at the repository root.
+Papers I–VII were submitted to [Hexagon](https://hexagonmath.org/) on 25 December 2026 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The identifiers are submission receipts. Public availability on Hexagon depends on moderation. The papers were primarily AI-generated. No human verification or external peer review is claimed. Papers I–VI consolidate the earlier drafts retained at the repository root.
 
 <details>
 <summary>Reproduce the calculations and figures</summary>

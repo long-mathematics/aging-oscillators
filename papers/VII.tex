@@ -3,6 +3,7 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
 \usepackage[margin=1in]{geometry}
 \usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Moving windows and intermittent observation of the free Schr\"odinger equation},pdfauthor={Christopher D. Long},pdfkeywords={Schrodinger equation, observability, intermittent damping, energy decay}}
 \newtheorem{thm}{Theorem}[section]
 \newtheorem{cor}[thm]{Corollary}
 \newtheorem{lem}[thm]{Lemma}
@@ -15,28 +16,48 @@
 \newcommand{\norm}[1]{\left\|#1\right\|}
 \title{Moving windows and intermittent observation\\of the free Schr\"odinger equation}
 \author{Christopher D. Long}
-\date{25 December 2026 \quad $\cdot$ \quad Paper VII}
+\date{25 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-A spatial window moving at the group velocity of a Fourier mode turns the
-relative Schr\"odinger phases into boundary values of an analytic function.
-Averaging Jensen's inequality with a suitable probability measure gives a uniform
-observation bound over arbitrary measurable time sets of mass $\mu$. On the
-standard torus any fixed open region works. On Euclidean space the region may
-contain a nonperiodic network of balls. The cost for fixed geometry is at most
-$\exp(C/\mu)$ for small $\mu$ in a bounded time interval. We apply the estimates
-to intermittent damping and prove time integrability of the energy
-for damped waves with $H^2\times H^1$ data. The resulting uniform energy
-bound of order $(1+t)^{-1}$ is optimal in time at zero mass.
+We prove an observation inequality for the free Schr\"odinger equation that is
+uniform over all measurable time sets of measure $\mu$ in a fixed bounded
+interval. On the standard torus in any dimension, every nonempty open
+observation region works. On $\mathbb R^d$, a bounded nonnegative uniformly
+continuous weight gives observability exactly when its average is bounded
+below by a positive constant on every cube of some fixed side length.
+For fixed geometry the squared observation cost is at most $\exp(C/\mu)$
+as $\mu$ tends to zero. The proof moves a spatial window at the group
+velocity of each Fourier mode and averages Jensen's inequality.
+We also determine an optimal half-period observation schedule on the
+Dirichlet interval. For waves on $\mathbb R^d$ with static bounded nonnegative damping
+uniformly positive on a network of balls, we prove time integrability
+of the energy for $H^2\times H^1$ data. The uniform energy bound of order
+$(1+t)^{-1}$ is optimal at zero mass.
 \end{abstract}
+\noindent\small\textbf{MSC 2020.} 35Q41, 93B07, 35L05.\par
+\noindent\textbf{Keywords.} Observability, Schr\"odinger equation, intermittent damping, wave energy decay.\par\normalsize
 
 \section{Questions and scope}
+Let $S(t)=e^{it\Delta}$ on the standard torus or on Euclidean space.
+For $0<\mu\le T$ we seek a constant $c>0$ such that
+\[
+ \int_0^T\alpha(t)\int_{\Omega_t}|S(t)f(x)|^2\,dx\,dt
+       \ge c\norm f_2^2
+ \qquad\left(0\le\alpha\le1,\ \int_0^T\alpha(t)\,dt\ge\mu\right).
+\]
+Here $f$ is arbitrary in $L^2$. The constant may depend on the geometry,
+$T$ and $\mu$, but must work for every such schedule $\alpha$.
+The case $\alpha=\ind_E$ describes a detector switched on during $E$.
+By squared observation cost we mean the reciprocal of the best common
+$c$. Theorems \ref{tor} and \ref{eu} also allow the region to move, with
+no speed constraint, under the uniform interior conditions stated there.
+Time translation is harmless by unitarity.
+
 Hante, Sigalotti and Tucsnak \cite[Example 3.2, (34)]{HST} asked for a
 uniform lower bound for observing a Dirichlet Schr\"odinger solution on a
 subinterval during an arbitrary time set of prescribed measure. Corollary
-\ref{dir} gives such a bound. A theorem for each fixed measurable set with
-a set-dependent constant has a different quantifier. Burq and Zhu
+\ref{dir} gives such a bound. An estimate for one prescribed measurable set can depend on its shape. Burq and Zhu
 \cite[Theorem 1.2]{BZ} cover, in particular, the product of a fixed
 measurable time set and an open box in every dimension, with more general
 potentials. See also \cite[Theorem 1]{BZ2} for a resolvent criterion.
@@ -75,7 +96,7 @@ For $K\ge1$ and $0<q\le1$ put
 \[
  \Phi_K(q)=\frac q e K^{-1/q}.
 \]
-This is increasing in $q$. We always use squared norms for the observation cost.
+This is increasing in $q$. We will apply the following elementary inequality to ratios of squared amplitudes.
 \begin{lem}\label{j}
 On a probability space suppose $R\ge0$, $\int R\le K$,
 $\int\log R\ge0$ and $0\le w\le1$ with $p=\int w>0$. Then
@@ -98,7 +119,7 @@ On $\T^d=(\R/2\pi\mathbb Z)^d$ write $dx,dy$ for normalized Haar measure.
 On a period $[0,2\pi]$ write $d\nu=dt/(2\pi)$. Let $0\le\alpha\le1$,
 $m=\int\alpha\,d\nu>0$. All space-time sets and weights below are measurable.
 Let $b\ge0$ have integral one, $B=\int b^2<\infty$. Suppose that at almost
-every active time there are centers $A_t$ of measure at least $\rho>0$ with
+every active time (where $\alpha(t)>0$) there are centers $A_t$ of measure at least $\rho>0$ with
 \[
  A_t+\operatorname{supp}b\subset\Omega_t.
 \]
@@ -122,6 +143,8 @@ For $k\in\mathbb Z^d$ define
  &=\sum_{\ell}c_{k+\ell}\widehat b(-\ell)e^{i\ell\cdot y}
                  e^{-i|\ell|^2t}. \label{window}
 \end{align}
+Our Fourier coefficient convention is
+$\widehat b(n)=\int b(x)e^{-in\cdot x}\,dx$.
 The shift cancels the linear term $2k\cdot\ell$. Thus $F$ is a polynomial
 in $e^{-it}$ with constant coefficient $c_k$, for every $y$.
 Set $w=\alpha(t)\ind_{A_t}(y+2tk)$. For fixed $t$, changing variables
@@ -184,7 +207,9 @@ smaller value. For $\omega=(1/4,3/4)$ every contiguous half period is
 maximizing and some disconnected schedules give strictly smaller values.
 \end{thm}
 \begin{proof}
-One mode gives the upper bound. For $E_*$ the Fourier coefficient at every
+A normalized sine mode gives $c_\omega(E)\le P|E|d_n$ for every $n$.
+For modes $n,j$ the time factor in the observation form is
+$P\int_E e^{-2\pi i(n^2-j^2)s}\,ds$, since the eigenvalues are $n^2\pi^2$. For $E_*$ the Fourier coefficient at every
 odd frequency vanishes by half-period repetition, and that at every nonzero
 multiple of four vanishes by integration over one quarter. Every nonzero
 difference $n^2-j^2$ is of one of these types. Thus the integrated observation
@@ -240,6 +265,8 @@ For a set $A$ with the density in \eqref{thick} and $v\in H^1(\R^d)$,
 Tile by cubes $Q$ of side $L$. For the mean $v_Q$,
 $\rho|Q||v_Q|^2\le 2\int_{A\cap Q}|v|^2+2\int_Q|v-v_Q|^2$.
 Use orthogonality of the mean and the cube Poincar\'e inequality and sum.
+One may take $C_d=1/\pi^2$ since the first nonzero Neumann eigenvalue
+on the cube is $\pi^2/L^2$ by separation of variables.
 \end{proof}
 
 Define for $j=0,1$
@@ -299,15 +326,27 @@ Apply Jensen on interior circles to the analytic quotient and use reverse
 Fatou for its log squared modulus, bounded above for each fixed $k,y$.
 The possible exceptional boundary point at infinity has zero measure.
 The Euclidean version of \eqref{parse}, with $\int d\kappa(k)$ in place of
-the sum, gives
+the sum, gives the two moment bounds below. Indeed, for fixed real $t$,
+put $z=y+2tk$ before integrating in $k$. Then
+\[
+ \int |F(t,k,z-2tk)|^2\,d\kappa(k)
+   =\int |u(t,x)|^2|b(x-z)|^2\,dx.
+\]
+Integration in $z$ over all space gives $B$, and over $A_t$ gives at
+most $B\int_{\Omega_t}|u(t,x)|^2dx$. Since $P_\tau\le1/(\pi\tau)$ and
+omitting $h=0$ only decreases these upper bounds, we obtain
 \[
  \int R\le B/D,\qquad
  \int wR\le B\Obs/(\pi\tau D)
 \]
-under our probability measure. Again $\log^+ R$ is integrable, hence
-the pointwise logarithmic inequality controls the negative part as well.
+under our probability measure. In particular $\log^+ R\le R$ is integrable.
+For each $k,y$ with $h\ne0$ the Poisson integral of $\log^- R$ is bounded
+by that of $\log^+ R$. Integration against $|h|^2\,d\sigma/D$ and
+Tonelli's theorem justify averaging the logarithmic inequality.
 By \eqref{hweight}, $\int w\ge(\rho/4)\mu\inf_J P_\tau$.
-Lemma \ref{j} proves the estimate. Density finishes the proof.
+Now $\Obs/(\pi\tau)\ge(D/B)\int wR$, so Lemma \ref{j} proves the
+estimate. The observed space-time norm is at most $\sqrt T\norm f_2$,
+which gives the extension by density.
 \end{proof}
 
 \paragraph{A second derivation of \eqref{hweight}.}
@@ -443,7 +482,14 @@ compact-resolvent setting. Wunsch \cite[Theorem 1]{W} proved this rate for
 positive mass under a periodic open lower bound on the damping. For a network
 of balls and more general metrics compare the logarithmic rate of Burq and Joly
 \cite[Theorem 1.3]{BJ}. Joly and Royer \cite{JR} analyze the low-frequency
-diffusion phenomenon in the asymptotically periodic case. Here we work with
+diffusion phenomenon in the asymptotically periodic case. Royer
+\cite{Roy} obtains estimates uniform in the oscillation scale for periodic
+Klein--Gordon damping. For related fractional equations see Green
+\cite{Gr} in one dimension and Green, Jaye and Mitkovski \cite{GJM}
+under geometric control. Inami and Suzuki \cite[Theorem 1.7]{IS}
+characterize logarithmic decay for positive-mass Klein--Gordon equations
+in higher dimensions by thickness of a positive level set. That geometric
+hypothesis permits sets containing no balls at all. Here we work with
 the flat Laplacian, require no periodicity, and estimate the integral of the
 energy directly. Zero is allowed in the continuous spectrum.
 
@@ -488,12 +534,17 @@ $t\norm{(A-s^2)w}$ on that interval by Duhamel's formula. Consequently
 \begin{equation}\label{helm}
  \norm w^2\le C\big(\norm{(A-s^2)w}^2+\norm{\sqrt a\,w}^2\big).
 \end{equation}
-The constant is uniform down to $s=0$.
+The constant is uniform down to $s=0$. This is the necessary direction
+of the classical resolvent criterion for observability, for which see
+Miller \cite{MR}.
 
 \paragraph{Integrating the kinetic energy.}
 For $R>2$ let $\chi_R$ be a smooth function supported in $(0,R+1)$
 equal to one on $[1,R]$, between zero and one, with uniformly bounded first
-and second derivatives supported in the two unit end intervals. Extend
+and second derivatives supported in the two unit end intervals.
+For example take $\chi_R(t)=\theta(t)\theta(R+1-t)$ where $\theta$ is
+smooth, vanishes for $t\le 1/4$ and equals one for $t\ge 3/4$, with
+$0\le\theta\le1$. Extend
 $V=\chi_R v$ by zero to negative times. In distributions,
 \[
  (\partial_t^2+A)V=G_R,\qquad
@@ -522,9 +573,11 @@ Lemma \ref{poin} yields, with $C_0$ fixed,
 \[
  \norm u^2\le C_0\big(\norm{A^{1/2}u}^2+\norm{\sqrt a\,u}^2\big).
 \]
+The key endpoint term is the displacement paired with the velocity.
 Define $J(t)=\operatorname{Re}\langle v,u\rangle+\norm{\sqrt a\,u}^2/2$.
 Differentiation using the equation gives
-$J'=\norm v^2-\norm{A^{1/2}u}^2$. Young's inequality gives
+$J'=\norm v^2-\norm{A^{1/2}u}^2$. Using
+$\norm v\norm u\le C_0\norm v^2+\norm u^2/(4C_0)$ gives
 \[
  J(t)\ge -C_0\norm v^2-\frac14\norm{A^{1/2}u}^2
                    +\frac14\norm{\sqrt a\,u}^2\ge -C\N^2 .
@@ -553,11 +606,17 @@ $\norm{u(t)}_2$ is asserted. The estimate uses one extra derivative.
 The arguments do not address arbitrary rough thick sets in higher dimensions,
 general potentials or an optimal spatial cost. The arguments and text
 were primarily generated by ChatGPT under the contributor's direction.
-Checks included separate derivations and numerical tests. No human
-verification, formal proof, external peer review or exhaustive priority
-determination is claimed.
+Checks included separate derivations and numerical tests using Python,
+NumPy and SciPy. The arguments do not depend on numerical evidence.
+The \href{https://github.com/long-mathematics/aging-oscillators}{project repository}
+contains the tests and a record of the comparisons with prior work.
+This paper is the seventh in the series and can be read independently.
+No formal verification or external peer review is claimed.
 
+\clearpage
 \begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
 \bibitem{AL} N. Anantharaman and M. L\'eautaud, with an appendix by
 S. Nonnenmacher, Decay rates for the damped wave equation on the torus,
 \arx{1210.6879}.
@@ -567,6 +626,10 @@ tori in rough settings, \arx{2509.23965}.
 measurable time sets for Schr\"odinger equations, \arx{2510.24517}.
 \bibitem{BJ} N. Burq and R. Joly, Exponential decay for the damped wave
 equation in unbounded domains, \arx{1408.6054}.
+\bibitem{Gr} W. Green, On the energy decay rate of the fractional wave equation
+on $\R$ with relatively dense damping, \arx{1904.10946}.
+\bibitem{GJM} W. Green, B. Jaye and M. Mitkovski, Uncertainty principles
+associated to sets satisfying the geometric control condition, \arx{1912.05077}.
 \bibitem{GK} W. Green and P. Kleinhenz, Observability of Schr\"odinger equations
 in Euclidean space, \arx{2604.11695v1}.
 \bibitem{HST} F. M. Hante, M. Sigalotti and M. Tucsnak, On conditions for
@@ -574,6 +637,9 @@ asymptotic stability of dissipative infinite-dimensional systems with
 intermittent damping, \arx{1108.4327v2}.
 \bibitem{HWW} S. Huang, G. Wang and M. Wang, Observable sets, potentials
 and Schr\"odinger equations, \arx{2003.11263}.
+\bibitem{IS} K. Inami and S. Suzuki, Equivalence between the energy decay of
+fractional damped Klein--Gordon equations and geometric conditions for damping
+coefficients, \arx{2212.01029v4}.
 \bibitem{JR} R. Joly and J. Royer, Energy decay and diffusion phenomenon
 for the asymptotically periodic damped wave equation, \arx{1703.05112}.
 \bibitem{DU} K. Le Balc'h and J. Yu, Application of uncertainty principles for
@@ -591,7 +657,11 @@ Paper VI, preprint (2026).
 controllability of fractional free and harmonic Schr\"odinger equations,
 \arx{2007.04096}.
 \bibitem{Miller} L. Miller, How violent are fast controls for Schr\"odinger and
-plate vibrations?, \arx{math/0309040}.
+plate vibrations? \arx{math/0309040}.
+\bibitem{MR} L. Miller, Controllability cost of conservative systems:
+resolvent condition and transmutation, \arx{math/0402058}.
+\bibitem{Roy} J. Royer, Energy decay for the Klein--Gordon equation with
+highly oscillating damping, \arx{1709.04197}.
 \bibitem{Sei} T. I. Seidman, The coefficient map for certain exponential
 sums, Indagationes Mathematicae (Proceedings) 89 (1986), 463--478,
 \href{https://doi.org/10.1016/1385-7258(86)90031-4}{doi:10.1016/1385-7258(86)90031-4}.
