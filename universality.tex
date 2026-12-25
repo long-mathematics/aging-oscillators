@@ -99,7 +99,7 @@ At $v=0$, $(U,-U_z)=(X,X_s-X/2)$. In rotating coordinates $\Rot(-z)(U,-U_z)^t$ t
  (4\lambda)^{-1}\int_{b_0}^{y_0}|1-2d|e^y/R(y)\dd y
  =O(\lambda^{-1}(1+b_0^{-m})).
 \]
-The shear between the two states at $b_0$ obeys the same bound. On $[0,b_0]$ the integrated perturbation of the rotation of $w$ is $b_0/2$. Thus for some $\sigma>0$ the early transfer from zero in $w$ is
+The shear between the two states at $b_0$ obeys the same bound. On $[0,b_0]$ the integrated perturbation of the rotation of $w$ is $b_0/2$. Thus for $\sigma=1/(2+2m)$ the early transfer from zero in $w$ is
 \begin{equation}\label{early}
  \Rot(z-Z)+O(\lambda^{-\sigma}+1/z)\qquad(z\ge 1)
 \end{equation}
@@ -114,7 +114,7 @@ For each finite $J$ there is a $C^J$ function $D_\psi=G\lambda+\mathcal B$ on a 
  (\lambda\partial_\lambda)^j\mathcal B=O_j(1)\quad(0\le j\le J),
  \qquad D_\psi=n\pi\ \Longleftrightarrow\ \Phi-\psi=n\pi.
 \]
-After aligning lifts, $D_\psi-(\Phi-\psi)=O(\lambda^{-\sigma'})$ for some $\sigma'>0$. Near any level the signed distances have ratio $1+O(\lambda^{-\sigma'})$.
+After aligning lifts, $D_\psi-(\Phi-\psi)=O(\lambda^{-\sigma'})$ with $\sigma'=1/(2+2m)$. Near any level the signed distances have ratio $1+O(\lambda^{-\sigma'})$.
 \end{thm}
 \begin{proof}
 Use the angle $\theta$ of $w$. It satisfies $\theta_z=1-p\sin2\theta$ with $p=g(y)/(2z)$. Use distance $u=z$ from the right end and $u=Z-z$ from the left, cutting at $Z/2$. In each chart put $E=\lambda\partial_\lambda$ at fixed $u$. For $K_0\le u\le Z/2$,
@@ -134,16 +134,22 @@ $\partial_u^i E^jD_\pm=O(u^{-1-i}+u^{-M-1})$ for $1\le i\le J-j$, as each deriva
 \end{proof}
 
 \section{Quantitative joint sampling}
-For the reference take \eqref{ref}, with $\Phi_0(\lambda_n)-\psi_0=n\pi$. For followers take arbitrary laws as in Section 1 at scales $\lambda^{q_i}$, with distinct real $q_i>1$. Multiplicative constants can be absorbed into $R_i$. Put
+For the reference take \eqref{ref} (including the shift allowed there), with $\Phi_0(\lambda_n)-\psi_0=n\pi$. For followers take arbitrary laws as in Section 1 at scales $\lambda^{q_i}$, with distinct real $q_i>1$. Multiplicative constants can be absorbed into $R_i$. Put
 \[
  u_{i,n}=(\Phi_i(\lambda_n^{q_i})-\psi_i)/\pi\bmod 1 .
 \]
 
 \begin{thm}\label{disc}
-For each fixed finite family the star discrepancy of $(u_{i,n})_i$ is $O(N^{-\eta})$ for some $\eta>0$, over the first $N$ consecutive levels starting at any fixed sufficiently large index. There is no rationality restriction on the actions.
+For each fixed finite family the star discrepancy of $(u_{i,n})_i$ is $O(N^{-\eta})$ for some $\eta>0$, over the first $N$ consecutive levels starting at any fixed sufficiently large index. There is no rationality restriction on the actions. One admissible exponent is the following. Take any integer $K>\max_i q_i+2$. Put $\rho_i=q_i$ off the integers and $\rho_i=q_i-1$ on them, and let $\Delta$ be the smallest gap between these numbers (infinity for one follower). With $m_i$ the initial exponent of follower $i$ in Section 1, set
+\[
+ \epsilon=\min\left\{\frac1{32},\frac{\Delta}{3},\min_i\frac{q_i}{3(2+2m_i)}\right\},
+ \qquad
+ \eta=\frac12\min\left\{\epsilon,\frac1{8K\,2^{K-2}}\right\}.
+\]
+A second proof below gives a stronger exponent. No optimality is claimed.
 \end{thm}
 \begin{proof}
-Choose an integer $K>\max_i q_i+2$. Use sufficiently many derivatives in Theorem~\ref{quant}, for instance $J>8(K+2)$. Let $D_{\psi_0}(\Lambda(x))=\pi x$. As in \cite{comp}, implicit differentiation gives $\Lambda=Ax+O(1)$, $A=\pi/G_0$, with bounded Euler derivatives of the correction through order $J$ (ordinary derivatives of order $j\ge1$ of the correction are $O(x^{-j})$). Write $t=\log x$. By Lemma~\ref{trans} through second order, the level comparison and $a r=\log\lambda+c\log(r+B)+\log C$,
+Use sufficiently many derivatives in Theorem~\ref{quant}, for instance $J>8(K+2)$. Let $D_{\psi_0}(\Lambda(x))=\pi x$. As in \cite{comp}, implicit differentiation gives $\Lambda=Ax+O(1)$, $A=\pi/G_0$, with bounded Euler derivatives of the correction through order $J$ (ordinary derivatives of order $j\ge1$ of the correction are $O(x^{-j})$). Write $t=\log x$. By Lemma~\ref{trans} through second order, the level comparison and $a r=\log\lambda+c\log(r+B)+\log C$,
 \begin{equation}\label{expand}
  \Lambda=Ax+B_0+B_1/t+(B_2\log t+B_3)/t^2+O(t^{-3}\log^2 t),
  \qquad B_1=\pi c/(4aG_0)\ne0 ,
@@ -166,8 +172,29 @@ Indeed $x^K\partial_x^K$ is the falling factorial polynomial of the Euler deriva
 
 Define $\rho_i=q_i$ for nonintegers and $\rho_i=q_i-1$ for integers. These are pairwise distinct and each is at least 1. For any nonzero integer vector $\ell$ with $\|\ell\|_\infty\le X^\epsilon$, the largest active $\rho=\rho_i$ dominates uniformly if $\epsilon<1/16$ and smaller than half every gap. Thus $f=\sum\ell_i f_i$ has $K$th derivative of constant sign and size comparable throughout the enlarged interval to $|\ell_i| X^{\rho-K}$ times either 1 or $(\log X)^{-2}$.
 
-Here is a direct differencing bound to track uniformity. Set $l=K-2$, $H=\lfloor X^{1-(\rho-1)/l}/4\rfloor$ and $\delta=1/(8K)$. Apply the van der Corput inequality $l$ times with shifts at most $H$. By repeated Cauchy--Schwarz the normalized sum raised to $2^l$ is bounded by a constant times $H^{-1}$ plus the average absolute normalized final sums over the shift tuples. Normalization is by $X$ throughout, with intersected intervals, or equivalently zero extension of the sequence. Tuples with some step below $HX^{-\delta}$ have proportion $O_K(X^{-\delta})$. For every remaining tuple the integral formula for finite differences gives a second derivative comparable to a single size between $X^{-5/4}$ and $X^{-3/4}$ for large $X$, since $H^l X^{\rho-K}\asymp X^{-1}$. The classical second derivative test \cite{GK} gives normalized size $O(X^{-3/8})$. This proves a power saving uniform over the indicated characters. Replacing each smooth phase by the physical one costs $O(X^{\epsilon-\sigma''})$ by Theorem~\ref{quant} for a fixed $\sigma''>0$. Decrease $\epsilon$ below $\sigma''/2$. The Erd\H{o}s--Tur\'an--Koksma inequality \cite{KN} now costs a fixed power of $\log X$ plus $O(X^{-\epsilon})$. Dyadic summation finishes the proof.
+Here is a direct differencing bound to track uniformity. Set $l=K-2$, $H=\lfloor X^{1-(\rho-1)/l}/4\rfloor$ and $\delta=1/(8K)$. Apply the van der Corput inequality $l$ times with shifts at most $H$. By repeated Cauchy--Schwarz the normalized sum raised to $2^l$ is bounded by a constant times $H^{-1}$ plus the average absolute normalized final sums over the shift tuples. Normalization is by $X$ throughout, with intersected intervals, or equivalently zero extension of the sequence. Tuples with some step below $HX^{-\delta}$ have proportion $O_K(X^{-\delta})$. For every remaining tuple the integral formula for finite differences gives a second derivative comparable to a single size between $X^{-5/4}$ and $X^{-3/4}$ for large $X$, since $H^l X^{\rho-K}\asymp X^{-1}$. The classical second derivative test \cite{GK} gives normalized size $O(X^{-3/8})$. More explicitly, for the normalized sum $S$ the resulting bound is
+\[
+ |S|^{2^l}\ll H^{-1}+X^{-\delta}+X^{-3/8}\ll X^{-\delta},
+\]
+since $1-(\rho-1)/l>1/l$. Replacing the smooth phases by the physical ones costs at most $O(X^{-2\epsilon})$ by Theorem~\ref{quant} and the chosen cutoff. The Erd\H{o}s--Tur\'an--Koksma inequality \cite{KN} now costs a fixed power of $\log X$ plus $O(X^{-\epsilon})$. Thus the dyadic discrepancy is $O(X^{-2\eta}(1+\log X)^d)$ for $d$ followers, and summation on dyadic intervals ending at the desired upper index gives the stated bound.
 \end{proof}
+
+\paragraph{Independent derivative test and a stronger rate.}
+One can instead take $K\ge3$ integral with $K\ge1+\max_i q_i$ and obtain every
+\[
+ 0<\eta<\min\{\epsilon,\,2/(K^2(K-1))\}.
+\]
+Indeed the expansion and dominance argument preceding differencing require only $K>\max_i q_i$. Up to a sign, the $K$th derivative lies between $M$ and a fixed multiple of $M$, with
+\[
+ X^{1-K}/(\log X)^2\ll M\ll X^{-1+\epsilon}.
+\]
+For an interval of length comparable to $X$, Heath-Brown's estimate \cite[Theorem~1]{HB}, after translation, bounds the normalized sum for any $\zeta>0$ by
+\[
+ O_\zeta\left(X^\zeta
+ \left[M^{1/(K(K-1))}+X^{-1/(K(K-1))}
+ +(X^K M)^{-2/(K^2(K-1))}\right]\right).
+\]
+Since $1-\epsilon>2/K$, all three terms give the required saving, absorbing logarithms by the strict inequality for $\eta$. The replacement by physical angles and the discrepancy inequality are unchanged. This proof does not use the choice of differencing length in the first proof.
 
 \paragraph{Scope.}
 If all dilation exponents $q_i$ are nonintegral the theorem holds for any reference of Section 1, since only the bounded Euler correction is used. The qualitative exponential-reference case of \cite{comp} remains valid for general followers by their limiting phases when the integer leading coefficients are irrational for all nonzero integer multiples. No power rate is inferred from mere irrationality.
@@ -210,7 +237,7 @@ Choose a fixed sufficiently late $s_0$ in this branch. On it and to its right us
 $C_r(s)=B_r(s)\int_{s_0}^s B_r^{-2}\dd u$, extended by the equation. Its initial physical vector is bounded by the transfer estimates. The determinant is one. For unit data aligned up to sign with the bounded column, the coefficients of $B_r,C_r$ are $N_r^{-1}+O(d_*)$ and $-N_r\sin d_*$. The quotient $C_r/B_r$ increases from minus infinity to infinity after the last bounded zero and is $s(1+o(1))$ at infinity uniformly in large $r$, by the uniform Volterra tail and bounded $S_r(v)$ on fixed $v$ intervals. This proves both sign assertions. For slow power tails the additive error in the quotient need not tend to zero.
 \end{proof}
 
-Thus at the sampled parameters of Theorem~\ref{disc} the centered last zeros converge jointly in empirical law to independent $S_{\kappa_i}(z_{\theta_i})$. This follows by deleting arbitrarily small fixed angular neighborhoods and then using the lemma. The same proof holds with qualitative joint uniformity alone. The density is also an instance of the classical random-zero formula \cite{EK}.
+Thus at the sampled parameters of Theorem~\ref{disc} the centered last zeros converge jointly in empirical law to independent $S_{\kappa_i}(z_{\theta_i})$. This follows by deleting arbitrarily small fixed angular neighborhoods and then using the lemma. The same proof holds with qualitative joint uniformity alone. In this statement the scaled zeros are $(t_{*,i}-T_i)/L_i$. The density is also an instance of the classical random-zero formula \cite{EK}.
 
 \begin{thm}[Frequency of reversal]\label{win}
 Use two laws with $\lambda_0=\lambda$, $\lambda_1=\lambda^q$, $q>1$. Assume
@@ -223,7 +250,9 @@ If the follower phase is uniformly distributed on the exact reference levels, th
  \sim\frac{M_{\kappa_1}}{\pi N_{\kappa_0}^2 b}
  \int_X^{2X} \frac{L_0}{T_1}\dd\lambda .
 \end{equation}
-The same conclusion holds with any fixed positive continuous weight in $\lambda/X$ on both sides. In particular the ratio has lower limit zero and upper limit infinity, and its conditional survival function above one is asymptotic to $1/b$ uniformly for $b\ge1$.
+The same conclusion holds with any fixed positive continuous weight in $\lambda/X$ on both sides. Separately, without any equidistribution assumption, \eqref{window} still holds along any sequence $b=b(X)\ge b_*$ for which
+$X^{q-1}L_0(X)/(bT_1(X))\to\infty$.
+Here $T_1(X)$ uses follower dilation $X^q$. Under the equidistribution hypothesis the ratio has lower limit zero and upper limit infinity, and its conditional survival function above one is asymptotic to $1/b$ uniformly for $b\ge1$.
 \end{thm}
 \begin{proof}
 The logarithmic derivatives of $L,T$ in their own dilation variable tend to $1/a$, since they are $1/(1-d(r))$ and $1+R(r)/(F(r)(1-d(r)))$. Hence $T_0=o(T_1)$, $w=L_0/T_1=o(1)$, and on dyadic intervals all ratios to their values at $X$ converge uniformly to the corresponding powers of $\lambda/X$ by integration.
@@ -240,7 +269,7 @@ Take any sequence $b=b(X)\ge b_*$. Pass to a subsequence on which $D_X=X^{q-1}w(
 \]
 by Lemma~\ref{trans} and Taylor's formula. The joint weighted limit of $(\lambda_n/X,\theta_n,u)$ on the indicated box has uniform angle independent of the other two variables. Indeed the reference spacing tends to $\pi/G_0$, and ordinary equidistribution applies on every fixed macroscopic subinterval by subtraction of prefixes. Step approximation handles the continuous weights. Translation by the displayed limiting function preserves this uniform angle.
 
-In the infinite case replace the phase on each candidate interval by $\psi_1+\beta_{\kappa_1}-G_1\lambda^q$ modulo $\pi$, with uniform $o(1)$ error. On each fixed positive-length subinterval of $u$ the derivative in $u$ has magnitude tending uniformly to infinity and varies by a relative $o(1)$. Change variables to this phase and count complete periods. This gives the same product limit uniformly in $n$, even without any assumption on the central phases in this case.
+In the infinite case replace the phase on each candidate interval by $\psi_1+\beta_{\kappa_1}-G_1\lambda^q$ modulo $\pi$, with uniform $o(1)$ error. On each fixed positive-length subinterval of $u$ the derivative in $u$ has magnitude tending uniformly to infinity and varies by a relative $o(1)$. Change variables to this phase and count complete periods. This gives the same product limit uniformly in $n$, even without any assumption on the central phases in this case. Equivalently, for a nonzero angular Fourier mode the monotone derivative test for integrals gives $O(1/D_X)$ on every subinterval for the approximating phase. This bound is independent of the starting angle. The error from the physical phase is $o(1)$ for each fixed mode.
 
 In either limit one can delete an angular neighborhood of measure tending to zero after passage to the limit. Off it Lemma~\ref{escape} applies uniformly, and the boundary $uH=P$ has product measure zero by Fubini. Thus the limiting integrated length in $u$ is $P M_{\kappa_1}$. The candidate intervals are disjoint, endpoint losses are $O(w(X)/b)$, and the sum of $w(\lambda_n)$ is asymptotic to $(G_0/\pi)\int_X^{2X} w$. The same computation includes the stated continuous weight. Every subsequence admits this argument, proving uniformity. At exact resonances the reference time is $O(T_0)$, proving the lower limit. Arbitrarily large fixed thresholds and division of the measure formulas give the other assertions.
 \end{proof}
@@ -372,7 +401,13 @@ For distinct positive algebraic $x_i$, even allowing different indicated orders 
 \]
 Its differential Galois group is $\mathrm{SL}_2$. To recall why, a proper algebraic subgroup has a finite orbit of lines, by triangularization of its solvable identity component. This would give an algebraic Riccati solution $w=W'/W$. At ordinary finite points its only possible poles have residue one and it is unramified by local solution theory. At infinity its Puiseux series starts with $\pm i x_i$, then has only integral inverse powers by recursion and zero coefficient of $1/z$. A cover branched at most at zero is trivial, so $w$ is rational. The residue at zero must be $1/2\pm\nu_i$, incompatible with zero total residues for these orders.
 
-The joint Galois group has full product identity component by \cite[Lemma~2.2]{Krisman}. Indeed a diagonal identification would identify the adjoint systems after a finite algebraic extension, whereas their exponential parts at infinity are $0,\pm2ix_i z$, distinct as sets for different positive $x_i$. Thus for $n$ distinct arguments the transcendence degree for the $4n$ normalized functions and derivatives is $3n$. The Siegel--Shidlovskii theorem \cite{Beukers} gives the same degree at $z=1$. In each four-entry block the normalized Wronskian has a fixed nonzero algebraic value after the algebraic gauge above (compute at zero from the leading powers, giving $-2\nu_i$). The product of these determinant hypersurfaces is irreducible of dimension $3n$, hence the specialized point is generic over $\overline{\mathbb Q}$. The first-row ratios are independent there, as asserted.
+The joint Galois group has full product identity component by \cite[Lemma~2.2]{Krisman}. Indeed a diagonal identification would identify the adjoint systems after a finite algebraic extension, whereas their exponential parts at infinity are $0,\pm2ix_i z$, distinct as sets for different positive $x_i$. Thus for $n$ distinct arguments the transcendence degree for the $4n$ normalized functions and derivatives is $3n$. The Siegel--Shidlovskii theorem \cite{Beukers} gives the same degree at $z=1$. In each four-entry block the normalized Wronskian has a fixed nonzero algebraic value after the algebraic gauge above (compute at zero from the leading powers, giving $-2\nu_i$). The product of these determinant hypersurfaces is irreducible of dimension $3n$, hence the specialized point is generic over $\overline{\mathbb Q}$. For clarity, at 1 the block is
+\[
+ \begin{pmatrix} f_+ & f_-\\
+ f_+'+(1/2+\nu_i)f_+ & f_-'+(1/2-\nu_i)f_-\end{pmatrix},
+ \quad f_\pm(z)=f_{\pm\nu_i}(x_i z)
+\]
+with all entries evaluated at $z=1$. Its determinant constraint allows any nonzero first row. Thus neither entry vanishes at the generic point, and the product map to the first-row ratios is dominant. This gives algebraic independence as asserted.
 
 Consequently the corresponding $g(\nu_i)$ must be multiplicatively independent modulo algebraic numbers. The gamma recurrence reduces the arguments modulo 1. We give the short odd-character argument for the distribution bound (compare \cite{Kubert}). In the rationalized multiplicative quotient $\C^*/\overline{\mathbb Q}^{\,*}$ use additive notation $[g]$. Write $e_x$ for a formal symbol at a nonzero fraction of denominator dividing $D$, modulo
 \[
@@ -380,7 +415,11 @@ Consequently the corresponding $g(\nu_i)$ must be multiplicatively independent m
  e_x=\sum_{j=0}^{p-1}e_{(x+j)/p}
  \quad (x\text{ of order }d,\ pd\mid D,\ p\text{ prime}).
 \]
-The assignment $e_x\mapsto[g(x)]$ respects these relations by Gauss multiplication, since the powers of $2\pi$ cancel and the extra powers of $p$ are algebraic. Complexify this formal rational space. The unit group modulo $D$ acts by multiplication. Only odd characters occur. For each such character $\chi$ of conductor $h$, projection of the orbit of $1/d$ is zero unless $h\mid d$, and then is spanned by the projection of $e_{1/d}$. For $h\mid d$ and $pd\mid D$ project the relation at $1/d$. Each numerator $1+jd$ prime to $pd$ acts trivially in this component because it lifts to a unit modulo $D$ equal to 1 modulo $h$. There are $p$ such terms if $p\mid d$ and $p-1$ otherwise. The possible remaining term is in the orbit of $1/d$. Thus the projection at $pd$ is a multiple of that at $d$. Induction up from $h$ gives dimension at most one per odd character, proving the bound. For one order \eqref{elim} already suffices.
+The assignment $e_x\mapsto[g(x)]$ respects these relations. Indeed Gauss multiplication gives
+\[
+ \prod_{j=0}^{p-1}g((x+j)/p)=p^{1-2x}g(x).
+\]
+The extra power is algebraic. The unit group acts on the formal symbols only. No action on the gamma values is presumed. Complexify this formal rational space. The unit group modulo $D$ acts by multiplication. Only odd characters occur. For each such character $\chi$ of conductor $h$, projection of the orbit of $1/d$ is zero unless $h\mid d$, and then is spanned by the projection of $e_{1/d}$. For $h\mid d$ and $pd\mid D$ project the relation at $1/d$. Each numerator $1+jd$ prime to $pd$ acts trivially in this component because it lifts to a unit modulo $D$ equal to 1 modulo $h$. There are $p$ such terms if $p\mid d$ and $p-1$ otherwise. The possible remaining term is in the orbit of $1/d$. Thus the projection at $pd$ is a multiple of that at $d$. Induction up from $h$ gives dimension at most one per odd character, proving the bound. For one order \eqref{elim} already suffices.
 
 Finally at half-odd-integer order the elementary sine and cosine formulas and recurrence express the two functions, up to a common factor, by an invertible algebraic matrix at algebraic $x>0$ (the order recurrence has determinant one on consecutive orders, or use the two Hankel polynomials, which cannot vanish simultaneously by the Wronskian). A nonzero algebraic linear combination cannot vanish by Hermite--Lindemann applied to $e^{2ix}$.
 \end{proof}
@@ -396,6 +435,7 @@ The base paper \cite{base} proves a quantitative two-column connection under str
 \bibitem{base} Long Mathematics, \href{https://github.com/long-mathematics/aging-oscillators/blob/b9e0e22586968ab6d67d33763e433cb52d014056/aging-laws.pdf}{Aging oscillators beyond exponential decay}.
 \bibitem{comp} Long Mathematics, \href{https://github.com/long-mathematics/aging-oscillators/blob/b9e0e22586968ab6d67d33763e433cb52d014056/resonance-sampling.pdf}{Resonance sampling for aging oscillators}.
 \bibitem{GK} S. W. Graham and G. Kolesnik, \emph{Van der Corput's Method of Exponential Sums}, Cambridge, 1991.
+\bibitem{HB} D. R. Heath-Brown, \href{https://arxiv.org/abs/1601.04493}{A new $k$-th derivative estimate for exponential sums via Vinogradov's mean value}, Theorem~1.
 \bibitem{KN} L. Kuipers and H. Niederreiter, \emph{Uniform Distribution of Sequences}, Wiley, 1974.
 \bibitem{EK} A. Edelman and E. Kostlan, \href{https://arxiv.org/abs/math/9501224}{How many zeros of a random polynomial are real?}, Theorem 3.1.
 \bibitem{Johnson} S. G. Johnson, \href{https://arxiv.org/abs/1508.04376}{Saddle-point integration of $C^\infty$ bump functions}, 2015.
